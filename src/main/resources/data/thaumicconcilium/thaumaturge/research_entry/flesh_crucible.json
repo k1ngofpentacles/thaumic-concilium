@@ -25,7 +25,8 @@
     {
       "text": "research.thaumicconcilium.flesh_crucible.stage_1",
       "recipes": [
-        "thaumicconcilium:infusion/flesh_crucible"
+        "thaumicconcilium:infusion/flesh_crucible",
+        "thaumicconcilium:arcane_workbench/primordial_mote"
       ]
     }
   ],

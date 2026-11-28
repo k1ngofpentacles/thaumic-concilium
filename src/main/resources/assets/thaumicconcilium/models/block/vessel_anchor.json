@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "thaumicconcilium:block/vessel_anchor"
-  }
-}

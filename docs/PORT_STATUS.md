@@ -264,11 +264,11 @@ Every manual check is a QA quest in the FTB Quests book: **QA: Thaumic Concilium
 |---|---|---|
 | Player state, ethereal, flesh | built | One attachment `crimson_state`; no-clip, damage and healing cancelled (void too, by decision), flesh as reserved max health; replaces 5a's minimal state |
 | Material Peeler | built | Entity summoned by Primordial Life thrown into a chained rift; bursts without a Hex below; touch flips ethereal; whiter rim (option B) over a vanilla end-portal core |
-| Flesh Crucible | built | Sip every tick, smelt leaves a Quicksilver Reactor, burns others every 10 ticks; recipe needs 3 plating + 3 motes, so uncraftable until 5c. Open: nothing in play adds aspect to a fresh crucible (the smelt's +2 goes with the replaced block) |
+| Flesh Crucible | built | Sip every tick, smelt leaves a Quicksilver Reactor, burns others every 10 ticks; recipe needs 3 plating + 3 motes (motes from the pearl since 0.26.0). Open: nothing in play adds aspect to a fresh crucible (the smelt's +2 goes with the replaced block) |
 | Crimson Initiation, Crimson Raid | built | Our Crimson Dagger (tag `initiation_tools`) converts a Mad Thaumaturge in the full robe; Raid spell part, complexity 22, 400-tick owned portal |
 | Ethereal Shackles visual | built | Projectile and first-person chained hand from the original's art |
 | Crimson Dagger | built | Infusion (Rites centre), 15-tick raise, stun by tier, Bleed (3 counters), self-cut with Neo Vitae, Neo Vitae sacrifice damage (PROVISIONAL(R7)), Crimson Blood drop |
-| Crimson Plating, Primordial Mote | built | Plating: the Gilded Cult Plate (2 blood + 4 gold nuggets around an iron block, 9 out). Mote is an item with no source until The Vessel (5c) |
+| Crimson Plating, Primordial Mote | built | Plating: the Gilded Cult Plate (2 blood + 4 gold nuggets around an iron block, 9 out). Mote: since 0.26.0 an arcane recipe breaks a Primordial Pearl (any wear; the pearl comes back one step more worn) into 3 motes, perditio 25, on the Flesh Crucible page (Tainted Magic's pearl route, decision P2a) |
 | The Offertory (infusion minigame) | built as D1-c | Binding chain, flesh-offering demands, drain and snap; the ritual never kills the binder |
 | Cult aspects | built | Real `base_aspects` for 8 Thaumaturge ids and our new items; Aspect Interpreter 1.8.0 (separate jar) |
 | D1-c2: Yank, snap completes the rite and opens a Crimson Raid, Paladin champion, human-flesh offerings | pending merge | User's revision of the Offertory; replaces the offering list and the snap |
@@ -280,7 +280,10 @@ Deviations: the fidelity review, "Phase 5b". The decision record is `docs/design
 
 Every manual check is a QA quest in the FTB Quests book: **QA: Thaumic Concilium** (`qa_concilium`). Nothing is listed here.
 
-## Phase 5c: The Vessel, pure half (0.11.0)
+## Phase 5c: The Vessel, pure half (0.11.0) (parked)
+
+> **Parked in 0.26.0** (tag `park/vessel-0.25.0`; `../../docs/design/concilium-park-decisions.md`): removed from Concilium for launch, to return as its own mod with the ecology work. The sections below are the record of what was built; none of it is in Concilium from 0.26.0 on.
+
 
 The Vessel is our own design (no original to port); the Brightest One is its sibling. Design canon: `docs/design/5c-design.md`; cycle notes in `docs/agents/retro/5c-cycle*-notes.md`.
 
@@ -309,7 +312,10 @@ Deviations: the fidelity review, "Phase 5c". Pack test: `Phase5cSinkTests`, `Pha
 
 Every manual check is a QA quest in the FTB Quests book: **QA: Thaumic Concilium** (`qa_concilium`). Nothing is listed here. Not covered by any test or shot: the real player teleport and the break with real players, the feel of the pull, the 6.5 s sequence and the blast throw, bob and glyph motion, blight withering, the Sable twist and aboard rules, shaders, and multiplayer over LAN.
 
-## Phase 5d: The Vessel, Botania half (0.12.0)
+## Phase 5d: The Vessel, Botania half (0.12.0) (parked)
+
+> **Parked in 0.26.0** (tag `park/vessel-0.25.0`; `../../docs/design/concilium-park-decisions.md`): removed from Concilium for launch, to return as its own mod with the ecology work. The sections below are the record of what was built; none of it is in Concilium from 0.26.0 on.
+
 
 Our own design (no original to port); everything is gated on Botania (and Dynamic Trees for the trees), so without them the Vessel ends by the pure 5c rite. Design canon: `docs/design/5d-design.md` (with `5d-look.md`, `5d-pond-look.md`, `5d-finale-growth.md`, `5d-capital-breath.md`); cycle notes in `docs/agents/retro/5d-cycle*-notes.md`. Last full pack test: 301 of 301 GameTests, two runs. Phase 5d is **done and not tested in game**.
 
@@ -337,7 +343,10 @@ Deviations: the fidelity review, "Phase 5d". Pack test: `Phase5dCapitalTests`, `
 
 The QA chapter `qa_concilium` (`tools/qa-quests/specs/concilium.json`).
 
-## 5d follow-up: the grove's own trees on a hill (0.12.1)
+## 5d follow-up: the grove's own trees on a hill (0.12.1) (parked)
+
+> **Parked in 0.26.0** (tag `park/vessel-0.25.0`; `../../docs/design/concilium-park-decisions.md`): removed from Concilium for launch, to return as its own mod with the ecology work. The sections below are the record of what was built; none of it is in Concilium from 0.26.0 on.
+
 
 The Concilium Grove grows trees of its own (`docs/design/5d-grove-trees.md`, every user decision; notes
 `docs/agents/retro/5d-trees-a-notes.md` and `5d-trees-c-notes.md`; Fable consult `docs/consults/5d-grove-options.md`):
@@ -560,6 +569,22 @@ Decision U5 A (port 1:1 in Concilium, gated on Thaumic Bases and Thaumic Horizon
 
 Needs in-game testing: the vat makes the squid, taming and the hearts, flavour by powder, the 20 s fizz and puffs, Strength II for 10 warp, following and the 15-block snap, sitting and sinking, the look beside a vanilla squid.
 
+## The Vessel and the Verdant Capital parked (0.26.0, launch sweep)
+
+Phases 5c, 5d and 5d+ leave Concilium for launch and wait at the local tag `park/vessel-0.25.0` (module commit `06194ac`) to come back
+as their own mod with the ecology work. Decisions: `../../docs/design/concilium-park-decisions.md` (P1 tag + removal commit, P2a
+the pearl route for the mote, P3 keep `RiftSweepMixin`). What changed in Concilium:
+
+| Piece | State |
+|---|---|
+| Vessel, Verdant Capital, grove, pond, Sable/Heartstone/Dynamic Trees compat | removed (73 Java files, their data, generators, assets, sounds, lexicon entry); `dynamictrees` and `heartstone` leave `neoforge.mods.toml` |
+| Lesser hex | back to 6a: a tamed rift is held at size 25 and eats no blocks (`RiftSweepMixin` kept); no feeding, strain, cracks, growth or break |
+| Primordial Mote | arcane recipe: Primordial Pearl (any wear, comes back one step more worn) -> 3 motes, perditio 25, on the Flesh Crucible page; the Flesh Crucible is craftable |
+| Tests | the 22 Phase 5c/5d classes and `CapitalAccess` removed; `Phase5bCrucibleTests` covers the pearl route |
+
+### Needs in-game testing
+The pearl route and the Flesh Crucible craft (QA chapter `qa_concilium`, check `flesh_crucible`).
+
 ## Remaining phases (planned)
 
 Dependencies mirror the original's (`required-after: Thaumcraft, ForbiddenMagic, ThaumicTinkerer`):
@@ -572,7 +597,7 @@ Forbidden Magic Reforged (MIT) with a new Thaumaturge host adapter, which now ho
 | FM | ✅ (0.2.1) Forbidden Magic (Thaumaturge) built; sin aspects moved; shard stand-ins swapped for real shards |
 | 3 | ✅ (0.3.0) Gear, warp baubles, bottles, shard mills. 3b: casting bracelets |
 | 4 | ✅ (0.5.0) Thaumaturges, Mad Thaumaturges, Nether Explorer, Withered Botanist, hint notes, Nether Membrane |
-| 5 | ✅ 5a, 5b, 5c, 5d done (0.9.0, 0.10.0, 0.11.0, 0.12.0): Crimson forces, flesh and Peeler, The Vessel pure half, the Botania half and the grove |
+| 5 | ✅ 5a, 5b done (0.9.0, 0.10.0): Crimson forces, flesh and Peeler. 5c, 5d (The Vessel, the Capital, the grove) parked in 0.26.0 at tag `park/vessel-0.25.0` |
 | 6 | ✅ 6a, 6b, 6c done (0.6.0, 0.7.0, 0.8.0): Brightest One, Gem of Rifts, Causal Bouillon dimension |
 | 7 | ✅ (0.14.0) Valet seal and Vengeful Golem. The Assistant core and Golem Bydlo moved to after the Horizons port; Burlak not ported |
 | 8 | Thaumic Horizons is now its own LGPL mod, ported whole; Gadomancy its own LGPL mod, with the aura cores moving there; then the Assistant core, Golem Bydlo and the Protobody with Solid Void (8-4, 0.17.0), Thaumic Bases picks |

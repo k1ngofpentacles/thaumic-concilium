@@ -33,7 +33,6 @@ public final class ThaumicConcilium {
         dev.movingcastle.thaumicconcilium.registry.TCLootFunctions.FUNCTIONS.register(modBus);
         dev.movingcastle.thaumicconcilium.lithograph.Lithograph.ATTACHMENTS.register(modBus);
         dev.movingcastle.thaumicconcilium.world.CrimsonState.ATTACHMENTS.register(modBus);
-        dev.movingcastle.thaumicconcilium.world.GroveColumns.ATTACHMENTS.register(modBus);
         dev.movingcastle.thaumicconcilium.world.BloodCeiling.ATTACHMENTS.register(modBus);
         // B2: the seven bracelets register on Thaumic Bases' API (items into TCItems.ITEMS, rods into their own register).
         dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.construct(modBus);
@@ -51,8 +50,6 @@ public final class ThaumicConcilium {
         dev.movingcastle.thaumicconcilium.registry.TCMenus.MENUS.register(modBus);
         dev.movingcastle.thaumicconcilium.registry.TCRecipes.SERIALIZERS.register(modBus);
         dev.movingcastle.thaumicconcilium.registry.TCRecipes.TYPES.register(modBus);
-        dev.movingcastle.thaumicconcilium.registry.TCFluids.FLUID_TYPES.register(modBus);
-        dev.movingcastle.thaumicconcilium.registry.TCFluids.FLUIDS.register(modBus);
         dev.movingcastle.thaumicconcilium.registry.TCBlocks.BLOCKS.register(modBus);
         dev.movingcastle.thaumicconcilium.registry.TCBlocks.BLOCK_ENTITIES.register(modBus);
         dev.movingcastle.thaumicconcilium.world.TCStructures.STRUCTURE_TYPES.register(modBus);
@@ -67,21 +64,8 @@ public final class ThaumicConcilium {
             dev.movingcastle.thaumicconcilium.compat.witchery.SiteHunter.init();
             dev.movingcastle.thaumicconcilium.compat.witchery.BurningSites.init();
         }
-        // the grove's own trees: the template growth logic and lineage (only with Dynamic Trees)
-        if (net.neoforged.fml.ModList.get().isLoaded("dynamictrees")) {
-            dev.movingcastle.thaumicconcilium.compat.DynamicTreesGrove.init(modBus);
-        }
-        // the Verdant Capital's mana receiver and spark socket: Botania's types are loaded only when Botania is
-        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> {
-            if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
-                dev.movingcastle.thaumicconcilium.compat.BotaniaCapital.register(e);
-                dev.movingcastle.thaumicconcilium.compat.BotaniaPond.register(e);
-            }
-        });
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             TCItems.PRIMAL_ARROWS.values().forEach(i -> net.minecraft.world.level.block.DispenserBlock.registerProjectileBehavior(i.get()));
-            // what grows in a painted grove (phase 5d cycle 2c)
-            dev.movingcastle.thaumicconcilium.world.GrovePainter.setHooks(dev.movingcastle.thaumicconcilium.world.GroveLife.INSTANCE);
         }));
         container.registerConfig(ModConfig.Type.COMMON, TCConfig.SPEC);
     }

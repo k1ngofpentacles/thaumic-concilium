@@ -110,10 +110,6 @@ public final class TCItems {
             () -> new dev.movingcastle.thaumicconcilium.item.AstralMonitor(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> LITHOGRAPHER = ITEMS.registerSimpleBlockItem(
             "lithographer", TCBlocks.LITHOGRAPHER, new Item.Properties());
-    public static final DeferredItem<net.minecraft.world.item.BlockItem> VESSEL_ANCHOR = ITEMS.registerSimpleBlockItem(
-            "vessel_anchor", TCBlocks.ANCHOR, new Item.Properties());
-    public static final DeferredItem<net.minecraft.world.item.BlockItem> VERDANT_CAPITAL = ITEMS.registerSimpleBlockItem(
-            "verdant_capital", TCBlocks.VERDANT_CAPITAL, new Item.Properties());
     public static final DeferredItem<net.minecraft.world.item.BlockItem> QUICKSILVER_REACTOR =ITEMS.registerSimpleBlockItem(
             "quicksilver_reactor", TCBlocks.QUICKSILVER_REACTOR, new Item.Properties());
     public static final DeferredItem<net.minecraft.world.item.BlockItem> FLESH_CRUCIBLE = ITEMS.registerSimpleBlockItem(
@@ -227,7 +223,7 @@ public final class TCItems {
     public static final DeferredItem<Item> CRIMSON_BLOOD = ITEMS.register("crimson_blood", () -> new Item(new Item.Properties()));
     /** Infused from Crimson Blood; three go into the Flesh Crucible. */
     public static final DeferredItem<Item> CRIMSON_PLATING = ITEMS.register("crimson_plating", () -> new Item(new Item.Properties()));
-    /** No recipe and no source until phase 5c (The Vessel drops it). */
+    /** Three from each Primordial Pearl (arcane crafting; the original: Tainted Magic's pearl route). Three go into the Flesh Crucible. */
     public static final DeferredItem<Item> PRIMORDIAL_MOTE = ITEMS.register("primordial_mote", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
 
     // ---------------------------------------------------------------- phase 7 (golem cores as seals)

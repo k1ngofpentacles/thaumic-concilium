@@ -1,0 +1,23 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumaturge:primordial_pearl"
+    }
+  ],
+  "vis": 25,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "research": {
+    "entry": "thaumicconcilium:flesh_crucible",
+    "stage": 1
+  },
+  "result": {
+    "count": 3,
+    "id": "thaumicconcilium:primordial_mote"
+  }
+}

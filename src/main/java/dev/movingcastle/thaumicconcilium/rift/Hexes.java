@@ -86,7 +86,7 @@ public final class Hexes {
         return true;
     }
 
-    /** A wand, not a casting bracelet (the Vessel's anchors take the same test). */
+    /** A wand, not a casting bracelet. */
     public static boolean isWand(ItemStack stack) {
         return wand(stack);
     }
@@ -237,14 +237,8 @@ public final class Hexes {
             } else {
                 rift.beginCollapse();
             }
-        } else if (kind == ConciliumRifts.Kind.TAMED && level.getBlockEntity(pos) instanceof HexBlockEntity hex) {
-            // Phase 5c: the size follows the hex's burden (25 empty, 75 at the threshold); it replaces the old clamp at 25.
-            int target = HexSink.targetSize(hex.burden(), hex.threshold(), TCConfig.VESSEL_MIN_SIZE.get(), TCConfig.VESSEL_MAX_SIZE.get());
-            if (rift.currentSize() < target) {
-                ConciliumRifts.growTo(rift, target);
-            } else if (rift.currentSize() > target) {
-                ConciliumRifts.dematerialize(rift, target);
-            }
+        } else if (kind == ConciliumRifts.Kind.TAMED && rift.currentSize() > CHAINED_SIZE) {
+            ConciliumRifts.dematerialize(rift, CHAINED_SIZE);
         }
     }
 
@@ -252,47 +246,6 @@ public final class Hexes {
     @Nullable
     public static EntityFluxRift held(ServerLevel level, BlockPos pos, HexBlockEntity hex) {
         return heldRift(level, pos, hex);
-    }
-
-    /**
-     * Phase 5c: the hex breaks. Every block goes back to what it replaced, except the four edge ring stones (north, south, east,
-     * west of the centre), which are removed (they became the Vessel's anchors).
-     */
-    public static void dismantle(ServerLevel level, BlockPos master) {
-        if (unmaking) {
-            return;
-        }
-        unmaking = true;
-        try {
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dz = -1; dz <= 1; dz++) {
-                    BlockPos p = master.offset(dx, 0, dz);
-                    if (!(level.getBlockEntity(p) instanceof HexBlockEntity hex)) {
-                        continue;
-                    }
-                    BlockState back = hex.replaced();
-                    boolean edge = (dx == 0) != (dz == 0);
-                    if (edge) {
-                        level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
-                    } else {
-                        level.setBlock(p, back.isAir() ? TTBlocks.STONE_ANCIENT.get().defaultBlockState() : back, 3);
-                    }
-                }
-            }
-        } finally {
-            unmaking = false;
-        }
-    }
-
-    /** Runs block changes on a hex without any of them unmaking it (the break moves and replaces its blocks itself). */
-    public static void quietly(Runnable changes) {
-        boolean before = unmaking;
-        unmaking = true;
-        try {
-            changes.run();
-        } finally {
-            unmaking = before;
-        }
     }
 
     @Nullable
@@ -313,15 +266,7 @@ public final class Hexes {
 
     public static void tickMaster(ServerLevel level, BlockPos pos, HexBlockEntity hex) {
         if (level.getGameTime() % 60L == 0L) {
-            EntityFluxRift held = heldRift(level, pos, hex);
-            hex.setHasRift(held != null);
-            hex.setSinkActive(held != null && ConciliumRifts.kind(held) == ConciliumRifts.Kind.TAMED);
-            HexSink.check(level, pos, hex);
-        }
-        // Phase 5c: a strained hex that loaded strained breaks on its first master tick.
-        if (hex.breakPending() && hex.strained() && hex.isLesser()) {
-            HexSink.breakHex(level, pos, hex);
-            return;
+            hex.setHasRift(heldRift(level, pos, hex) != null);
         }
         if (!hex.hasRift()) {
             return;

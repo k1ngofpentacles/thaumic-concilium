@@ -28,7 +28,7 @@ add_entity_aspects('material_peeler', [('alienis', 40), ('vacuos', 40), ('praeca
 # PLATING and MOTE are our Crimson Plating and Primordial Mote (trunk T1; Tainted Magic's plating was ItemMaterial meta 7).
 FLESH_ASPECT = 'forbiddenmagic:corpus'
 PLATING = f'{NS}:crimson_plating'      # T1: ours now (was the plate_void stand-in)
-MOTE = f'{NS}:primordial_mote'          # T1: ours now, no source until 5c
+MOTE = f'{NS}:primordial_mote'          # T1: ours; made by arcane crafting from a Primordial Pearl (park decision P2)
 copy_from_jar({f'textures/blocks/flesh_crucible{i}.png': f'block/flesh_crucible{i}.png' for i in range(1, 7)}
               | {'textures/blocks/liquid_flesh.png': 'block/liquid_flesh.png'})
 # The original drew a full cube (top 1, bottom 2, sides 3) and added inner faces by code (inner side 5, inner floor 6); this is the
@@ -55,15 +55,19 @@ w(f'data/{NS}/loot_table/blocks/flesh_crucible.json', {
 # FLESHCRUCIBLE (Thaumonomicon.java:1096-1107): man, void, flesh, exchange, fire 8; (-8, 12); complexity 3; concealed; warp 4;
 # parent MATERIALPEELER, hidden parent QUICKSILVERCRUCIBLE; the peeler lists it as its sibling (:1028).
 entry('flesh_crucible', -8, 12, f'{NS}:flesh_crucible', [f'{NS}:material_peeler', f'~{NS}:quicksilver_crucible'],
-      [('humanus', 8), ('vacuos', 8), (FLESH_ASPECT, 8), ('permutatio', 8), ('ignis', 8)], [f'{NS}:infusion/flesh_crucible'],
+      [('humanus', 8), ('vacuos', 8), (FLESH_ASPECT, 8), ('permutatio', 8), ('ignis', 8)], [f'{NS}:infusion/flesh_crucible', f'{NS}:arcane_workbench/primordial_mote'],
       warp=4, meta=['hidden'], complexity=3)
+# P2/P2a: Tainted Magic's BREAKPEARL, one step: a Thaumaturge Primordial Pearl (any wear) -> 3 motes, perditio 25 (the original's
+# pearl -> nodules vis (25); the module's arcane recipes use the TC4 vis as it was). The pearl comes back one wear step on (its own
+# crafting remainder). On the flesh_crucible page; no new research entry.
+arcane_shapeless('primordial_mote', 'flesh_crucible', [it('thaumaturge:primordial_pearl')], [('perditio', 25)], 'primordial_mote', count=3)
 _p = r(f'data/{NS}/thaumaturge/research_entry/material_peeler.json')
 _p['siblings'] = [f'{NS}:flesh_crucible']
 w(f'data/{NS}/thaumaturge/research_entry/material_peeler.json', _p)
 
 # Recipe (TCRecipeRegistry.java:858-883): instability 10; flesh 128 + 128, fire 128, gluttony 64, nether 128 (infernum), hunger 64
 # (desiderium); catalyst the quicksilver crucible (our reactor); components: nether shard, 3 crimson plating, bright nitor,
-# 3 primordial motes (ours; no source until 5c, so the recipe stays uncraftable: user decision).
+# 3 primordial motes (ours; arcane crafting from a Thaumaturge Primordial Pearl, the original's Tainted Magic route: park decision P2).
 infusion('flesh_crucible', 'flesh_crucible',
          [(FLESH_ASPECT, 256), ('ignis', 128), ('forbiddenmagic:gula', 64), ('thaumadditions:infernum', 128), ('desiderium', 64)],
          it(f'{NS}:quicksilver_reactor'),

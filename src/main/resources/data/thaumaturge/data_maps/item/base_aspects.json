@@ -588,34 +588,6 @@
         "amount": 5
       }
     ],
-    "thaumicconcilium:vessel_anchor": [
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 10
-      }
-    ],
-    "thaumicconcilium:verdant_capital": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 5
-      }
-    ],
     "thaumicconcilium:stockade": {
       "neoforge:conditions": [
         {

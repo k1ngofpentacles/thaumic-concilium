@@ -110,21 +110,6 @@ side = "BOTH"
     ordering="AFTER"
     side="BOTH"
 
-# Heartstone: a Verdant Capital's placer and their bound partner both take part in the rite.
-[[dependencies.thaumicconcilium]]
-    modId="dynamictrees"
-    type="optional"
-    versionRange="*"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.thaumicconcilium]]
-    modId="heartstone"
-    type="optional"
-    versionRange="*"
-    ordering="AFTER"
-    side="BOTH"
-
 # Crimson Dagger: the self-cut gives LP to a Neo Vitae altar; its hits use Neo Vitae's sacrifice damage type.
 [[dependencies.thaumicconcilium]]
     modId="neovitae"
@@ -136,10 +121,6 @@ side = "BOTH"
 # Accessor for the private aspect list of Thaumaturge crucibles (Quicksilver Reactor).
 [[mixins]]
 config = "thaumicconcilium.mixins.json"
-
-# Cycle 4e: the grove growth boost for Dynamic Trees and vanilla saplings (optional: skipped if the targets are missing).
-[[mixins]]
-config = "thaumicconcilium.growth.mixins.json"
 
 # Phase 10-3 (R10): widens the remake symbology drawing screen cursor clamp by one cell so the long Trup Ehsolvi stroke can be drawn.
 # Applied only when witchery is loaded (WitcheryMixinPlugin); optional, nothing breaks if the target changes.

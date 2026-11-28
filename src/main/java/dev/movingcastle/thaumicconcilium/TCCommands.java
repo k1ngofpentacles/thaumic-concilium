@@ -69,16 +69,8 @@ public final class TCCommands {
                                         .then(Commands.literal("full").executes(c -> hex(c, false, false)))
                                         .then(Commands.literal("chained").executes(c -> hex(c, false, true)))
                                         .then(Commands.literal("lesser").executes(c -> hex(c, true, false)))
-                                        // Phase 5c: a full hex holding a tamed rift (the sink: feed it, watch the cracks, let it break).
+                                        // A lesser hex holding a tamed rift.
                                         .then(Commands.literal("tamed").executes(TCCommands::hexTamed))))
-                        // Phase 5c: a Vessel with its four anchors, dormant or quiescent (charge 20, ready to drain), you as its contributor.
-                        .then(Commands.literal("vessel")
-                                .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
-                                        .then(Commands.literal("dormant").executes(c -> vessel(c, false)))
-                                        .then(Commands.literal("quiescent").executes(c -> vessel(c, true)))
-                                        // cycle 3c: the break sequence here (a hex at pos breaks; with none, the stand-in plays)
-                                        .then(Commands.literal("breaking").executes(c -> vesselBreak(c, false)))
-                                        .then(Commands.literal("breaking_standin").executes(c -> vesselBreak(c, true)))))
                         // Phase 5a: a Lesser Crimson Portal (the rift route that sets the boss flag needs the eldritch object, a later cycle).
                         .then(Commands.literal("portal")
                                 .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3())
@@ -94,22 +86,6 @@ public final class TCCommands {
                                                 .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 1000))
                                                         .executes(TCCommands::crystal)))))
                         // Phase 6b: lithograph the player, watching themselves (the HUD without the bed operation).
-                        // Phase 5d (render harness): a crater and a painted grove at your feet, as the real ending starts one (tier 3 or 4, radius in blocks).
-                        .then(Commands.literal("grove")
-                                .then(Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(3, 4))
-                                        .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(4, 128))
-                                                .executes(TCCommands::grove))))
-                        // Phase 5d cycle 2d (render harness): one landmark tree variant on the soil block at pos (species greatwood or silverwood, variant 0-3, facing 0-3).
-                        .then(Commands.literal("landmark")
-                                .then(Commands.argument("silver", com.mojang.brigadier.arguments.BoolArgumentType.bool())
-                                        .then(Commands.argument("variant", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 9))
-                                                .then(Commands.argument("facing", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 3))
-                                                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
-                                                                .executes(TCCommands::landmark))))))
-                        // Phase 5d, the teaser: a finished-rite staging at your feet that runs the real ending (record it yourself).
-                        .then(Commands.literal("finale")
-                                .then(Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(3, 4))
-                                        .executes(TCCommands::finale)))
                         .then(Commands.literal("lithograph").executes(TCCommands::lithograph))
                         // U-2 (render harness, QA): lithographed, slot 1 watching the Red-Powered Mind at pos, slot 2 yourself.
                         .then(Commands.literal("lithograph_mind")
@@ -127,10 +103,6 @@ public final class TCCommands {
                                 .then(Commands.literal("release").executes(c -> guard(c, "release", 0)))
                                 .then(Commands.literal("aegis_block").executes(c -> guard(c, "aegis_block", 0)))
                                 .then(Commands.literal("clear").executes(c -> guard(c, "clear", 0))))
-                        // Phase 5d cycle 4b (render harness): a Taint Seed at pos and the grove killing it, without a painter job.
-                        .then(Commands.literal("seeddeath")
-                                .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
-                                        .executes(TCCommands::seedDeath)))
                         // Phase 5b: the crimson state (flesh amount, the ethereal state).
                         .then(Commands.literal("flesh")
                                 .then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 200))
@@ -277,94 +249,25 @@ public final class TCCommands {
     }
 
     private static int hexTamed(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        hex(ctx, true, false); // only a lesser hex is a sink
+        hex(ctx, true, false);
         net.minecraft.core.BlockPos pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
         net.minecraft.server.level.ServerLevel level = ctx.getSource().getLevel();
         if (!(level.getBlockEntity(pos) instanceof dev.movingcastle.thaumicconcilium.block.HexBlockEntity hex)) {
             return 0;
         }
         hex.setHasRift(true);
-        hex.setSinkActive(true);
-        hex.rollSpreads(level.random);
         var rift = com.leclowndu93150.thaumaturge.registry.TTEntities.FLUX_RIFT.get().create(level);
         rift.reseed(level.random.nextInt());
         rift.moveTo(pos.getX() + 0.5, pos.getY() + 3.5, pos.getZ() + 0.5, 0.0F, 0.0F);
         rift.resize(25);
         level.addFreshEntity(rift);
         dev.movingcastle.thaumicconcilium.rift.ConciliumRifts.mark(rift, dev.movingcastle.thaumicconcilium.rift.ConciliumRifts.Kind.TAMED, pos);
-        ctx.getSource().sendSuccess(() -> Component.literal("QA: a hex with a tamed rift; its threshold is about "
-                + hex.threshold() + " burden"), false);
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: a lesser hex with a tamed rift"), false);
         return 1;
-    }
-
-    private static int landmark(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        if (!net.neoforged.fml.ModList.get().isLoaded("dynamictrees")) {
-            ctx.getSource().sendFailure(Component.literal("QA: Dynamic Trees is not loaded"));
-            return 0;
-        }
-        boolean silver = com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx, "silver");
-        var shapes = dev.movingcastle.thaumicconcilium.world.LandmarkShapes.shapes(silver);
-        int variant = Math.min(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "variant"), shapes.size() - 1);
-        var facing = net.minecraft.core.Direction.from2DDataValue(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "facing"));
-        var soil = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-        boolean ok = dev.movingcastle.thaumicconcilium.compat.DynamicTreesLandmarks.grow(ctx.getSource().getLevel(), soil, silver, shapes.get(variant).code(), facing, shapes.get(variant).trunkCap());
-        ctx.getSource().sendSuccess(() -> Component.literal("QA: landmark " + (silver ? "silverwood " : "greatwood ") + variant + (ok ? " grown" : " did not grow")), false);
-        return ok ? 1 : 0;
-    }
-
-    private static int seedDeath(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        var level = ctx.getSource().getLevel();
-        net.minecraft.core.BlockPos pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-        var seed = dev.movingcastle.thaumicconcilium.entity.VesselRite.spawnSeed(level, pos.below(), 0, 0);
-        seed.setTaintReserve(0.0F); // as the tier 3 and 4 endings leave it
-        seed.getPersistentData().putBoolean(dev.movingcastle.thaumicconcilium.entity.VesselEndings.DOOMED_KEY, true);
-        dev.movingcastle.thaumicconcilium.world.GroveSeedDeath.begin(level, seed, level.getGameTime());
-        ctx.getSource().sendSuccess(() -> Component.literal("QA: the grove is killing a Taint Seed at " + pos.toShortString()), false);
-        return 1;
-    }
-
-    private static int grove(CommandContext<CommandSourceStack> ctx) {
-        var level = ctx.getSource().getLevel();
-        int tier = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tier");
-        int radius = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radius");
-        net.minecraft.core.BlockPos hex = net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()).below();
-        var crater = new dev.movingcastle.thaumicconcilium.entity.VesselCrater(hex, 10.0, level.random.nextLong());
-        crater.finish(level);
-        var job = dev.movingcastle.thaumicconcilium.world.GrovePainter.openWithRadius(level, hex, crater, tier, radius, null);
-        ctx.getSource().sendSuccess(() -> Component.literal(job == null ? "QA: no grove (plot chunk)" : "QA: a tier " + tier + " grove of radius " + radius), false);
-        return job == null ? 0 : 1;
     }
 
     private static int verdict(CommandContext<CommandSourceStack> ctx, String verdict) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         return dev.movingcastle.thaumicconcilium.world.QaStaging.verdict(ctx.getSource(), ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "key"), verdict);
-    }
-
-    private static int finale(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer player = ctx.getSource().getPlayerOrException();
-        int tier = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tier");
-        int capitals = dev.movingcastle.thaumicconcilium.world.FinaleStaging.stage(ctx.getSource().getLevel(), player, tier);
-        if (capitals < 0) {
-            ctx.getSource().sendFailure(Component.literal("QA: cannot stage the ending here"));
-            return 0;
-        }
-        ctx.getSource().sendSuccess(() -> Component.literal("QA: a tier " + tier + " rite with " + capitals + " capitals, finishing now (you are moved to the crater's edge)"), false);
-        return 1;
-    }
-
-    private static int vesselBreak(CommandContext<CommandSourceStack> ctx, boolean standIn) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        net.minecraft.core.BlockPos pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-        ServerPlayer player = ctx.getSource().getPlayerOrException();
-        dev.movingcastle.thaumicconcilium.rift.HexSink.qaBreak(ctx.getSource().getLevel(), pos, player.getUUID(), standIn);
-        ctx.getSource().sendSuccess(() -> Component.literal("QA: the break sequence"), false);
-        return 1;
-    }
-
-    private static int vessel(CommandContext<CommandSourceStack> ctx, boolean quiescent) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        net.minecraft.core.BlockPos pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-        ServerPlayer player = ctx.getSource().getPlayerOrException();
-        dev.movingcastle.thaumicconcilium.rift.HexSink.qaVessel(ctx.getSource().getLevel(), pos, player.getUUID(), quiescent);
-        ctx.getSource().sendSuccess(() -> Component.literal("QA: a " + (quiescent ? "quiescent" : "dormant") + " Vessel with four anchors"), false);
-        return 1;
     }
 
     /** A native flux rift (Thaumaturge's own) of that size at {@code pos}. */

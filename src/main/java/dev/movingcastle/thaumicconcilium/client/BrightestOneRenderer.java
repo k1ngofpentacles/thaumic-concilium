@@ -63,8 +63,8 @@ public class BrightestOneRenderer extends EntityRenderer<BrightestOne> {
 
     /**
      * The two billboards about the pose's origin (already turned to the camera): the tinted halo and the white flickering core, at
-     * {@code scale} of the Brightest One's size and {@code bright} of its brightness. The boss draws itself at 1 and 1; the Vessel's
-     * finale draws its wisp smaller and fainter ({@link VesselFinaleDraw}).
+     * {@code scale} of the Brightest One's size and {@code bright} of its brightness. The boss draws itself at 1 and 1.
+     * (The parked Vessel's finale, tag park/vessel-0.25.0, drew its wisp smaller and fainter.)
      */
     static void draw(MultiBufferSource buffers, PoseStack pose, int tint, float age, int tick, float scale, float bright) {
         int frame = FRAME_START + tick % 16;
