@@ -181,6 +181,8 @@ public final class TCClient {
                 ctx -> new CorpseRenderer<>(ctx, TCModelLayers.NETHER_EXPLORER, "nether_explorer"));
         event.registerEntityRenderer(TCEntities.VENGEFUL_GOLEM.get(), VengefulGolemRenderer::new);
         event.registerEntityRenderer(TCEntities.GOLEM_BYDLO.get(), dev.movingcastle.thaumicconcilium.client.mob.GolemBydloRenderer::new);
+        event.registerEntityRenderer(TCEntities.OVERANIMATED.get(), ctx -> new ThaumaturgeRenderer<>(ctx, "overanimated"));
+        event.registerEntityRenderer(TCEntities.ALIVE_LIMB.get(), dev.movingcastle.thaumicconcilium.client.mob.AliveLimbRenderer::new);
         // Phase 8-4: the dropped Protobody is an ordinary item entity drawn by its builtin/entity model, its limbs and the Solid Void.
         event.registerEntityRenderer(TCEntities.PROTOBODY_ITEM.get(), net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
         event.registerEntityRenderer(TCEntities.PROTOLIMB.get(), ProtolimbRenderer::new);

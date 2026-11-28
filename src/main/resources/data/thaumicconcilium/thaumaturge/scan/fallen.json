@@ -2,7 +2,8 @@
   "entities": [
     "thaumicconcilium:nether_explorer",
     "thaumicconcilium:withered_botanist",
-    "thaumicconcilium:vengeful_golem"
+    "thaumicconcilium:vengeful_golem",
+    "thaumicconcilium:overanimated"
   ],
   "key": "thaumicconcilium:scanned/fallen"
 }

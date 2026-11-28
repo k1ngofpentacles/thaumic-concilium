@@ -31,5 +31,6 @@ public final class TCNetwork {
         registrar.playToClient(VesselFlashPayload.TYPE, VesselFlashPayload.STREAM_CODEC, VesselFlashPayload::handle);
         registrar.playToServer(BydloSwingPayload.TYPE, BydloSwingPayload.STREAM_CODEC, BydloSwingPayload::handle);
         registrar.playToClient(GuardFxPayload.TYPE, GuardFxPayload.STREAM_CODEC, GuardFxPayload::handle);
+        registrar.playToClient(BloodBurstPayload.TYPE, BloodBurstPayload.STREAM_CODEC, BloodBurstPayload::handle);
     }
 }

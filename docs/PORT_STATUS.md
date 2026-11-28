@@ -487,6 +487,29 @@ GeckoLib, both sources show on the host skin.
 
 QA chapter `qa_concilium` (spec `tools/qa-quests/specs/concilium.json`).
 
+## U-1: the Overanimated and its Alive Limbs (0.22.0)
+
+Ported 1:1 from `mobs.Overanimated` and `mobs.ThaumGib`, decision U1 A (gated on Thaumic Horizons).
+
+- **Overanimated** (`entity/mob/Overanimated`): follow 32, speed 0.5, health 20, damage 5; goals and targets as the original (player with
+  sight, Thaumaturge and cultist without; head snaps onto the target); gargle_many every 65 ticks. Dies in one tick into six Alive Limbs and a
+  blood burst (`BloodBurstPayload`, `client/BloodBurst`: 50 slime-ball drops), drops nothing, no experience. Natural spawn: biome modifier
+  `overanimated` (weight 5, 1-2, every biome but the Causal Bouillon) with `mod_loaded thaumichorizons`. Egg 0x00FFFF / 0x00008B.
+- **Alive Limb** (`entity/mob/AliveLimb`, `client/mob/AliveLimbRenderer`): types 0..5, attribute 0.85, damage 3. Runs the original's legacy
+  1.7.10 behaviour (ThaumGib never enabled the task AI): targets the nearest visible player within 16 blocks or whoever hurt it, melee only
+  within 2 blocks with a 20-tick cooldown, the 2-6 block lunge, no leap, no Thaumaturge or cultist targets; chase and wander modifier 0.343
+  (`AliveLimb.LEGACY_SPEED`, arithmetic in the notes). Drops one meat chunk (40/30/30) of `nextInt(2)` plus exactly the Looting level (`thaumicconcilium:exact_enchant_bonus`).
+- **Bestiary**: hidden entry `thaumicconcilium:overanimated` (child of `fallen`, conditioned on Horizons, opened by scanning an Overanimated);
+  its page is the original's text and picture. Scanning one also opens `fallen`.
+- Mapping: AI speeds 0.6 map straight onto `MeleeAttackGoal`/stroll (as Quicksilver Elemental); both entity types and the egg are always
+  registered (as the Golem Bydlo), only the spawn and the research are gated.
+- Executive calls: the death event, message and kill credit still happen (1.21); the body is removed in `die` instead of lying through 20 ticks.
+- **Brethren Moon**: with Horizons the terminus meteor shower (`aura/MeteorShowerEffect`) picks uniformly between the stone shower and
+  five persistent Overanimated dropped at the build limit around the block (original `spawnBrethrenMoon`); without Horizons, stone shower only.
+
+Needs in-game testing: the burst (limbs fly out, blood, no drops from the body), limb hunting and lunge, meat drops with a Looting sword, the
+natural spawn in a Horizons pack, the bestiary page after scanning one.
+
 ## Remaining phases (planned)
 
 Dependencies mirror the original's (`required-after: Thaumcraft, ForbiddenMagic, ThaumicTinkerer`):

@@ -174,6 +174,19 @@ public final class TCEntities {
                     dev.movingcastle.thaumicconcilium.entity.mob.Protolimb::new, MobCategory.MISC)
                     .sized(0.6F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(1).build("protolimb"));
 
+    // ---------------------------------------------------------------- U-1 (registered with Horizons in the original; here always, like the
+    // Golem Bydlo: the natural spawn is gated on Horizons in data, the egg is always in the tab)
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Overanimated>> OVERANIMATED =
+            ENTITY_TYPES.register("overanimated", () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.Overanimated>of(
+                    dev.movingcastle.thaumicconcilium.entity.mob.Overanimated::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(8).build("overanimated"));
+
+    /** Original ThaumGib: 0.6 x 0.5; no egg. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.AliveLimb>> ALIVE_LIMB =
+            ENTITY_TYPES.register("alive_limb", () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.AliveLimb>of(
+                    dev.movingcastle.thaumicconcilium.entity.mob.AliveLimb::new, MobCategory.MONSTER)
+                    .sized(0.6F, 0.5F).eyeHeight(0.25F).clientTrackingRange(8).build("alive_limb"));
+
     public static boolean hasBotanist() {
         return WITHERED_BOTANIST != null;
     }

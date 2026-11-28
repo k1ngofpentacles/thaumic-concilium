@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumichorizons"
+    }
+  ],
+  "category": "thaumicconcilium:concilium",
+  "name": "research.thaumicconcilium.overanimated.title",
+  "parents": [
+    "thaumicconcilium:fallen",
+    "thaumaturge:scanned/entity/thaumicconcilium/overanimated"
+  ],
+  "column": -2,
+  "row": -4,
+  "icons": [
+    "thaumicconcilium:textures/gui/overanimated.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicconcilium.overanimated.stage_0"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "autounlock"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumichorizons"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:not",
+    "value": "thaumicconcilium:causal_bouillon"
+  },
+  "spawners": [
+    {
+      "type": "thaumicconcilium:overanimated",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

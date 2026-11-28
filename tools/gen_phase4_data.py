@@ -54,7 +54,7 @@ entry('fallen', -3, -3, f'{NS}:textures/category.png', [f'{NS}:thaumaturges', f'
                 'required_research': [scanned('entity', f'{NS}:withered_botanist')]},
                {'text': f'research.{NS}.fallen.vengeful',
                 'required_research': [scanned('entity', f'{NS}:vengeful_golem')]}])
-w(f'data/{NS}/thaumaturge/scan/fallen.json', {'entities': [f'{NS}:nether_explorer', f'{NS}:withered_botanist', f'{NS}:vengeful_golem'],
+w(f'data/{NS}/thaumaturge/scan/fallen.json', {'entities': [f'{NS}:nether_explorer', f'{NS}:withered_botanist', f'{NS}:vengeful_golem', f'{NS}:overanimated'],
                                               'key': f'{NS}:scanned/fallen'})
 # NETHER_MEMBRANE: secondary, lost, triggered by the membrane; a Nether Explorer grants it outright.
 # FLESH, NETHER, ARMOR, CLOTH 4 each (flesh -> Forbidden Magic's corpus; no cloth aspect in Thaumaturge: fabrico).

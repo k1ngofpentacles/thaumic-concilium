@@ -149,6 +149,10 @@ public final class TCItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> VENGEFUL_GOLEM_SPAWN_EGG =
             egg("vengeful_golem", TCEntities.VENGEFUL_GOLEM);
 
+    /** U-1: the Overanimated's egg (the Alive Limb has none). */
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> OVERANIMATED_SPAWN_EGG =
+            egg("overanimated", TCEntities.OVERANIMATED);
+
     private static DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> egg(String name,
             java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type) {
         return ITEMS.register(name + "_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, 0x00FFFF, 0x00008B,

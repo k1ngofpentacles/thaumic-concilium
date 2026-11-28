@@ -65,6 +65,8 @@ public final class TCSpawns {
         event.put(TCEntities.GOLEM_BYDLO.get(), dev.movingcastle.thaumicconcilium.entity.GolemBydlo.createAttributes().build());
         event.put(TCEntities.VENGEFUL_GOLEM.get(), dev.movingcastle.thaumicconcilium.entity.mob.VengefulGolem.createAttributes().build());
         event.put(TCEntities.PROTOLIMB.get(), dev.movingcastle.thaumicconcilium.entity.mob.Protolimb.createAttributes().build());
+        event.put(TCEntities.OVERANIMATED.get(), dev.movingcastle.thaumicconcilium.entity.mob.Overanimated.createAttributes().build());
+        event.put(TCEntities.ALIVE_LIMB.get(), dev.movingcastle.thaumicconcilium.entity.mob.AliveLimb.createAttributes().build());
         if (TCEntities.hasBotanist()) {
             event.put(TCEntities.WITHERED_BOTANIST.get(), Corpse.createAttributes().build());
         }
@@ -91,6 +93,9 @@ public final class TCSpawns {
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // Original: EntityMob's rule; the biome blacklist and weight are the ConfiguredSpawns biome modifier.
         event.register(TCEntities.VENGEFUL_GOLEM.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // U-1: the monster rule on the ground (the weight and groups are the biome modifier, with Horizons).
+        event.register(TCEntities.OVERANIMATED.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(TCEntities.NETHER_EXPLORER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING,
                 (type, level, reason, pos, random) -> true, RegisterSpawnPlacementsEvent.Operation.REPLACE);

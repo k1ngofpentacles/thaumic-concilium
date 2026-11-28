@@ -16,8 +16,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Original terminus effect ({@code GadomancyIntegration.java:280-299}, stone shower {@code :348-359}): every 600 ticks one random block
- * within 32 blocks is the target of 10 explosive orbs ({@code EntityExplosiveOrb}, strength 20, fire) dropped from the build limit.
- * Unbound (user decision g1-design 6); only the first of the original's meteor kinds exists, the others need mods we do not port.
+ * within 32 blocks is the target of one randomly chosen meteor: 10 explosive orbs ({@code EntityExplosiveOrb}, strength 20, fire) dropped from the build limit
+ * or, with Thaumic Horizons, five falling Overanimated (the Brethren Moon, uniform choice as the original's list). Unbound (user decision
+ * g1-design 6); the Blood Magic and AM2 meteor kinds need mods we do not port.
  * The orb is a vanilla {@link LargeFireball} (no new entity type, no renderer): see {@link MeteorOrb}.
  */
 public record MeteorShowerEffect(Timing timing) implements AuraEffect {
@@ -42,8 +43,34 @@ public record MeteorShowerEffect(Timing timing) implements AuraEffect {
         return 1;
     }
 
+    /** The original's meteor list here: the stone shower, plus the Brethren Moon when Thaumic Horizons is loaded (Blood Magic and AM2 kinds are not ported). */
+    public static int kindCount() {
+        return net.neoforged.fml.ModList.get().isLoaded("thaumichorizons") ? 2 : 1;
+    }
+
     @Override
     public void affectBlock(ServerLevel level, BlockPos origin, BlockPos block) {
+        if (level.random.nextInt(kindCount()) == 0) {
+            stoneShower(level, block);
+        } else {
+            brethrenMoon(level, block);
+        }
+    }
+
+    /** Original {@code spawnBrethrenMoon} ({@code GadomancyIntegration.java:333-346}): five persistent Overanimated drop from the build limit around the block. */
+    public static void brethrenMoon(ServerLevel level, BlockPos block) {
+        for (int i = 0; i < 5; i++) {
+            dev.movingcastle.thaumicconcilium.entity.mob.Overanimated mob =
+                    dev.movingcastle.thaumicconcilium.registry.TCEntities.OVERANIMATED.get().create(level);
+            mob.setPersistenceRequired();
+            mob.moveTo(block.getX() - 2.0 + level.random.nextGaussian() * 4.0, level.getMaxBuildHeight(),
+                    block.getZ() - 2.0 + level.random.nextGaussian() * 4.0, 0.0F, 0.0F);
+            level.addFreshEntity(mob);
+        }
+    }
+
+    /** Original {@code spawnStoneShower}: ten explosive orbs from the build limit. */
+    public static void stoneShower(ServerLevel level, BlockPos block) {
         for (int i = 0; i < ORBS; i++) {
             MeteorOrb orb = new MeteorOrb(level, STRENGTH);
             orb.setPos(block.getX(), level.getMaxBuildHeight(), block.getZ());
