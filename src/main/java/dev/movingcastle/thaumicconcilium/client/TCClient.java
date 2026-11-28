@@ -39,6 +39,7 @@ public final class TCClient {
                 TCItems.INERT_TERRA_CAST_GEM.get(), TCItems.TERRA_CAST_GEM.get());
         event.registerItem(new VerdantCapitalRenderer.Extensions(), TCItems.VERDANT_CAPITAL.get()); // phase 5d cycle 4b: the closed star
         event.registerItem(new VoidItemRenderer.Extensions(), TCItems.PROTOBODY.get(), TCItems.SOLID_VOID.get()); // phase 8-4
+        event.registerItem(new RedPoweredMindRenderer.Item.Extensions(), TCItems.RED_POWERED_MIND.get()); // U-2
         if (TCItems.DRAINAGE_SYRINGE != null) { // phase 10-5: only with Horizons, Botania and Neo Vitae
             event.registerItem(new DrainageSyringeRenderer.Extensions(), TCItems.DRAINAGE_SYRINGE.get());
         }
@@ -187,6 +188,9 @@ public final class TCClient {
         event.registerEntityRenderer(TCEntities.PROTOBODY_ITEM.get(), net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
         event.registerEntityRenderer(TCEntities.PROTOLIMB.get(), ProtolimbRenderer::new);
         event.registerBlockEntityRenderer(dev.movingcastle.thaumicconcilium.registry.TCBlocks.SOLID_VOID_BLOCK_ENTITY.get(), SolidVoidRenderer::new);
+        // U-2: the Red-Powered Mind's brain (block entity) and the creature the vat makes.
+        event.registerBlockEntityRenderer(dev.movingcastle.thaumicconcilium.registry.TCBlocks.RED_POWERED_MIND_BLOCK_ENTITY.get(), RedPoweredMindRenderer::new);
+        event.registerEntityRenderer(TCEntities.RED_POWERED_MIND.get(), RedPoweredMindRenderer.Creature::new);
         if (dev.movingcastle.thaumicconcilium.compat.witchery.WitcheryGate.loaded()) {
             // 10-1b: the original models (docs/design/phase10-look-prebrief.md).
             event.registerEntityRenderer(dev.movingcastle.thaumicconcilium.compat.witchery.NetherPair.CHORT.get(),
@@ -226,6 +230,7 @@ public final class TCClient {
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TCModelLayers.THAUMATURGE, TCModelLayers::biped);
         event.registerLayerDefinition(dev.movingcastle.thaumicconcilium.client.mob.GolemBydloModel.LAYER, dev.movingcastle.thaumicconcilium.client.mob.GolemBydloModel::create);
+        event.registerLayerDefinition(RedPoweredMindModel.LAYER, RedPoweredMindModel::create);
         event.registerLayerDefinition(PontifexRobeModel.LAYER, PontifexRobeModelData::create);
         event.registerLayerDefinition(GildedHelmModel.LAYER, GildedHelmModel::create);
         event.registerLayerDefinition(CrimsonOverlayLayer.ARCHER, CrimsonOverlayLayer::archer);

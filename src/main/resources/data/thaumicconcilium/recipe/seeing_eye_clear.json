@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicconcilium:seeing_eye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumicconcilium:seeing_eye"
+  }
+}

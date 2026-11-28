@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "thaumicconcilium:blocks/red_powered_mind",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumicconcilium:red_powered_mind"
+        }
+      ]
+    }
+  ]
+}

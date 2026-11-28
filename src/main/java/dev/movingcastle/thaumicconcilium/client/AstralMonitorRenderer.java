@@ -11,6 +11,7 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -364,8 +365,12 @@ public final class AstralMonitorRenderer extends BlockEntityWithoutLevelRenderer
     }
 
     private void drawGlyphs(ItemStack stack, PoseStack pose, MultiBufferSource buffers, Minecraft mc) {
-        Optional<UUID> target = AstralMonitor.target(stack);
         PartyStats stats = stack.get(TCDataComponents.MONITOR_STATS.get());
+        if (AstralMonitor.eye(stack).isPresent()) {
+            this.drawMind(stats, pose, buffers, mc);
+            return;
+        }
+        Optional<UUID> target = AstralMonitor.target(stack);
         if (target.isEmpty() || stats == null || !stats.present() || mc.level.getPlayerByUUID(target.get()) == null) {
             return;
         }
@@ -382,6 +387,49 @@ public final class AstralMonitorRenderer extends BlockEntityWithoutLevelRenderer
         sprite(out, pose, 0, -24, 16, stats.mana());
         sprite(out, pose, 16, 0, 0, stats.runes());
         pose.popPose();
+    }
+
+    /**
+     * U-2 (original: the {@code lookX} branch): a bound Seeing Eye shows the mind's four low bits, bit 3 first, as a row of lit or
+     * dark glyphs (x -32, -16, 0, 16 at y -8, z +0.01), each with the original's light flicker (190 + sin(i + tick - rand(2)) * 10 + 10 of
+     * 240 block light, no sky light). The power was written into the monitor by the server ({@code PartyUpdates}); a missing mind draws nothing.
+     */
+    private void drawMind(PartyStats stats, PoseStack pose, MultiBufferSource buffers, Minecraft mc) {
+        if (mc.player == null) {
+            return;
+        }
+        // U2b B: an eye bound to a block that is not a mind has no reading: four dark glyphs (power 0).
+        int power = stats == null || !stats.minded() ? 0 : stats.brains();
+        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(CONSTELLATIONS));
+        pose.pushPose();
+        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+        pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+        pose.translate(0.0F, 0.0F, -0.5F);
+        pose.scale(0.02F, 0.02F, 0.02F);
+        for (int i = 0; i < 4; i++) {
+            int bit = 3 - i;
+            float j = 190.0F + (float) Math.sin(i + mc.player.tickCount - mc.level.random.nextInt(2)) * 10.0F + 10.0F;
+            int light = LightTexture.pack(Mth.clamp(Math.round(j / 16.0F), 0, 15), 0);
+            PoseStack.Pose last = pose.last();
+            int x = -32 + i * 16;
+            int y = -8;
+            float v = (power >> bit & 1) == 1 ? 16.0F : 0.0F;
+            float u0 = LithographHud.COL_BRAIN / 256.0F;
+            float u1 = (LithographHud.COL_BRAIN + 16) / 256.0F;
+            float v0 = v / 256.0F;
+            float v1 = (v + 16) / 256.0F;
+            float z = 0.01F;
+            mindCorner(out, last, x, y + 16, z, u0, v1, light);
+            mindCorner(out, last, x + 16, y + 16, z, u1, v1, light);
+            mindCorner(out, last, x + 16, y, z, u1, v0, light);
+            mindCorner(out, last, x, y, z, u0, v0, light);
+        }
+        pose.popPose();
+    }
+
+    private static void mindCorner(VertexConsumer out, PoseStack.Pose last, float x, float y, float z, float u, float v, int light) {
+        out.addVertex(last, x, y, z).setColor(0xFFFFFFFF).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(light).setNormal(last, 0.0F, 0.0F, 1.0F);
     }
 
     /** One 16 pixel frame of the sprite sheet (original: UtilsFX.drawTexturedQuad at z -0.1). */

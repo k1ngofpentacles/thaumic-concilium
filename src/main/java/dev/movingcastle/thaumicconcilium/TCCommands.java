@@ -111,6 +111,10 @@ public final class TCCommands {
                                 .then(Commands.argument("tier", com.mojang.brigadier.arguments.IntegerArgumentType.integer(3, 4))
                                         .executes(TCCommands::finale)))
                         .then(Commands.literal("lithograph").executes(TCCommands::lithograph))
+                        // U-2 (render harness, QA): lithographed, slot 1 watching the Red-Powered Mind at pos, slot 2 yourself.
+                        .then(Commands.literal("lithograph_mind")
+                                .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                        .executes(TCCommands::lithographMind)))
                         // Phase 7 (render harness, QA): a Valet seal on top of the block at pos, you as its owner, its phrase item named "open sesame".
                         .then(Commands.literal("valet")
                                 .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
@@ -207,6 +211,17 @@ public final class TCCommands {
         dev.movingcastle.thaumicconcilium.lithograph.Lithograph.set(player, new dev.movingcastle.thaumicconcilium.lithograph.Lithograph.State(
                 true, false, java.util.List.of(dev.movingcastle.thaumicconcilium.lithograph.Lithograph.playerTarget(player.getUUID()), "", "", "")));
         ctx.getSource().sendSuccess(() -> Component.literal("QA: lithographed, watching yourself"), false);
+        return 1;
+    }
+
+    private static int lithographMind(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        net.minecraft.core.BlockPos pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+        var link = new dev.movingcastle.thaumicconcilium.item.SeeingEye.Link(ctx.getSource().getLevel().dimension(), pos);
+        dev.movingcastle.thaumicconcilium.lithograph.Lithograph.set(player, new dev.movingcastle.thaumicconcilium.lithograph.Lithograph.State(
+                true, false, java.util.List.of(dev.movingcastle.thaumicconcilium.lithograph.Lithograph.mindTarget(link),
+                        dev.movingcastle.thaumicconcilium.lithograph.Lithograph.playerTarget(player.getUUID()), "", "")));
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: lithographed, slot 1 watching the mind at " + pos.toShortString()), false);
         return 1;
     }
 

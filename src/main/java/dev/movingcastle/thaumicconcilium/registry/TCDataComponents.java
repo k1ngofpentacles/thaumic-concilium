@@ -42,6 +42,11 @@ public final class TCDataComponents {
             COMPONENTS.registerComponentType("monitor_stats", b -> b.persistent(dev.movingcastle.thaumicconcilium.lithograph.PartyStats.CODEC)
                     .networkSynchronized(dev.movingcastle.thaumicconcilium.lithograph.PartyStats.STREAM_CODEC));
 
+    /** U-2: the Red-Powered Mind a Seeing Eye is bound to (dimension and position); absent = unbound. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.movingcastle.thaumicconcilium.item.SeeingEye.Link>> SEEING_EYE_LINK =
+            COMPONENTS.registerComponentType("seeing_eye_link", b -> b.persistent(dev.movingcastle.thaumicconcilium.item.SeeingEye.Link.CODEC)
+                    .networkSynchronized(dev.movingcastle.thaumicconcilium.item.SeeingEye.Link.STREAM_CODEC));
+
     /** A Gem of Rifts' casts, selection and curvature (original NBT MAX_GEMS, CURR, NAME*, META*, DIM*, REVERSE). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.movingcastle.thaumicconcilium.item.RiftGem.State>> RIFT_STATE =
             COMPONENTS.registerComponentType("rift_state", b -> b.persistent(dev.movingcastle.thaumicconcilium.item.RiftGem.State.CODEC)

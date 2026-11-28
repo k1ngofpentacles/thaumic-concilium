@@ -38,6 +38,8 @@ public final class LithographHud implements LayeredDraw.Layer {
     private static final int COL_MANA = 16;
     private static final int COL_BLOOD = 32;
     private static final int COL_HEALTH = 48;
+    /** U-2: the mind glyph (dark at v 0, lit at v 16). */
+    static final int COL_BRAIN = 64;
 
     @Override
     public void render(GuiGraphics graphics, DeltaTracker delta) {
@@ -67,6 +69,19 @@ public final class LithographHud implements LayeredDraw.Layer {
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, pulse);
         List<PartyStats> party = PartyStatusPayload.current;
+        // U-2: the Red-Powered Mind slots' four glyphs, turned a hair with the blink (original: glRotated(blinkTimer / 30) about the origin).
+        graphics.pose().pushPose();
+        graphics.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(blink / 30.0F));
+        for (int i = 0; i < Math.min(4, party.size()); i++) {
+            if (party.get(i).minded()) {
+                for (int bit = 3; bit >= 0; bit--) {
+                    int[] at = brainGlyph(i, bit);
+                    graphics.blit(CONSTELLATIONS, at[0], at[1], 16, 16, COL_BRAIN, (party.get(i).brains() >> bit & 1) == 1 ? 16.0F : 0.0F,
+                            16, 16, 256, 256);
+                }
+            }
+        }
+        graphics.pose().popPose();
         for (int i = 0; i < Math.min(4, party.size()); i++) {
             PartyStats s = party.get(i);
             if (!s.present()) {
@@ -80,6 +95,17 @@ public final class LithographHud implements LayeredDraw.Layer {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.disableBlend();
         graphics.pose().popPose();
+    }
+
+    /** Where bit {@code bit} (3 is the leftmost or topmost) of a mind slot's reading is drawn (original: ClientEvents 287-330). */
+    static int[] brainGlyph(int slot, int bit) {
+        int along = 36 - bit * 12;
+        return switch (slot) {
+            case 0 -> new int[] {5, 25 + along};
+            case 1 -> new int[] {30 + along, 3};
+            case 2 -> new int[] {102 - bit * 3, 20 + along};
+            default -> new int[] {30 + along, 100 - bit * 3};
+        };
     }
 
     private static void glyph(GuiGraphics graphics, int[] at, int column, int value) {

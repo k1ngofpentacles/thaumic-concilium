@@ -35,9 +35,18 @@ public class AstralMonitor extends Item {
         return wand == null ? ItemStack.EMPTY : wand;
     }
 
-    /** Whether {@code wand} may go in a monitor: a wand signed by a player (original: a non-empty Xylography tag). */
+    /**
+     * Whether {@code wand} may go in a monitor: a wand signed by a player (original: a non-empty Xylography tag) or, since U-2, a
+     * Seeing Eye bound to a Red-Powered Mind (original: a Crystalline Eye with {@code lookX}). The slot's item stays in the
+     * {@code monitor_wand} component whichever it is.
+     */
     public static boolean fits(ItemStack wand) {
-        return Xylography.signer(wand).isPresent();
+        return Xylography.signer(wand).isPresent() || SeeingEye.bound(wand);
+    }
+
+    /** The mind a monitor's Seeing Eye is bound to, if it holds one. */
+    public static Optional<SeeingEye.Link> eye(ItemStack monitor) {
+        return SeeingEye.link(wand(monitor));
     }
 
     /** The player a monitor watches (the signer of its wand). */
@@ -47,7 +56,7 @@ public class AstralMonitor extends Item {
 
     /** Whether a monitor is watching someone, which is what the Lithographer accepts. */
     public static boolean watching(ItemStack stack) {
-        return stack.getItem() instanceof AstralMonitor && target(stack).isPresent();
+        return stack.getItem() instanceof AstralMonitor && (target(stack).isPresent() || eye(stack).isPresent());
     }
 
     @Override
@@ -71,5 +80,8 @@ public class AstralMonitor extends Item {
         Optional<Xylography.Signer> signer = Xylography.signer(wand(stack));
         signer.ifPresent(s -> tooltip.add(Component.translatable("thaumicconcilium.tooltip.monitor").withStyle(ChatFormatting.BLUE)
                 .append(Component.literal(" " + s.name()).withStyle(ChatFormatting.RESET))));
+        // Original: "Watching: X: .. Y: .. Z: .." for an eye bound to a mind.
+        eye(stack).ifPresent(l -> tooltip.add(Component.translatable("thaumicconcilium.tooltip.monitor").withStyle(ChatFormatting.BLUE)
+                .append(Component.literal(" X: " + l.pos().getX() + " Y: " + l.pos().getY() + " Z: " + l.pos().getZ()).withStyle(ChatFormatting.RESET))));
     }
 }

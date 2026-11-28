@@ -153,6 +153,12 @@ public final class TCItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> OVERANIMATED_SPAWN_EGG =
             egg("overanimated", TCEntities.OVERANIMATED);
 
+    /** U-2: the Red-Powered Mind block (no egg: the creature is a transient step of the infusion) and the Seeing Eye. */
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> RED_POWERED_MIND = ITEMS.registerSimpleBlockItem(
+            "red_powered_mind", TCBlocks.RED_POWERED_MIND, new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<dev.movingcastle.thaumicconcilium.item.SeeingEye> SEEING_EYE = ITEMS.register("seeing_eye",
+            () -> new dev.movingcastle.thaumicconcilium.item.SeeingEye(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     private static DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> egg(String name,
             java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type) {
         return ITEMS.register(name + "_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, 0x00FFFF, 0x00008B,

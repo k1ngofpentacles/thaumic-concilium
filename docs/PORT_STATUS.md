@@ -510,6 +510,35 @@ Ported 1:1 from `mobs.Overanimated` and `mobs.ThaumGib`, decision U1 A (gated on
 Needs in-game testing: the burst (limbs fly out, blood, no drops from the body), limb hunting and lunge, meat drops with a Looting sword, the
 natural spawn in a Horizons pack, the bestiary page after scanning one.
 
+## U-2: the Red-Powered Mind and the Seeing Eye (0.23.0)
+
+Decision U2 A (our own eye item, in Concilium); U2a A and U2c A confirmed, U2b answered B (the eye binds to any block).
+
+- **Block** `red_powered_mind` (`block/RedPoweredMind*`): hardness 0.7, resistance 1.0, light 7, original bounds, no occlusion, emits nothing, drops itself.
+  Stores `getBestNeighborSignal` (0 to 15) in the tile (`Power`, synced in the update tag) on every neighbour change; **no server ticker**
+  (one scheduled tick after placing reads the first value: the tile does not exist yet inside `onPlace`). Client ticker: the brain eases towards the
+  nearest player within 6 blocks (0.04), else drifts 0.01 rad per tick. Drawn by `client/RedPoweredMindRenderer` with `RedPoweredMindModel`, the original's
+  four boxes (128 x 64) and texture; the item is a builtin/entity BEWLR (the original's inventory pass); the creature shows the cord.
+- **Record** (`world/MindRecord`, U2c A): per-dimension saved data, position to power, written on place, change and removal; `MindRecord.power(server, dim, pos)`
+  is one map lookup, -1 when no mind, never loads a chunk.
+- **Creature infusion** `creature_infusion/red_powered_mind`: Mad Thaumaturge -> `red_powered_mind` entity, the original's 12 components in order
+  (3 Liquid Death buckets, repeater, 6 redstone blocks, void seed, comparator), vitreus 64, cognitio 64, sensus 32, machina 32, instability 4 (display 2),
+  gated on the research as the other Bydlo-chain recipes. The entity (`entity/mob/RedPoweredMind`, 1 x 1, no AI) becomes the block on its first tick.
+- **Research** `red_powered_mind` (9, 4), complexity 3, hidden, warp 5; parents `brain_littering`, `thaumaturge:liquid_death`, hidden `thaumaturge:base_eldritch`
+  (stands in for ELDRITCHMINOR); original name, subtitle and both pages; the third paragraph and the crucible page are the port's (the eye).
+- **Seeing Eye** `seeing_eye` (`item/SeeingEye`, stack 1): crucible, spider eye + vitreus 2 + sensus 4 (U2a A, listed on the research page). Right-click any block
+  binds it (component `seeing_eye_link`: dimension and position); U2b B, as Automagy: a monitor bound to a non-mind reads -1 and draws four dark glyphs, as does its Lithograph HUD slot. Tooltip "Linked to X Y Z (dimension)". A lone eye in the
+  crafting grid gives a fresh unbound one. Icon: the vanilla spider eye with a cold blue tint (final, must read apart from the vanilla eye) (model `item/seeing_eye.json` only).
+- **Astral Monitor** takes a bound eye in its slot (the `monitor_wand` component holds either); the held monitor gets the mind's power in `monitor_stats`
+  (`brains`) within the 10-tick beat, only on change, removed when the mind is gone; first person draws the original's four glyphs (bit 3 first, original
+  placement and light flicker). **Lithographer** accepts a monitor with a bound eye and writes `mind:<dimension>;x;y;z`; the party payload carries `brains`
+  (-1 for player slots) and the HUD draws four glyphs per mind slot at the original's positions with the slight blink turn.
+- Lane calls: the creature drops the block item where its cell is not air (the original lost the craft); the eye is read at any distance and dimension (U2c A);
+  `PartyStats` gained a fifth field `brains` instead of a second array; `PartyUpdates.step` and `updateMonitor` are public for the tests; `/thaumicconcilium qa lithograph_mind <pos>`.
+
+Needs in-game testing: the vat makes the mind (the creature appears on release and becomes the block), the brain turning and its look, power 0 to 15 from redstone,
+binding and clearing the eye, the monitor's glyphs at two powers, the Lithograph HUD slot, the eye icon.
+
 ## Remaining phases (planned)
 
 Dependencies mirror the original's (`required-after: Thaumcraft, ForbiddenMagic, ThaumicTinkerer`):

@@ -115,6 +115,21 @@ public class LithographerBlockEntity extends BlockEntity implements Container {
     }
 
     /**
+     * What a monitor in a slot watches, as the descriptor stored in the sleeper's lithograph: {@code player:<uuid>} for a signed wand,
+     * {@code mind:<dimension>;x;y;z} (U-2) for a bound Seeing Eye, empty for an empty slot (original: a placeholder string).
+     */
+    public static String descriptor(ItemStack monitor) {
+        if (!(monitor.getItem() instanceof AstralMonitor)) {
+            return "";
+        }
+        Optional<UUID> id = AstralMonitor.target(monitor);
+        if (id.isPresent()) {
+            return Lithograph.playerTarget(id.get());
+        }
+        return AstralMonitor.eye(monitor).map(Lithograph::mindTarget).orElse("");
+    }
+
+    /**
      * Original operation, at the end of the deploy: a Vis Condenser directly above, a destabilized crystal of sensus
      * (32 or more) above that, the head of a bed below, and a sleeping player within two blocks of it. The player is
      * lithographed with the four monitored targets and the crystal pays 32.
@@ -146,8 +161,7 @@ public class LithographerBlockEntity extends BlockEntity implements Container {
         List<String> targets = new ArrayList<>(SLOTS);
         for (ItemStack monitor : this.items) {
             // Empty slots watch nobody (original: a placeholder string).
-            Optional<UUID> id = monitor.getItem() instanceof AstralMonitor ? AstralMonitor.target(monitor) : Optional.empty();
-            targets.add(id.map(Lithograph::playerTarget).orElse(""));
+            targets.add(descriptor(monitor));
         }
         Lithograph.State old = Lithograph.get(sleeper);
         Lithograph.set(sleeper, new Lithograph.State(true, old.relieved(), targets));

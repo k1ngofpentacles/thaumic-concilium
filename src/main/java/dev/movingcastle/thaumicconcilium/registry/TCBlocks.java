@@ -110,6 +110,19 @@ public final class TCBlocks {
             BLOCK_ENTITIES.register("solid_void", () -> BlockEntityType.Builder.of(
                     dev.movingcastle.thaumicconcilium.block.SolidVoidBlockEntity::new, SOLID_VOID.get()).build(null));
 
+    /**
+     * U-2. Original: flesh material, hardness 0.7, resistance 1.0, light 7, "gore" sound (here the honey block's, the squelchiest host
+     * type), no occlusion. The brain is drawn by the block entity renderer; particles use Thaumaturge's flesh block.
+     */
+    public static final DeferredBlock<dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlock> RED_POWERED_MIND = BLOCKS.register(
+            "red_powered_mind", () -> new dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.7F, 1.0F).lightLevel(s -> 7)
+                            .sound(SoundType.HONEY_BLOCK).noOcclusion()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlockEntity>> RED_POWERED_MIND_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("red_powered_mind", () -> BlockEntityType.Builder.of(
+                    dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlockEntity::new, RED_POWERED_MIND.get()).build(null));
+
     private TCBlocks() {
     }
 }

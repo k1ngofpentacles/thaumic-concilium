@@ -96,6 +96,36 @@ public final class Lithograph {
         set(player, new State(s.lithographed(), s.relieved(), new ArrayList<>(targets)));
     }
 
+    /** U-2: a Red-Powered Mind a monitor's Seeing Eye is bound to, {@code mind:<dimension id>;x;y;z} (original: {@code dim;x;y;z}). */
+    public static final String MIND_KIND = "mind:";
+
+    public static String mindTarget(dev.movingcastle.thaumicconcilium.item.SeeingEye.Link link) {
+        return link.descriptor();
+    }
+
+    /** The link a {@code mind:} descriptor names, or null for any other kind or a malformed one. */
+    @javax.annotation.Nullable
+    public static dev.movingcastle.thaumicconcilium.item.SeeingEye.Link parseMind(String target) {
+        if (!target.startsWith(MIND_KIND)) {
+            return null;
+        }
+        String[] parts = target.substring(MIND_KIND.length()).split(";");
+        if (parts.length != 4) {
+            return null;
+        }
+        try {
+            net.minecraft.resources.ResourceLocation dim = net.minecraft.resources.ResourceLocation.tryParse(parts[0]);
+            if (dim == null) {
+                return null;
+            }
+            return new dev.movingcastle.thaumicconcilium.item.SeeingEye.Link(
+                    net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dim),
+                    new net.minecraft.core.BlockPos(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3])));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     public static String playerTarget(UUID id) {
         return PLAYER_KIND + id;
     }

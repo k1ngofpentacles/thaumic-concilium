@@ -27,22 +27,41 @@ import net.neoforged.fml.ModList;
  *   <li>{@code mana}: -1 (hidden) or 0 to 9, the tenths of the mana held in Botania mana items minus one, as the
  *   original did (Botania only);</li>
  *   <li>{@code runes}: -1 (hidden) or 0 to 9, the same for Thaumaturge's runic shielding (charge over its maximum).</li>
+ *   <li>{@code brains}: U-2, -1 or the 0 to 15 power a watched Red-Powered Mind stores (original: the party packet's {@code brains});
+ *   a slot is either a player (health 0 or more) or a mind (brains 0 or more).</li>
  * </ul>
  * {@link #NONE} (health -1) is an empty slot or a player who is not in this dimension.
  */
-public record PartyStats(int health, int blood, int mana, int runes) {
+public record PartyStats(int health, int blood, int mana, int runes, int brains) {
     public static final PartyStats NONE = new PartyStats(-1, -1, -1, -1);
     public static final Codec<PartyStats> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.fieldOf("health").forGetter(PartyStats::health),
             Codec.INT.fieldOf("blood").forGetter(PartyStats::blood),
             Codec.INT.fieldOf("mana").forGetter(PartyStats::mana),
-            Codec.INT.fieldOf("runes").forGetter(PartyStats::runes)).apply(i, PartyStats::new));
+            Codec.INT.fieldOf("runes").forGetter(PartyStats::runes),
+            Codec.INT.optionalFieldOf("brains", -1).forGetter(PartyStats::brains)).apply(i, PartyStats::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, PartyStats> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, PartyStats::health, ByteBufCodecs.VAR_INT, PartyStats::blood,
-            ByteBufCodecs.VAR_INT, PartyStats::mana, ByteBufCodecs.VAR_INT, PartyStats::runes, PartyStats::new);
+            ByteBufCodecs.VAR_INT, PartyStats::mana, ByteBufCodecs.VAR_INT, PartyStats::runes,
+            ByteBufCodecs.VAR_INT, PartyStats::brains, PartyStats::new);
+
+    /** A player's readings (no mind). */
+    public PartyStats(int health, int blood, int mana, int runes) {
+        this(health, blood, mana, runes, -1);
+    }
+
+    /** A slot that reads a Red-Powered Mind: only {@code brains} (its stored power, 0 to 15, or -1 when no mind is there). */
+    public static PartyStats mind(int power) {
+        return new PartyStats(-1, -1, -1, -1, power);
+    }
 
     public boolean present() {
         return this.health >= 0;
+    }
+
+    /** Whether this slot shows a mind's power (original: {@code brains[i] != -1}). */
+    public boolean minded() {
+        return this.brains >= 0;
     }
 
     /** The stats of {@code target}, or {@link #NONE} if they are not in {@code level} (original: same world, by name). */

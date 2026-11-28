@@ -187,6 +187,12 @@ public final class TCEntities {
                     dev.movingcastle.thaumicconcilium.entity.mob.AliveLimb::new, MobCategory.MONSTER)
                     .sized(0.6F, 0.5F).eyeHeight(0.25F).clientTrackingRange(8).build("alive_limb"));
 
+    /** U-2: the creature the Red-Powered Mind infusion makes; it turns into the block on its first tick. Original: 1 x 1. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.RedPoweredMind>> RED_POWERED_MIND =
+            ENTITY_TYPES.register("red_powered_mind", () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.RedPoweredMind>of(
+                    dev.movingcastle.thaumicconcilium.entity.mob.RedPoweredMind::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).noSummon().clientTrackingRange(8).build("red_powered_mind"));
+
     public static boolean hasBotanist() {
         return WITHERED_BOTANIST != null;
     }

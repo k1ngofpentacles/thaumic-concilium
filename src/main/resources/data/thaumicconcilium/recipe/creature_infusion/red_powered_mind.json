@@ -1,0 +1,68 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "thaumicconcilium:mad_thaumaturge",
+    "output": "thaumicconcilium:red_powered_mind"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:liquid_death_bucket"
+    },
+    {
+      "item": "minecraft:repeater"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "thaumaturge:liquid_death_bucket"
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:liquid_death_bucket"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 32
+    }
+  ],
+  "instability": 4,
+  "requires": {
+    "entry": "thaumicconcilium:red_powered_mind",
+    "stage": 1
+  }
+}

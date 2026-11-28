@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:spider_eye"
+  },
+  "research": {
+    "entry": "thaumicconcilium:red_powered_mind",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicconcilium:seeing_eye"
+  }
+}
