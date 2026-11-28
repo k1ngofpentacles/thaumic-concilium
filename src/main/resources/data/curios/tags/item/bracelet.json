@@ -1,9 +1,6 @@
 {
   "replace": false,
   "values": [
-    "thaumicconcilium:iron_bracelet",
-    "thaumicconcilium:thaumium_bracelet",
-    "thaumicconcilium:void_bracelet",
     {
       "id": "thaumicconcilium:livingwood_bracelet",
       "required": false
@@ -16,9 +13,18 @@
       "id": "thaumicconcilium:terrasteel_bracelet",
       "required": false
     },
-    "thaumicconcilium:infernal_bracelet",
-    "thaumicconcilium:tainted_bracelet",
-    "thaumicconcilium:eldritch_bracelet",
+    {
+      "id": "thaumicconcilium:infernal_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicconcilium:tainted_bracelet",
+      "required": false
+    },
+    {
+      "id": "thaumicconcilium:eldritch_bracelet",
+      "required": false
+    },
     {
       "id": "thaumicconcilium:blood_bracelet",
       "required": false

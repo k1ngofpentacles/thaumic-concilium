@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
     }
   ],
   "type": "thaumaturge:infusion",

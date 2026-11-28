@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
+    }
+  ],
   "category": "thaumicconcilium:concilium",
   "name": "research.thaumicconcilium.infernal_bracelet.title",
   "parents": [

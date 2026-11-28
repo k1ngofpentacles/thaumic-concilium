@@ -1,0 +1,102 @@
+package dev.movingcastle.thaumicconcilium.integration.thaumicbases;
+
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletCastGate;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletChannelEndedEvent;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletStance;
+import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
+import dev.movingcastle.thaumicconcilium.item.ThaumaturgeDrum;
+import dev.movingcastle.thaumicconcilium.spell.ChannelEvents;
+import dev.movingcastle.thaumicconcilium.spell.DrumCastable;
+import dev.movingcastle.thaumicconcilium.spell.DrumStance;
+import dev.movingcastle.thaumicconcilium.spell.ShieldFoci;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+
+/**
+ * Concilium's hooks on Thaumic Bases' bracelet API (B2): the drum stance, the guard stance gate and the channel-ended
+ * subscriber (what {@code BraceletCasting} used to call directly). Loaded only with Thaumic Bases, from
+ * {@link dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat#commonSetup()}; the rest of the mod reaches Bases
+ * through that facade.
+ */
+public final class BasesHooks {
+    private BasesHooks() {
+    }
+
+    /** Common setup: registers the stance, the gate and the event subscriber. */
+    public static void init() {
+        BraceletApi.addStance(new DrumBraceletStance());
+        BraceletApi.addCastGate(BasesHooks::guardGate);
+        NeoForge.EVENT_BUS.addListener(BasesHooks::channelEnded);
+    }
+
+    /**
+     * The drum stance: a bracelet in the main hand and a drum in the off hand. The drum is no caster, so the main-hand bracelet
+     * casts from the cast key, on plain main-hand terms, whatever else is worn. The cast key's refusal and wrapper are the
+     * drum's: only spells that need no aim ({@link DrumCastable}), flagged as a stance cast ({@link DrumStance}).
+     */
+    private static final class DrumBraceletStance implements BraceletStance {
+        @Override
+        public boolean applies(LivingEntity entity) {
+            return entity.getMainHandItem().getItem() instanceof CastingBracelet
+                    && entity.getOffhandItem().getItem() instanceof ThaumaturgeDrum;
+        }
+
+        @Override
+        public boolean allow(ServerPlayer player, ItemStack focus) {
+            if (DrumCastable.isCastable(focus, player.registryAccess())) {
+                return true;
+            }
+            player.displayClientMessage(Component.translatable("message.thaumicconcilium.bracelet_drum_undirected")
+                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC), true);
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    TTSounds.WANDFAIL.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
+            return false;
+        }
+
+        @Override
+        public void run(ServerPlayer player, Runnable cast) {
+            DrumStance.run(player, cast);
+        }
+    }
+
+    /** The guard stance: a worn bracelet behind a shield only casts what needs no aim past it ({@link ShieldFoci}). */
+    private static boolean guardGate(ServerPlayer player, ItemStack bracelet, ItemStack focus, boolean stance) {
+        if (!stance && bracelet != player.getOffhandItem() && ShieldFoci.holdsShield(player)
+                && !ShieldFoci.castableBehindShield(focus, player.registryAccess())) {
+            player.displayClientMessage(Component.translatable("message.thaumicconcilium.bracelet_shield_busy")
+                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC), true);
+            return false;
+        }
+        return true;
+    }
+
+    /** Warp Extraction's throw, Spotlight's overheat... after a keyed channel is let go. */
+    private static void channelEnded(BraceletChannelEndedEvent event) {
+        ChannelEvents.channelEnded(event.player(), event.spell(), event.ticksUsed());
+    }
+
+    // ------------------------------------------------------------------ the facade's answers
+
+    public static boolean isBracelet(ItemStack stack) {
+        return BraceletApi.isBracelet(stack);
+    }
+
+    public static Object volleyToken() {
+        return BraceletApi.volleyToken();
+    }
+
+    public static ItemStack casting() {
+        return BraceletApi.casting();
+    }
+
+    public static void cancel(ServerPlayer player) {
+        BraceletApi.cancel(player);
+    }
+}

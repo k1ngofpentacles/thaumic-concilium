@@ -15,8 +15,6 @@ public final class TCNetwork {
         registrar.playToClient(FireworkBurstPayload.TYPE, FireworkBurstPayload.STREAM_CODEC, FireworkBurstPayload::handle);
         registrar.playToServer(EtherealRangePayload.TYPE, EtherealRangePayload.STREAM_CODEC, EtherealRangePayload::handle);
         registrar.playToServer(MillSelectPayload.TYPE, MillSelectPayload.STREAM_CODEC, MillSelectPayload::handle);
-        registrar.playToServer(BraceletCastPayload.TYPE, BraceletCastPayload.STREAM_CODEC, BraceletCastPayload::handle);
-        registrar.playToClient(BraceletFxPayload.TYPE, BraceletFxPayload.STREAM_CODEC, BraceletFxPayload::handle);
         registrar.playToClient(LithographSyncPayload.TYPE, LithographSyncPayload.STREAM_CODEC, LithographSyncPayload::handle);
         registrar.playToClient(QuicksilverFlowPayload.TYPE, QuicksilverFlowPayload.STREAM_CODEC, QuicksilverFlowPayload::handle);
         registrar.playToClient(PartyStatusPayload.TYPE, PartyStatusPayload.STREAM_CODEC, PartyStatusPayload::handle);
@@ -25,7 +23,6 @@ public final class TCNetwork {
         registrar.playToClient(CrimsonStatePayload.TYPE, CrimsonStatePayload.STREAM_CODEC, CrimsonStatePayload::handle);
         registrar.playToServer(PontifexTogglePayload.TYPE, PontifexTogglePayload.STREAM_CODEC, PontifexTogglePayload::handle);
         registrar.playToClient(BindingPayload.TYPE, BindingPayload.STREAM_CODEC, BindingPayload::handle);
-        registrar.playToServer(BraceletFocusPayload.TYPE, BraceletFocusPayload.STREAM_CODEC, BraceletFocusPayload::handle);
         registrar.playToClient(DaggerFxPayload.TYPE, DaggerFxPayload.STREAM_CODEC, DaggerFxPayload::handle);
         registrar.playToServer(DaggerStabPayload.TYPE, DaggerStabPayload.STREAM_CODEC, DaggerStabPayload::handle);
         registrar.playToClient(VesselFlashPayload.TYPE, VesselFlashPayload.STREAM_CODEC, VesselFlashPayload::handle);

@@ -45,6 +45,10 @@ entry('riposte_focus', 4, 1, f'focus:{NS}:riposte',
 entry('aegis_focus', 3, 1, f'focus:{NS}:aegis',
       [f'{NS}:riposte_focus', f'{T}:runic_shielding'],
       [('praemunio', 15), ('praecantatio', 10), ('aversio', 5)], complexity=2)
+# B2: both entries hang on casting_bracelets (a Thaumic Bases-gated entry), so they exist only with Thaumic Bases.
+for _name in ('riposte_focus', 'aegis_focus'):
+    _p = f'data/{NS}/thaumaturge/research_entry/{_name}.json'
+    w(_p, {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'thaumicbases'}]} | r(_p))
 
 # ---------------------------------------------------------------- art (original; shapes rasterised with 4 x 4 supersampling)
 SS = 4

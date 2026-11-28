@@ -9,7 +9,7 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.block.LithographerBlock;
-import dev.movingcastle.thaumicconcilium.item.CastingBracelet;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import dev.movingcastle.thaumicconcilium.registry.TCBlocks;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -45,7 +45,7 @@ public final class LithographerBuilder {
     }
 
     private static boolean wand(ItemStack stack) {
-        return stack.getItem() instanceof ItemWand && !(stack.getItem() instanceof CastingBracelet);
+        return stack.getItem() instanceof ItemWand && !ThaumicBasesCompat.isBracelet(stack);
     }
 
     private static boolean bedHead(BlockState state) {

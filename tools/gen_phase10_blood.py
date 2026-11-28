@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from genlib import *
 
 NEOVITAE = [{'type': 'neoforge:mod_loaded', 'modid': 'neovitae'}]
+BRACELET_MODS = NEOVITAE + [{'type': 'neoforge:mod_loaded', 'modid': 'thaumicbases'}]   # B2: bracelets need Thaumic Bases
 SYRINGE_MODS = [{'type': 'neoforge:mod_loaded', 'modid': m} for m in ('thaumichorizons', 'botania', 'neovitae')]
 
 
@@ -36,12 +37,12 @@ infusion('blood_bracelet', 'blood_bracelet',
          [('instrumentum', 32), ('desiderium', 128), ('victus', 64), ('praecantatio', 64)],
          it('forbiddenmagic:blood_staff_rod'),
          [it('wand_cap_iron'), it('salis_mundus'), brick, it('wand_cap_iron'), it('salis_mundus'), brick], 5, 'blood_bracelet')
-conditioned(f'data/{NS}/recipe/infusion/blood_bracelet.json', NEOVITAE)
+conditioned(f'data/{NS}/recipe/infusion/blood_bracelet.json', BRACELET_MODS)
 # Original grid 3,1, parent TCBASES (the bracelet base entry), hidden parents the iron bracelet (the same entry), ROD_blood, CAP_alchemical. Warp 1.
 entry('blood_bracelet', 8, 3, f'{NS}:blood_bracelet',
       [f'{NS}:casting_bracelets', '~forbiddenmagic:rod_blood_staff', '~forbiddenmagic:cap_alchemical'],
       [('instrumentum', 10), ('desiderium', 15), ('victus', 10)], [f'{NS}:infusion/blood_bracelet'], warp=1)
-conditioned(f'data/{NS}/thaumaturge/research_entry/blood_bracelet.json', NEOVITAE)
+conditioned(f'data/{NS}/thaumaturge/research_entry/blood_bracelet.json', BRACELET_MODS)
 
 # ---------------------------------------------------------------- Drainage Syringe (original DRAINAGESYRINGE)
 # Infusion, instability 10: tool 64, life 128, hunger 64, void 128, slime 32. Centre: Horizons' injector.

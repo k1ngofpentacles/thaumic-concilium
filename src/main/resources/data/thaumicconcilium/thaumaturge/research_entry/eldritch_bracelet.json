@@ -1,8 +1,15 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
+    }
+  ],
   "category": "thaumicconcilium:concilium",
   "name": "research.thaumicconcilium.eldritch_bracelet.title",
   "parents": [
-    "thaumicconcilium:void_bracelet"
+    "~thaumicbases:void_bracelet",
+    "thaumicconcilium:casting_bracelets"
   ],
   "column": 6,
   "row": 4,

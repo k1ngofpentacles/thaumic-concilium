@@ -1,14 +1,20 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
+    }
+  ],
   "category": "thaumicconcilium:concilium",
   "name": "research.thaumicconcilium.casting_bracelets.title",
   "parents": [
     "thaumicconcilium:concilium",
-    "~thaumaturge:cap_thaumium"
+    "~thaumicbases:iron_bracelet"
   ],
   "column": 5,
   "row": 1,
   "icons": [
-    "thaumicconcilium:iron_bracelet"
+    "thaumicbases:iron_bracelet"
   ],
   "stages": [
     {
@@ -23,10 +29,7 @@
     },
     {
       "text": "research.thaumicconcilium.casting_bracelets.stage_1",
-      "recipes": [
-        "thaumicconcilium:arcane_workbench/iron_bracelet",
-        "thaumicconcilium:arcane_workbench/thaumium_bracelet"
-      ]
+      "recipes": []
     }
   ],
   "note_aspects": [

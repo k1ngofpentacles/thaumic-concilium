@@ -15,6 +15,7 @@ import java.util.UUID;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -61,7 +62,7 @@ public final class ReflectionRefund {
         if (share <= 0.0F) {
             return;
         }
-        ItemStack wand = BraceletCasting.casting();
+        ItemStack wand = ThaumicBasesCompat.casting();
         if (wand.isEmpty()) {
             wand = CasterHands.held(player);
         }

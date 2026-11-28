@@ -68,7 +68,7 @@ public final class WarpExtractionEffect extends AbstractEffectBehavior {
             }
             player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             player.stopUsingItem();
-            dev.movingcastle.thaumicconcilium.spell.BraceletCasting.cancel(player);
+            dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.cancel(player);
             return;
         }
         // Held (the original's using tick): draw in the charge you're looking at, within 32 blocks; release throws it

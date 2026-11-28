@@ -7,7 +7,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellStats;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.mojang.serialization.MapCodec;
 import dev.movingcastle.thaumicconcilium.registry.TCSpellBehaviors;
-import dev.movingcastle.thaumicconcilium.spell.BraceletCasting;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import dev.movingcastle.thaumicconcilium.spell.Riposte;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +32,7 @@ public final class RiposteDelivery implements SpellBehavior {
     public void execute(CastContext ctx, List<SpellTarget> incoming) {
         if (ctx.caster() instanceof ServerPlayer player && ctx.hasNext()) {
             int ticks = Math.round(Math.max(1, ctx.setting("window")) * SECONDS_PER_STEP * 20 * ctx.state().get(SpellStats.DURATION));
-            Riposte.arm(player, ctx.continuation(), ticks, BraceletCasting.volleyToken());
+            Riposte.arm(player, ctx.continuation(), ticks, ThaumicBasesCompat.volleyToken());
         }
     }
 

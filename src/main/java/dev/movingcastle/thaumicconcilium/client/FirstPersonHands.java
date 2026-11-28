@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
-import dev.movingcastle.thaumicconcilium.item.CastingBracelet;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import net.neoforged.bus.api.EventPriority;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -86,7 +86,7 @@ public final class FirstPersonHands {
     /** The off-hand drum stance: a drum in the off hand, the main hand empty or holding a casting bracelet. */
     private static boolean offHandDrum(LocalPlayer player) {
         return player.getOffhandItem().getItem() instanceof ThaumaturgeDrum
-                && (player.getMainHandItem().isEmpty() || player.getMainHandItem().getItem() instanceof CastingBracelet);
+                && (player.getMainHandItem().isEmpty() || ThaumicBasesCompat.isBracelet(player.getMainHandItem()));
     }
 
     // Highest, so the bracelet's own hand renderer (which would draw the main hand again) never sees these events.
@@ -131,7 +131,7 @@ public final class FirstPersonHands {
             ItemStack main = player.getMainHandItem();
             boolean playing = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.OFF_HAND;
             drawDrum(player, stack, pose, buffers, light, event, player.getMainArm() == HumanoidArm.LEFT ? -1.0F : 1.0F,
-                    playing, main.getItem() instanceof CastingBracelet ? main : ItemStack.EMPTY, playing || main.isEmpty());
+                    playing, ThaumicBasesCompat.isBracelet(main) ? main : ItemStack.EMPTY, playing || main.isEmpty());
         } else {
             drawDrum(player, stack, pose, buffers, light, event, 1.0F,
                     player.isUsingItem() && player.getUseItem().getItem() instanceof ThaumaturgeDrum, ItemStack.EMPTY, true);
@@ -276,12 +276,12 @@ public final class FirstPersonHands {
         } else {
             renderer.renderLeftHand(pose, buffers, light, player);
         }
-        if (bracelet.getItem() instanceof CastingBracelet item) {
-            // the band on the wrist, placed as BraceletFirstPerson does after drawing the bare arm
+        if (ThaumicBasesCompat.isBracelet(bracelet)) {
+            // the band on the wrist, placed as Thaumic Bases' bracelet first-person renderer does after drawing the bare arm
             pose.pushPose();
             (right ? renderer.getModel().rightArm : renderer.getModel().leftArm).translateAndRotate(pose);
-            BraceletBandRenderer.draw(pose, buffers, item.kind(), right ? HumanoidArm.RIGHT : HumanoidArm.LEFT,
-                    player.getSkin().model() == PlayerSkin.Model.SLIM, light, BraceletBandRenderer.gemColor(bracelet));
+            ThaumicBasesClientCompat.drawBand(bracelet, pose, buffers, right ? HumanoidArm.RIGHT : HumanoidArm.LEFT,
+                    player.getSkin().model() == PlayerSkin.Model.SLIM, light);
             pose.popPose();
         }
         pose.popPose();

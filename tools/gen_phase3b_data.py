@@ -28,12 +28,13 @@ def gate(key): return {'entry': f'{NS}:{key}', 'stage': 1}
 def note(n): return max(1, round(n / 2.5))
 
 
-BOTANIA = [{'type': 'neoforge:mod_loaded', 'modid': 'botania'}]
+BASES = [{'type': 'neoforge:mod_loaded', 'modid': 'thaumicbases'}]
+BOTANIA = [{'type': 'neoforge:mod_loaded', 'modid': 'botania'}] + BASES
 def BOT(i): return it(f'botania:{i}')
 
 
 def infusion(key, aspects, catalyst, components, tc4_instability, cond=None):
-    w(f'data/{NS}/recipe/infusion/{key}.json', ({'neoforge:conditions': cond} if cond else {}) | {
+    w(f'data/{NS}/recipe/infusion/{key}.json', {'neoforge:conditions': cond or BASES} | {
         'type': 'thaumaturge:infusion', 'aspects': [{'aspect': asp(a), 'amount': n} for a, n in aspects],
         'catalyst': catalyst, 'components': components, 'instability': instab(tc4_instability),
         'research': gate(key), 'result': {'count': 1, 'id': f'{NS}:{key}'}})
@@ -48,17 +49,8 @@ def arcane(key, research, pattern, keys, primal_cost):
 
 
 # ---------------------------------------------------------------- recipes
-# Thaumic Bases "TB.Bracelet.Iron": CIC / N N, iron cap, iron ingot, iron nuggets; 1 of each primal.
-arcane('iron_bracelet', 'casting_bracelets', ['CIC', 'N N'],
-       {'C': it('wand_cap_iron'), 'I': it('minecraft:iron_ingot'), 'N': it('minecraft:iron_nugget')}, 1)
-# "TB.Bracelet.Thaumium": CIC / INI / N N, thauminite caps (-> thaumium caps), thaumium, salis mundus; 25 each.
-arcane('thaumium_bracelet', 'casting_bracelets', ['CIC', 'INI', 'N N'],
-       {'C': it('wand_cap_thaumium'), 'I': it('ingot_thaumium'), 'N': it('salis_mundus')}, 25)
-# "TB.Bracelet.Void": void ingot + 2 void caps, void dust blocks, void metal, crystal blocks; eldritch/void/magic 64,
-# aura/energy 24, instability 8.
-infusion('void_bracelet', [('alienis', 64), ('vacuos', 64), ('praecantatio', 64), ('auram', 24), ('potentia', 24)],
-         it('ingot_void'), [it('wand_cap_void'), it('salis_mundus'), it('nugget_void'), crystal('vacuos'),
-                            it('wand_cap_void'), it('salis_mundus'), it('nugget_void'), crystal('vacuos')], 8)
+# B2 (0.24.0): the iron, thaumium and void bracelets moved to Thaumic Bases (thaumicbases:{iron,thaumium,void}_bracelet, with
+# their recipes and research). Everything below makes a bracelet, so it exists only with Thaumic Bases (BASES).
 # Concilium's Botania bracelets, only with Botania (Botania Revived), on Forbidden Magic's Botania rods and caps.
 # "LivingwoodBracelet": livingwood rod + manasteel caps, salis, mana diamonds. tool 32, tree 128, life 64, magic 64.
 infusion('livingwood_bracelet', [('instrumentum', 32), ('herba', 128), ('victus', 64), ('praecantatio', 64)],
@@ -95,7 +87,7 @@ def entry(name, col, row, icon, parents, notes, recipes, warp=0, meta=None, cond
            'required_knowledge': [{'type': 'theory', 'category': CAT, 'amount': 1}]},
           {'text': f'research.{NS}.{name}.stage_1', 'recipes': recipes}]
     if warp: st[0]['warp'] = warp
-    obj = ({'neoforge:conditions': cond} if cond else {}) | {
+    obj = {'neoforge:conditions': cond or BASES} | {
            'category': CAT, 'name': f'research.{NS}.{name}.title', 'parents': parents, 'column': col, 'row': row,
            'icons': [icon], 'stages': st,
            'note_aspects': [{'aspect': asp(a), 'amount': note(n)} for a, n in notes], 'complexity': 2}
@@ -105,10 +97,10 @@ def entry(name, col, row, icon, parents, notes, recipes, warp=0, meta=None, cond
 # Original grid: livingwood 1,2  dreamwood 2,2  terrasteel 3,2  tainted 3,3  infernal 2,4  warpwood 3,4 (row, col).
 # Those cells are taken here, so the family sits to the right of the phase 3 gear.
 def B(k): return f'{NS}:{k}_bracelet'
-entry('casting_bracelets', 5, 1, B('iron'), [C, f'~{T}:cap_thaumium'], [('instrumentum', 10), ('praecantatio', 10)],
-      [f'{NS}:arcane_workbench/iron_bracelet', f'{NS}:arcane_workbench/thaumium_bracelet'], meta=['round'])
-entry('void_bracelet', 5, 3, B('void'), [f'{NS}:casting_bracelets', f'~{T}:cap_void'],
-      [('instrumentum', 10), ('alienis', 15), ('vacuos', 10)], [f'{NS}:infusion/void_bracelet'])
+# B2: the intro entry stays Concilium's (its text carries the guard stance); the iron and thaumium recipes are Bases' now,
+# so its hidden parent is Bases' iron bracelet entry (the original's hidden TB.Bracelet.Iron) and it shows no recipe.
+entry('casting_bracelets', 5, 1, 'thaumicbases:iron_bracelet', [C, '~thaumicbases:iron_bracelet'],
+      [('instrumentum', 10), ('praecantatio', 10)], [], meta=['round'])
 entry('livingwood_bracelet', 6, 0, B('livingwood'), [f'{NS}:casting_bracelets', f'~{FM}:rod_livingwood', f'~{FM}:cap_manasteel'],
       [('instrumentum', 10), ('herba', 15), ('victus', 10)], [f'{NS}:infusion/livingwood_bracelet'], cond=BOTANIA)
 entry('dreamwood_bracelet', 7, 0, B('dreamwood'), [f'{NS}:livingwood_bracelet', f'~{FM}:rod_dreamwood', f'~{FM}:cap_elementium'],
@@ -119,7 +111,7 @@ entry('infernal_bracelet', 6, 2, B('infernal'), [f'{NS}:casting_bracelets', f'~{
       [('instrumentum', 10), (INFERNUM, 15), (f'{FM}:superbia', 10)], [f'{NS}:infusion/infernal_bracelet'])
 entry('tainted_bracelet', 7, 2, B('tainted'), [f'{NS}:casting_bracelets', f'~{FM}:rod_tainted'],
       [('instrumentum', 10), ('vitium', 15), ('praecantatio', 10)], [f'{NS}:infusion/tainted_bracelet'])
-entry('eldritch_bracelet', 6, 4, B('eldritch'), [f'{NS}:void_bracelet'],
+entry('eldritch_bracelet', 6, 4, B('eldritch'), ['~thaumicbases:void_bracelet', f'{NS}:casting_bracelets'],
       [('instrumentum', 10), ('herba', 15), ('alienis', 10), ('tenebrae', 10), ('cognitio', 10)],
       [f'{NS}:infusion/eldritch_bracelet'], warp=3)
 
@@ -127,15 +119,12 @@ entry('eldritch_bracelet', 6, 4, B('eldritch'), [f'{NS}:void_bracelet'],
 # The shield_foci and guard_castable spell-part tags are written by gen_shield_foci_data.py.
 
 # ---------------------------------------------------------------- curios, item models
-KINDS = ['iron', 'thaumium', 'void', 'livingwood', 'dreamwood', 'terrasteel', 'infernal', 'tainted', 'eldritch', 'blood']
-BOTANICAL = {'livingwood', 'dreamwood', 'terrasteel', 'blood'}   # blood: Neo Vitae only (phase 10-5); the name is kept, the set is 'items that may be absent'
-w('data/curios/tags/item/bracelet.json', {'replace': False, 'values': [
-    {'id': B(k), 'required': False} if k in BOTANICAL else B(k) for k in KINDS]})
+KINDS = ['livingwood', 'dreamwood', 'terrasteel', 'infernal', 'tainted', 'eldritch', 'blood']
+# B2: every entry is optional (the items exist only with Thaumic Bases, and some only with Botania or Neo Vitae). The Curios
+# slot itself (data/<ns>/curios/entities/bracelet.json) is Bases' now.
+w('data/curios/tags/item/bracelet.json', {'replace': False, 'values': [{'id': B(k), 'required': False} for k in KINDS]})
 # The Aura Core attunement (Gadomancy mod) ignores these wands, as before the move (the old AuraCores excluded CastingBracelet).
-w('data/gadomancy/tags/item/no_core_attunement.json', {'replace': False, 'values': [
-    {'id': B(k), 'required': False} if k in BOTANICAL else B(k) for k in KINDS]})
-# Give players the bracelet slot (Curios defines it; Neo Vitae also enables it, but we must not depend on that).
-w(f'data/{NS}/curios/entities/bracelet.json', {'entities': ['player'], 'slots': ['bracelet']})
+w('data/gadomancy/tags/item/no_core_attunement.json', {'replace': False, 'values': [{'id': B(k), 'required': False} for k in KINDS]})
 # In the hands a bracelet is drawn on the wrist (BraceletArmLayer, BraceletFirstPerson), so the item model vanishes there.
 GONE = {'scale': [0, 0, 0]}
 HANDS = {c: GONE for c in ('thirdperson_righthand', 'thirdperson_lefthand', 'firstperson_righthand', 'firstperson_lefthand')}
@@ -158,9 +147,6 @@ def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 def shade(c, f): return tuple(max(0, min(255, round(v * f))) for v in c[:3]) + (255,)
 # band colour, rim (cap metal) colour, gem colour or None
 PALETTE = {
-    'iron': ('b8b8b8', 'e2e2e2', None),
-    'thaumium': ('5c4a8c', 'e8c860', None),
-    'void': ('2a1c3a', '7a5ab0', None),
     'livingwood': ('4a3020', '8ab8e8', '58d070'),
     'dreamwood': ('d8dcd0', 'f080c8', 'a0e8ff'),
     'terrasteel': ('38a838', 'b0f060', 'ffffff'),

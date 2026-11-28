@@ -13,7 +13,7 @@ import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import dev.movingcastle.thaumicconcilium.item.CastingBracelet;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import dev.movingcastle.thaumicconcilium.item.ResearchHint;
 import java.util.ArrayList;
 import java.util.List;
@@ -107,7 +107,7 @@ public final class ThaumaturgeTrades {
                 || stack.is(Items.PLAYER_HEAD) || stack.is(Items.CREEPER_HEAD)) {
             return 3;
         }
-        if (stack.getItem() instanceof ItemWand && !(stack.getItem() instanceof CastingBracelet)) {
+        if (stack.getItem() instanceof ItemWand && !ThaumicBasesCompat.isBracelet(stack)) {
             return 3;
         }
         if (stack.is(Items.EXPERIENCE_BOTTLE)) {

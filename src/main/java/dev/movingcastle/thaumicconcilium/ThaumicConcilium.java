@@ -8,7 +8,6 @@ import dev.movingcastle.thaumicconcilium.registry.TCEntities;
 import dev.movingcastle.thaumicconcilium.registry.TCItems;
 import dev.movingcastle.thaumicconcilium.registry.TCSounds;
 import dev.movingcastle.thaumicconcilium.registry.TCSpellBehaviors;
-import dev.movingcastle.thaumicconcilium.registry.TCWandParts;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -36,12 +35,14 @@ public final class ThaumicConcilium {
         dev.movingcastle.thaumicconcilium.world.CrimsonState.ATTACHMENTS.register(modBus);
         dev.movingcastle.thaumicconcilium.world.GroveColumns.ATTACHMENTS.register(modBus);
         dev.movingcastle.thaumicconcilium.world.BloodCeiling.ATTACHMENTS.register(modBus);
-        TCWandParts.RODS.register(modBus);
+        // B2: the seven bracelets register on Thaumic Bases' API (items into TCItems.ITEMS, rods into their own register).
+        dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.construct(modBus);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) ->
+                dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.commonSetup());
         dev.movingcastle.thaumicconcilium.registry.TCEffects.EFFECTS.register(modBus);
         dev.movingcastle.thaumicconcilium.registry.TCAuraEffects.TYPES.register(modBus);
         TCItems.ITEMS.register(modBus);
         dev.movingcastle.thaumicconcilium.registry.TCSeals.SEALS.register(modBus);
-        modBus.addListener(TCItems::defaultComponents);
         TCEntities.ENTITY_TYPES.register(modBus);
         dev.movingcastle.thaumicconcilium.world.ConfiguredSpawns.SERIALIZERS.register(modBus);
         TCSounds.SOUNDS.register(modBus);

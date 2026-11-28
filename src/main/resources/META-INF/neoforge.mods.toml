@@ -87,6 +87,14 @@ versionRange = "[0.4.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# 0.24.0 (B2): the casting-bracelet API. Concilium's seven bracelets, their research and hooks exist only with Thaumic Bases.
+[[dependencies.thaumicconcilium]]
+modId = "thaumicbases"
+type = "optional"
+versionRange = "[0.2.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Crimson outfits (0.16.0): our cult mobs wear Armor Series - Crimson Cult gear (Enderghast), referenced by item id only.
 [[dependencies.thaumicconcilium]]
 modId = "armor_series__crimson_cult_"

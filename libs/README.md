@@ -26,3 +26,4 @@ Optional integrations (compiled against, soft-loaded at runtime):
 - Botania Revived 2.0.4 (`Botania-Revived-1.21.1-2.0.4-NeoForge.jar`: mana API for the Botania bracelets)
 
 All of them are already in the moving castle pack's `mods` folder: copy them across.
+- Thaumic Bases 0.2.0 (`thaumicbases-0.2.0-neoforge-1.21.1-0.2.0.jar`, from `mods/thaumic-bases/build/libs`: the casting-bracelet API, B2; our MIT sibling mod, optional at run time, soft-loaded through `integration/thaumicbases/`)

@@ -174,20 +174,16 @@ for e, n in {'bottle_of_thick_taint': o('item.BottleOfThickTaint.name'), 'bottle
 
 # ---------------------------------------------------------------- phase 3b
 BR = {
- 'iron': 'Iron Casting Bracelet', 'thaumium': 'Thaumium Casting Bracelet', 'void': 'Void Casting Bracelet',
  'livingwood': o('item.CastingBracelet.livingwood'), 'dreamwood': o('item.CastingBracelet.dreamwood'),
  'terrasteel': o('item.CastingBracelet.terrasteel'), 'infernal': o('item.CastingBracelet.infernal'),
  'tainted': o('item.CastingBracelet.tainted'), 'eldritch': 'Void Attuned Eldritch Bracelet',
 }
 for k, v in BR.items():
     L[f'item.{NS}.{k}_bracelet'] = v
-L[f'item.{NS}.casting_bracelet.desc'] = 'Worn or in the shield slot: cast key (V) casts. In hand: a wand'
-L[f'item.{NS}.casting_bracelet.volley'] = 'Casts instant spells ten at once, at triple cooldown'
-L[f'message.{NS}.bracelet_no_focus'] = 'Your bracelet holds no focus'
+# B2: the tooltip, the cast key and the no-focus message are Thaumic Bases' now (thaumicbases:...); these two are our hooks'.
 L[f'message.{NS}.bracelet_drum_undirected'] = "You cannot aim while drumming"
 L[f'message.{NS}.bracelet_shield_busy'] = 'You cannot aim past your shield'
 L[f'message.{NS}.riposte_needs_shield'] = 'Riposte needs a shield in your off hand'
-L[f'key.{NS}.bracelet_cast'] = 'Cast from bracelet'
 L[f'key.categories.{NS}'] = 'Thaumic Concilium'
 HOW = ("Worn on the wrist, it leaves both hands free: press the cast key (V unless I change it) to cast, hold it to "
        "channel or charge, and use the change-focus key with no wand in hand to choose its focus. Its casts cost two "
@@ -196,8 +192,6 @@ P3B = {
  'casting_bracelets': ('Casting Bracelets', 'A wand you wear',
     "A wand need not be a rod in the hand. Bent into a band about the wrist, a capped core still holds and channels vis, "
     "if rather less of it.", HOW + " The iron bracelet holds 10 vis; the thaumium one, 20."),
- 'void_bracelet': ('Void Bracelet', 'Nothing, worn close',
-    "Void metal drinks vis less greedily than thaumium. A band of it holds 27 vis.", None),
  'livingwood_bracelet': (o('tc.research_name.LIVINGWOODBRACELET'), o('tc.research_text.LIVINGWOODBRACELET'),
     o('entry.livingwoodbracelet.first'), "It holds 30 vis, and while I wear it, it refills from the mana tablets and rings "
     "I carry, six mana for every hundredth of a vis."),

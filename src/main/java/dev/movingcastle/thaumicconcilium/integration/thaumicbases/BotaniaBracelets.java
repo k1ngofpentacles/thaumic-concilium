@@ -1,9 +1,9 @@
-package dev.movingcastle.thaumicconcilium.integration.botania;
+package dev.movingcastle.thaumicconcilium.integration.thaumicbases;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
-import dev.movingcastle.thaumicconcilium.spell.BraceletCasting;
+import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +15,7 @@ import velrondevs.botania.api.mana.ManaItemHandler;
  * primal that isn't full takes up to one vis from the wearer's mana items. Livingwood and dreamwood (on manasteel and
  * elementium caps) pay 6 mana per centivis; terrasteel pays 20.
  * <p>
- * Only loaded with Botania: the bracelets whose rods call it are only registered then.
+ * Only loaded with Thaumic Bases and Botania: the bracelets whose rods call it are only registered then.
  */
 public final class BotaniaBracelets {
     private static final int PERIOD = 40;
@@ -28,7 +28,7 @@ public final class BotaniaBracelets {
     }
 
     public static void refill(ItemStack bracelet, Player player, boolean terrasteel) {
-        if (player.tickCount % PERIOD != 0 || BraceletCasting.worn(player) != bracelet) {
+        if (player.tickCount % PERIOD != 0 || BraceletApi.worn(player) != bracelet) {
             return;
         }
         int cost = terrasteel ? TERRASTEEL_COST : BOTANICAL_CAP_COST;

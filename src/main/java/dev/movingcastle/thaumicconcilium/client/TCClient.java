@@ -90,7 +90,6 @@ public final class TCClient {
 
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
-        event.register(BraceletInput.CAST);
         event.register(PontifexClient.TOGGLE);
     }
 
@@ -98,17 +97,14 @@ public final class TCClient {
     public static void guiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ThaumicConcilium.id("vessel_vignette"), new VesselVignette());
         event.registerAboveAll(ThaumicConcilium.id("vessel_flash"), new VesselFlashClient());
-        event.registerAboveAll(ThaumicConcilium.id("bracelet_hud"), new BraceletHud());
-        event.registerAboveAll(ThaumicConcilium.id("bracelet_radial"), new BraceletRadial());
         event.registerAboveAll(ThaumicConcilium.id("lithograph_hud"), new LithographHud());
     }
 
-    /** Bracelets on the wrists, held or worn ({@link BraceletArmLayer}), for both player models. */
+    /** The armed Riposte on the off-hand shield, for both player models (the bracelet arm layer is Thaumic Bases' now). */
     @SubscribeEvent
     public static void playerLayers(EntityRenderersEvent.AddLayers event) {
         for (PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
-                renderer.addLayer(new BraceletArmLayer(renderer));
                 renderer.addLayer(new GuardFx.Layer(renderer));   // the armed Riposte on the off-hand shield
             }
         }
