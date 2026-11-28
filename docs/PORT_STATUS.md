@@ -585,6 +585,13 @@ the pearl route for the mote, P3 keep `RiftSweepMixin`). What changed in Concili
 ### Needs in-game testing
 The pearl route and the Flesh Crucible craft (QA chapter `qa_concilium`, check `flesh_crucible`).
 
+## Launch audit fixes (0.26.1, launch sweep)
+
+From `../../docs/audits/launch-audit/concilium.md`. The Vis Conductor's binding and the Ethereal Manipulator's distance are
+dropped on logout and cleared on server stop (B1, A1). The Pontifex toggle (10 ticks) and Shard Mill select (2 ticks) are
+throttled per player by an unsaved attachment (A2). The toml licence is the SPDX id `MIT` (C4). `PERMISSIONS.md` now says
+no Thaumaturge file is bundled (C3). The op `qa` commands stay (A3; the QA book uses them). Bug fixes only: no QA check.
+
 ## Remaining phases (planned)
 
 Dependencies mirror the original's (`required-after: Thaumcraft, ForbiddenMagic, ThaumicTinkerer`):

@@ -52,6 +52,16 @@ public final class EtherealManipulatorEffect extends AbstractEffectBehavior {
         RANGES.remove(caster.getUUID());
     }
 
+    /** A player left: drop their distance (from {@link dev.movingcastle.thaumicconcilium.spell.ChannelEvents}). */
+    public static void forget(UUID player) {
+        RANGES.remove(player);
+    }
+
+    /** The server stopped (from {@link dev.movingcastle.thaumicconcilium.spell.ChannelEvents}). */
+    public static void clearAll() {
+        RANGES.clear();
+    }
+
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity caster = ctx.caster();

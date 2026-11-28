@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "MIT (port code); WTFPL (original Thaumic Concilium and Forbidden Magic material) - see CREDITS"
+license = "MIT"
 issueTrackerURL = "https://github.com/k1ngofpentacles/thaumic-concilium/issues"
 
 [[mods]]
@@ -12,7 +12,7 @@ logoFile = "conc_logo.png"
 # Adds the THAUMICCONCILIUM_MILL_CRANK arm pose (Shard Mill grinding, client only).
 enumExtensions = "META-INF/enumextensions.json"
 authors = "k1ngofpentacles; original by Ilya3000 and BreadX22"
-credits = "Port of Ilya3000's Thaumic Concilium (WTFPL). Sin aspects from SpitefulFox's Forbidden Magic (WTFPL). Built for Thaumaturge by Leclowndu93150 and contributors; not affiliated with or endorsed by any of them."
+credits = "Port of Ilya3000's Thaumic Concilium (WTFPL/CC0; original material keeps that licence, see CREDITS.md). Sin aspects from SpitefulFox's Forbidden Magic (WTFPL). Built for Thaumaturge by Leclowndu93150 and contributors; not affiliated with or endorsed by any of them."
 description = '''
 How thaumaturgy shapes a society: rival and maddened thaumaturges, the Crimson Cult's lost Pontifex,
 flux rifts and subspace, flesh alchemy, and thirteen foci rebuilt as Thaumaturge spell parts.

@@ -1,6 +1,7 @@
 package dev.movingcastle.thaumicconcilium.network;
 
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import dev.movingcastle.thaumicconcilium.world.CrimsonState;
 import dev.movingcastle.thaumicconcilium.world.PontifexToggle;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -20,7 +21,8 @@ public record PontifexTogglePayload() implements CustomPacketPayload {
 
     public static void handle(PontifexTogglePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer player) {
+            if (context.player() instanceof ServerPlayer player
+                    && CrimsonState.tryAct(player, CrimsonState.Throttle.PONTIFEX_TOGGLE)) {
                 PontifexToggle.toggle(player);
             }
         });

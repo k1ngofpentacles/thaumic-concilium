@@ -2,6 +2,7 @@ package dev.movingcastle.thaumicconcilium.network;
 
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.item.ShardMill;
+import dev.movingcastle.thaumicconcilium.world.CrimsonState;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -25,7 +26,7 @@ public record MillSelectPayload(int steps) implements CustomPacketPayload {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player && !player.isUsingItem()) {
                 ItemStack held = player.getMainHandItem();
-                if (held.getItem() instanceof ShardMill mill) {
+                if (held.getItem() instanceof ShardMill mill && CrimsonState.tryAct(player, CrimsonState.Throttle.MILL_SELECT)) {
                     mill.cycle(player, held, Integer.signum(payload.steps()));
                 }
             }

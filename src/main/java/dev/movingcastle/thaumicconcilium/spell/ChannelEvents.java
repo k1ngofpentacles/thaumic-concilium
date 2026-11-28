@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.entity.ConcentratedWarpCharge;
 import dev.movingcastle.thaumicconcilium.spell.effect.EtherealManipulatorEffect;
+import dev.movingcastle.thaumicconcilium.spell.effect.VisConductorEffect;
 import dev.movingcastle.thaumicconcilium.spell.effect.WarpExtractionEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -59,10 +62,24 @@ public final class ChannelEvents {
             }
         }
         if (entity instanceof Player player && SpellTrees.contains(spell, SpellTrees.part("vis_conductor"))) {
-            dev.movingcastle.thaumicconcilium.spell.effect.VisConductorEffect.released(player);
+            VisConductorEffect.released(player);
         }
         if (SpellTrees.contains(spell, SpellTrees.part("ethereal_manipulator"))) {
             EtherealManipulatorEffect.resetRange(entity);
         }
+    }
+
+    /** A logout mid-channel never fires {@code Stop}: drop the player's channel state here (launch audit B1, A1). */
+    @SubscribeEvent
+    public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        VisConductorEffect.forget(event.getEntity().getUUID());
+        EtherealManipulatorEffect.forget(event.getEntity().getUUID());
+    }
+
+    /** An integrated server reopened into another world must not inherit the last one's bindings. */
+    @SubscribeEvent
+    public static void serverStopped(ServerStoppedEvent event) {
+        VisConductorEffect.clearAll();
+        EtherealManipulatorEffect.clearAll();
     }
 }

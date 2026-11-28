@@ -5,3 +5,8 @@ out/
 .idea/
 *.iml
 libs/*.jar
+
+# Never published (clean_history.py strips them too)
+CLAUDE.md
+.claude/
+__pycache__/

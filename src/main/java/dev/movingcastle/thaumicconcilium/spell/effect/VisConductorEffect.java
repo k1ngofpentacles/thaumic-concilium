@@ -168,6 +168,23 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
         }
     }
 
+    /**
+     * A player left mid-channel (from {@link dev.movingcastle.thaumicconcilium.spell.ChannelEvents}): drop their binding
+     * without the release burst, so a stale cluster position never carries into another world.
+     */
+    public static void forget(UUID player) {
+        BOUND.remove(player);
+        HELD.remove(player);
+        LAST.remove(player);
+    }
+
+    /** The server stopped (from {@link dev.movingcastle.thaumicconcilium.spell.ChannelEvents}). */
+    public static void clearAll() {
+        BOUND.clear();
+        HELD.clear();
+        LAST.clear();
+    }
+
     /** The channel let go (from {@link dev.movingcastle.thaumicconcilium.spell.ChannelEvents}). */
     public static void released(Player player) {
         LAST.remove(player.getUUID());

@@ -76,6 +76,39 @@ public final class CrimsonState {
     public static final Supplier<AttachmentType<State>> ATTACHMENT = ATTACHMENTS.register("crimson_state",
             () -> AttachmentType.builder(() -> State.DEFAULT).serialize(State.CODEC).copyOnDeath().build());
 
+    /** Key presses a client sends (launch audit A2): the game time each kind may next be acted on. */
+    public enum Throttle {
+        PONTIFEX_TOGGLE(10), MILL_SELECT(2);
+
+        final int ticks;
+
+        Throttle(int ticks) {
+            this.ticks = ticks;
+        }
+    }
+
+    /** Never saved, never synced, dropped with the player entity: no static map to clear. */
+    public static final class Throttles {
+        private final long[] next = new long[Throttle.values().length];
+    }
+
+    public static final Supplier<AttachmentType<Throttles>> THROTTLES = ATTACHMENTS.register("throttles",
+            () -> AttachmentType.builder(Throttles::new).build());
+
+    /**
+     * Whether a client request of this kind may run now; if so, starts its cooldown. A modified client sending the request
+     * every packet is held to one per {@link Throttle#ticks} game ticks.
+     */
+    public static boolean tryAct(ServerPlayer player, Throttle kind) {
+        long now = player.serverLevel().getGameTime();
+        long[] next = player.getData(THROTTLES).next;
+        if (now < next[kind.ordinal()]) {
+            return false;
+        }
+        next[kind.ordinal()] = now + kind.ticks;
+        return true;
+    }
+
     private CrimsonState() {
     }
 
