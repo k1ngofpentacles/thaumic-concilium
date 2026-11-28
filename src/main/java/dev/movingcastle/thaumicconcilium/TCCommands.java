@@ -22,6 +22,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
+ * Developer-only QA commands, registered only with {@code developer.qaCommands} on in the common config or on a GameTest
+ * server ({@link #qaEnabled()}); otherwise {@code qa ...} parses but refuses with a message.
  * QA commands (op level 2), used by the generated FTB Quests QA chapters' rewards to hand out test kits
  * ({@code tools/qa-quests}):
  * <ul>
@@ -37,9 +39,30 @@ public final class TCCommands {
     private TCCommands() {
     }
 
+    /** True with {@code developer.qaCommands} on in the common config, or always in a NeoForge GameTest server. */
+    public static boolean qaEnabled() {
+        return TCConfig.qaCommands() || net.neoforged.neoforge.gametest.GameTestHooks.isGametestServer();
+    }
+
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal(ThaumicConcilium.MODID).requires(s -> s.hasPermission(2))
+        register(event.getDispatcher(), qaEnabled());
+    }
+
+    private static int off(CommandContext<CommandSourceStack> ctx) {
+        ctx.getSource().sendFailure(Component.literal(
+                "Thaumic Concilium QA commands are off. Set developer.qaCommands = true in config/thaumicconcilium-common.toml and restart."));
+        return 0;
+    }
+
+    public static void register(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher, boolean enabled) {
+        if (!enabled) {
+            dispatcher.register(Commands.literal(ThaumicConcilium.MODID).requires(s -> s.hasPermission(2))
+                    .then(Commands.literal("qa").executes(TCCommands::off)
+                            .then(Commands.argument("rest", StringArgumentType.greedyString()).executes(TCCommands::off))));
+            return;
+        }
+        dispatcher.register(Commands.literal(ThaumicConcilium.MODID).requires(s -> s.hasPermission(2))
                 .then(Commands.literal("qa")
                         .then(Commands.literal("research").executes(TCCommands::research))
                         // one-click staging of a QA check (world/QaStaging, tools/qa-quests): a fresh far-away site, the kit, the build

@@ -206,6 +206,21 @@ public final class TCConfig {
         }
     }
 
+    // ---------------------------------------------------------------- developer
+    public static final ModConfigSpec.BooleanValue QA_COMMANDS = B
+            .comment("Registers the /thaumicconcilium qa developer commands (op level 2) used by the pack's QA quest chapters to hand",
+                    "out test kits and stage checks. Off for players. Read as the server loads its commands (restart or /reload after a change).",
+                    "Always on in a NeoForge GameTest server.")
+            .define("developer.qaCommands", false);
+
+    public static boolean qaCommands() {
+        try {
+            return QA_COMMANDS.get();
+        } catch (IllegalStateException e) {
+            return false;
+        }
+    }
+
     public static final ModConfigSpec SPEC = B.build();
 
     private TCConfig() {

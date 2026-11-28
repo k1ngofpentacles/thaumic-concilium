@@ -721,6 +721,10 @@ The casting-bracelet system (item class, cast key, radial, HUD, arm layer, first
 
 Needs in-game testing: nothing new beyond the bracelets QA checks (they now use Bases' items).
 
+## 0.26.3: QA commands gated (2026-11-28, launch audit concilium-A3)
+
+- `/thaumicconcilium qa ...` is registered only with `developer.qaCommands = true` (common config, default off) or on a GameTest server (`TCCommands.qaEnabled`). Otherwise `qa ...` parses to a stub that refuses with a message. Tests: `PhaseA3QaGateTests` (batch `concilium_a3_qagate`). For the QA sweep the lane sets `developer.qaCommands = true` in the live pack's `config/thaumicconcilium-common.toml` as part of the 0.26.3 deploy; the pack export for launch must set it back to false (or drop the line).
+
 ## Audio pass (2026-11-28)
 
 - Flesh Crucible: bubbling (`melted`, original numbers) on `animateTick` while it holds flesh (the amount is already synced by its update tag).
