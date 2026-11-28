@@ -11,7 +11,6 @@ import dev.movingcastle.thaumicconcilium.entity.PositiveBurstOrb;
 import dev.movingcastle.thaumicconcilium.registry.TCSpellBehaviors;
 import dev.movingcastle.thaumicconcilium.spell.DrumStance;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
@@ -74,7 +73,7 @@ public final class PositiveBurstEffect extends AbstractEffectBehavior {
                     random.nextGaussian() * 0.09, random.nextGaussian() * 0.09, random.nextGaussian() * 0.09);
             PositiveBurstOrb.spawn(level, ctx.caster(), at.add(0.0, -0.5, 0.0), velocity, mode, potency);
         }
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
-                0.6F, 0.8F + random.nextFloat() * 0.1F);
+        level.playSound(null, at.x, at.y, at.z, com.leclowndu93150.thaumaturge.registry.TTSounds.ICE.get(), SoundSource.PLAYERS,
+                0.3F, 0.8F + random.nextFloat() * 0.1F);
     }
 }

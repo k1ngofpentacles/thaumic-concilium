@@ -3,7 +3,6 @@ package dev.movingcastle.thaumicconcilium.entity.mob;
 import dev.movingcastle.thaumicconcilium.entity.ShardPowder;
 import dev.movingcastle.thaumicconcilium.item.ShardKind;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -39,7 +38,7 @@ public class CrimsonRanger extends CrimsonCultist {
         if (!(level() instanceof ServerLevel server)) {
             return 0;
         }
-        playSound(SoundEvents.GLASS_BREAK, 0.3F, 0.8F + random.nextFloat() * 0.1F);
+        playSound(com.leclowndu93150.thaumaturge.registry.TTSounds.ICE.get(), 0.3F, 0.8F + random.nextFloat() * 0.1F);
         Vec3 look = target.getEyePosition().subtract(getEyePosition()).normalize();
         int count = 4 + random.nextInt(6);
         ShardKind kind = random.nextBoolean() ? ShardKind.WRATH : ShardKind.ENVY;

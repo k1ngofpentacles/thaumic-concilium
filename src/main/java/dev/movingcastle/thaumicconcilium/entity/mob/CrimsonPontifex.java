@@ -187,6 +187,7 @@ public class CrimsonPontifex extends CrimsonCultist {
                     BlockPos at = BlockPos.containing(getX() + random.nextInt(9) - 4, getY(), getZ() + random.nextInt(9) - 4);
                     if (server.getBlockState(at).isAir() && server.getBlockState(at.above()).isAir()) {
                         LesserCrimsonPortal.summon(server, at.getBottomCenter(), false);
+                        playSound(com.leclowndu93150.thaumaturge.registry.TTSounds.WANDFAIL.get(), 1.0F, 1.0F);
                     }
                 }
             }

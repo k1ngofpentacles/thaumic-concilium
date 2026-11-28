@@ -720,3 +720,13 @@ The casting-bracelet system (item class, cast key, radial, HUD, arm layer, first
 - **Tests:** `BraceletTests` (batch `bracelet_`) keeps parts for the seven, the casting, drum, volley and Botania tests on `BraceletApi`; `ShieldFociTests` (batch `shield_`), `Host111Tests`, `Phase10BloodTests` use the `thaumicbases:` items. Notes: `docs/agents/retro/concilium-b2-notes.md`. Deploy: remove the old 0.23.0 jar and install Thaumic Bases 0.2.0 with it (two cast keys otherwise).
 
 Needs in-game testing: nothing new beyond the bracelets QA checks (they now use Bases' items).
+
+## Audio pass (2026-11-28)
+
+- Flesh Crucible: bubbling (`melted`, original numbers) on `animateTick` while it holds flesh (the amount is already synced by its update tag).
+- Crimson Pontifex opening a Lesser Crimson Portal, and a portal releasing a cultist or the Pontifex: Thaumaturge's `wandfail`.
+- Interdimensional rifts: Thaumaturge's `evilportal` ambient at age 1 and every 300 ticks (host tick is cancelled for them; the numbers are the host's and the original's).
+- Crimson Ranger shot and Positive Burst: Thaumaturge's `ice` (0.3 volume, as the original); Gem of Rifts and Terra-cast Gem: `zap`.
+- Red Powered Mind block: Thaumaturge's `GORE` sound type; Destabilized Crystal: `CRYSTAL`.
+- Thaumaturge's fire loop stays the vanilla fire-charge sound (the host has none). The polished infusion screen's page sound does not apply (no such screen; the requirement is book text).
+- Removed the never-played events `pull`, `speech`, `uagh` (events, files, subtitles). QA check: `concilium_sounds`.

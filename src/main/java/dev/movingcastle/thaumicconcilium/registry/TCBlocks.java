@@ -27,7 +27,7 @@ public final class TCBlocks {
 
     public static final DeferredBlock<DestabilizedCrystalBlock> DESTABILIZED_CRYSTAL = BLOCKS.register("destabilized_crystal",
             () -> new DestabilizedCrystalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.3F)
-                    .lightLevel(s -> 8).sound(SoundType.AMETHYST_CLUSTER).noLootTable().noOcclusion()));
+                    .lightLevel(s -> 8).sound(com.leclowndu93150.thaumaturge.registry.TTSoundTypes.CRYSTAL).noLootTable().noOcclusion()));
 
     public static final DeferredBlock<VisCondenserBlock> VIS_CONDENSER = BLOCKS.register("vis_condenser",
             () -> new VisCondenserBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 10.0F)
@@ -97,7 +97,7 @@ public final class TCBlocks {
     public static final DeferredBlock<dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlock> RED_POWERED_MIND = BLOCKS.register(
             "red_powered_mind", () -> new dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.7F, 1.0F).lightLevel(s -> 7)
-                            .sound(SoundType.HONEY_BLOCK).noOcclusion()));
+                            .sound(com.leclowndu93150.thaumaturge.registry.TTSoundTypes.GORE).noOcclusion()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumicconcilium.block.RedPoweredMindBlockEntity>> RED_POWERED_MIND_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("red_powered_mind", () -> BlockEntityType.Builder.of(

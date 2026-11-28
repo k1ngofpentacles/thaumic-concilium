@@ -114,7 +114,7 @@ public class TerraCastGem extends Item {
             return false;
         }
         BlockState state = level.getBlockState(pos);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.SHOCK.get(), SoundSource.PLAYERS, 1.0F,
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.ZAP.get(), SoundSource.PLAYERS, 1.0F,
                 1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.2F);
         gem.set(TCDataComponents.TERRA_CAST.get(), new GemCast(state, level.dimension()));
         level.removeBlock(pos, false);

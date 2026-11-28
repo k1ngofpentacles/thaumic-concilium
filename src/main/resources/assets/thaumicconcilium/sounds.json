@@ -17,15 +17,6 @@
       }
     ]
   },
-  "pull": {
-    "subtitle": "subtitles.thaumicconcilium.pull",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:pull",
-        "stream": false
-      }
-    ]
-  },
   "ira": {
     "subtitle": "subtitles.thaumicconcilium.ira",
     "sounds": [
@@ -128,15 +119,6 @@
       }
     ]
   },
-  "uagh": {
-    "subtitle": "subtitles.thaumicconcilium.uagh",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:uagh",
-        "stream": false
-      }
-    ]
-  },
   "spell": {
     "subtitle": "subtitles.thaumicconcilium.spell",
     "sounds": [
@@ -146,19 +128,6 @@
       },
       {
         "name": "thaumicconcilium:spell2",
-        "stream": false
-      }
-    ]
-  },
-  "speech": {
-    "subtitle": "subtitles.thaumicconcilium.speech",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:speech1",
-        "stream": false
-      },
-      {
-        "name": "thaumicconcilium:speech2",
         "stream": false
       }
     ]

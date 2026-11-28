@@ -161,7 +161,7 @@ public class RiftGem extends Item {
         }
         if (WandVisHelper.consumeSpecificFromHotbar(player, COST, true)) {
             Vec3 at = target(player);
-            server.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.SHOCK.get(), SoundSource.PLAYERS, 1.0F,
+            server.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.ZAP.get(), SoundSource.PLAYERS, 1.0F,
                     1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.2F);
             Subspace.summon(server, at.add(0.0, 1.5, 0.0));
         }

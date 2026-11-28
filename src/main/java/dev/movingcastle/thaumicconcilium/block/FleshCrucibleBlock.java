@@ -2,7 +2,10 @@ package dev.movingcastle.thaumicconcilium.block;
 
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
+import dev.movingcastle.thaumicconcilium.registry.TCSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -56,6 +59,15 @@ public class FleshCrucibleBlock extends BaseEntityBlock {
             return;
         }
         crucible.touch(entity);
+    }
+
+    /** Original {@code randomDisplayTick}: a held flesh essentia bubbles (the amount is synced by the update tag). */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(10) == 0 && level.getBlockEntity(pos) instanceof FleshCrucibleBlockEntity c && c.amount() > 0) {
+            level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), TCSounds.MELTED.get(), SoundSource.BLOCKS,
+                    1.1F + random.nextFloat() * 0.1F, 1.2F + random.nextFloat() * 0.2F, false);
+        }
     }
 
     @Override

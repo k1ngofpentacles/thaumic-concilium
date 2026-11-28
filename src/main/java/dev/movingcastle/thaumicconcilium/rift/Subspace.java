@@ -2,6 +2,8 @@ package dev.movingcastle.thaumicconcilium.rift;
 
 import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import net.minecraft.sounds.SoundSource;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.item.GemCast;
 import dev.movingcastle.thaumicconcilium.item.RiftGem;
@@ -147,6 +149,11 @@ public final class Subspace {
         crossings(level, rift);
         if (rift.isRemoved()) {
             return;
+        }
+        if (!rift.isCollapsing() && (age == 1 || age % 300 == 0)) {
+            // Thaumaturge's tick (and so its ambient hum, EntityFluxRift.emitAmbientSound) is cancelled for these rifts.
+            level.playSound(null, rift.getX(), rift.getY(), rift.getZ(), TTSounds.EVILPORTAL.get(), SoundSource.AMBIENT,
+                    0.15F + (float) level.random.nextGaussian() * 0.066F, 0.75F + (float) level.random.nextGaussian() * 0.1F);
         }
         if (rift.isCollapsing()) {
             if (rift.currentSize() <= 1) {

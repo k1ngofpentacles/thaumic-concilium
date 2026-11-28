@@ -239,6 +239,7 @@ public class LesserCrimsonPortal extends Monster {
             minion.setPersistenceRequired();   // a snapped binding's raid never fades away
         }
         CultistPortals.summon(this, server, minion);
+        minion.playSound(TTSounds.WANDFAIL.get(), 1.0F, 1.0F);
         minion.restrictTo(blockPosition(), 32);
         if (stage > 12) {
             hurt(damageSources().fellOutOfWorld(), 5 + random.nextInt(5));
@@ -255,6 +256,7 @@ public class LesserCrimsonPortal extends Monster {
                 random.nextFloat() * 360.0F, 0.0F);
         pontifex.finalizeSpawn(server, server.getCurrentDifficultyAt(pontifex.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
         server.addFreshEntity(pontifex);
+        pontifex.playSound(TTSounds.WANDFAIL.get(), 1.0F, 1.0F);
         hurt(damageSources().genericKill(), getHealth());
         return pontifex;
     }
