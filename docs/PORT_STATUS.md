@@ -539,6 +539,27 @@ Decision U2 A (our own eye item, in Concilium); U2a A and U2c A confirmed, U2b a
 Needs in-game testing: the vat makes the mind (the creature appears on release and becomes the block), the brain turning and its look, power 0 to 15 from redstone,
 binding and clearing the eye, the monitor's glyphs at two powers, the Lithograph HUD slot, the eye icon.
 
+## U-3: the Dope Squid (0.25.0)
+
+Decision U5 A (port 1:1 in Concilium, gated on Thaumic Bases and Thaumic Horizons). Facts `docs/design/concilium-unscheduled-facts.md` section 3; notes `docs/agents/retro/concilium-u3-notes.md`.
+
+- **Gating**: the entity class, its registration (`BasesEntities`), the attributes and the renderer hook (`BasesClientHooks.registerRenderers`) live in `integration/thaumicbases/`
+  and are reached through `ThaumicBasesCompat` / `ThaumicBasesClientCompat`; `TCEntities.DOPE_SQUID` and `TCItems.DOPE_SQUID_SPAWN_EGG` are null without Bases. The vat recipe, the display recipe,
+  the research entry and the scan-aspect data-map value are conditioned on `thaumicbases` (all but the data map also on `thaumichorizons`). Generator `tools/gen_u3_data.py`, lang `tools/gen_u3_c1.py`.
+- **Entity** `thaumicconcilium:dope_squid` (`DopeSquid extends TamableAnimal`): 0.95 x 0.95, 30 health, creature, silent, volume 0.4, no fall damage, not breedable, only the sit goal; own movement
+  (`travel` = `move(SELF, motion)`); the squid swim pulse, the 400-tick fizz (server) and ten smoke puffs (client), owner steering at 0.1 scaled by the swim pulse, the teleport beyond 15 blocks and
+  the sitting sink, all as the original. Every 400 ticks an owner (a player in the same level) with 10 or more temporary warp smokes the flavour through `TobaccoApi.smoke(owner, flavour, false)` and
+  loses 10 temporary warp (also with no flavour, 1:1). Flavour = the powder stack, saved as `Tobacco`.
+- **Interaction**: owner + powder sets the flavour; owner + anything else toggles sitting (pose bit directly, as the original's `setSitting`); tobacco leaves tame a wild squid (sits, hearts) or heal an
+  owned one by 5, one leaf used unless creative; an owner feeding leaves also toggles sitting (1:1).
+- **Renderer** `client/mob/DopeSquidRenderer`: vanilla `SquidModel` (`ModelLayers.SQUID`), the original skin, shadow 0.5, `rotateCorpse` = translate 0.5, 180 - yaw, pitch, squid yaw, translate -1.2; reads the pulse fields through `entity/mob/SquidPose`.
+- **Vat recipe** `creature_infusion/dope_squid` (squid to dope squid; air crystal, eldritch, angry, saturating, wisdom, fire crystal, miner's, relaxing, tainted, wispy powders; herba 64, praecantatio 64, humanus 32,
+  volatus 64; instability 4; research gate) and `infusion/display_dope_squid` (result: the egg). **Research** `dope_squid` (11, -2), complexity 2, hidden, warp 1, parent `thaumic_horizons`, hidden
+  parents the infusion vat and Bases' eight flavour entries; original name, subtitle and text. Spawn egg 0x00FFFF / 0x00008B. Loot `entities/dope_squid` (ink sac).
+- Lane calls: the aspect fallback and shards map to essentia crystals of aer/ignis; scan aspects 10 each (x2.5 as U-1); loot is uniform 1-3 plus Looting levels (the original's range widened by Looting instead); no water physics port.
+
+Needs in-game testing: the vat makes the squid, taming and the hearts, flavour by powder, the 20 s fizz and puffs, Strength II for 10 warp, following and the 15-block snap, sitting and sinking, the look beside a vanilla squid.
+
 ## Remaining phases (planned)
 
 Dependencies mirror the original's (`required-after: Thaumcraft, ForbiddenMagic, ThaumicTinkerer`):

@@ -321,6 +321,32 @@
         "aspect": "thaumaturge:perditio",
         "amount": 10
       }
-    ]
+    ],
+    "thaumicconcilium:dope_squid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "thaumicbases"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 10
+        }
+      ]
+    }
   }
 }

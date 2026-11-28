@@ -13,6 +13,14 @@ public final class BasesClientHooks {
     private BasesClientHooks() {
     }
 
+    /** U-3: the Dope Squid's renderer (vanilla squid model, own skin). */
+    @SuppressWarnings("unchecked")
+    public static void registerRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event,
+                                         net.minecraft.world.entity.EntityType<?> squid) {
+        event.registerEntityRenderer((net.minecraft.world.entity.EntityType<DopeSquid>) squid,
+                dev.movingcastle.thaumicconcilium.client.mob.DopeSquidRenderer<DopeSquid>::new);
+    }
+
     public static void drawBand(ItemStack bracelet, PoseStack pose, MultiBufferSource buffers, HumanoidArm arm, boolean slim,
                                 int light) {
         BraceletKind kind = BraceletApi.kindOf(bracelet);

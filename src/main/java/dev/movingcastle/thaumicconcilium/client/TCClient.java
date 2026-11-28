@@ -187,6 +187,7 @@ public final class TCClient {
         // U-2: the Red-Powered Mind's brain (block entity) and the creature the vat makes.
         event.registerBlockEntityRenderer(dev.movingcastle.thaumicconcilium.registry.TCBlocks.RED_POWERED_MIND_BLOCK_ENTITY.get(), RedPoweredMindRenderer::new);
         event.registerEntityRenderer(TCEntities.RED_POWERED_MIND.get(), RedPoweredMindRenderer.Creature::new);
+        ThaumicBasesClientCompat.registerRenderers(event); // U-3: the Dope Squid (only with Thaumic Bases)
         if (dev.movingcastle.thaumicconcilium.compat.witchery.WitcheryGate.loaded()) {
             // 10-1b: the original models (docs/design/phase10-look-prebrief.md).
             event.registerEntityRenderer(dev.movingcastle.thaumicconcilium.compat.witchery.NetherPair.CHORT.get(),

@@ -1,0 +1,87 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumichorizons"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:aer"
+        }
+      }
+    },
+    {
+      "item": "thaumicbases:tobacco_eldritch"
+    },
+    {
+      "item": "thaumicbases:tobacco_fighting"
+    },
+    {
+      "item": "thaumicbases:tobacco_hunger"
+    },
+    {
+      "item": "thaumicbases:tobacco_knowledge"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      }
+    },
+    {
+      "item": "thaumicbases:tobacco_mining"
+    },
+    {
+      "item": "thaumicbases:tobacco_sanity"
+    },
+    {
+      "item": "thaumicbases:tobacco_tainted"
+    },
+    {
+      "item": "thaumicbases:tobacco_wispy"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 64
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumicconcilium:dope_squid",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumicconcilium:dope_squid_spawn_egg"
+  }
+}

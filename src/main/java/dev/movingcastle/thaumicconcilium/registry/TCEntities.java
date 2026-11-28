@@ -193,6 +193,15 @@ public final class TCEntities {
                     dev.movingcastle.thaumicconcilium.entity.mob.RedPoweredMind::new, MobCategory.MISC)
                     .sized(1.0F, 1.0F).noSummon().clientTrackingRange(8).build("red_powered_mind"));
 
+    /** U-3: the Dope Squid, registered only with Thaumic Bases (null otherwise); the class lives in the guard package. */
+    public static final DeferredHolder<EntityType<?>, EntityType<? extends net.minecraft.world.entity.Mob>> DOPE_SQUID =
+            net.neoforged.fml.ModList.get().isLoaded("thaumicbases")
+                    ? dev.movingcastle.thaumicconcilium.integration.thaumicbases.BasesEntities.registerDopeSquid(ENTITY_TYPES) : null;
+
+    public static boolean hasDopeSquid() {
+        return DOPE_SQUID != null;
+    }
+
     public static boolean hasBotanist() {
         return WITHERED_BOTANIST != null;
     }

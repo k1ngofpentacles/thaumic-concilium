@@ -1,0 +1,76 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumicbases"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumichorizons"
+    }
+  ],
+  "category": "thaumicconcilium:concilium",
+  "name": "research.thaumicconcilium.dope_squid.title",
+  "parents": [
+    "thaumicconcilium:thaumic_horizons",
+    "~thaumichorizons:infusion_vat",
+    "~thaumicbases:tobacco_eldritch",
+    "~thaumicbases:tobacco_wispy",
+    "~thaumicbases:tobacco_angry",
+    "~thaumicbases:tobacco_mining",
+    "~thaumicbases:tobacco_wisdom",
+    "~thaumicbases:tobacco_tainted",
+    "~thaumicbases:tobacco_saturating",
+    "~thaumicbases:tobacco_sanity"
+  ],
+  "column": 11,
+  "row": -2,
+  "icons": [
+    "thaumicconcilium:textures/research/dope_squid.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicconcilium.dope_squid.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumicconcilium:concilium",
+          "amount": 1
+        }
+      ],
+      "warp": 1
+    },
+    {
+      "text": "research.thaumicconcilium.dope_squid.stage_1",
+      "recipes": [
+        "thaumicconcilium:infusion/display_dope_squid"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 4
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

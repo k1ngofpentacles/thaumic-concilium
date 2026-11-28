@@ -128,6 +128,10 @@ public final class TCItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> WITHERED_BOTANIST_SPAWN_EGG =
             TCEntities.hasBotanist() ? egg("withered_botanist", TCEntities.WITHERED_BOTANIST) : null;
 
+    /** U-3: the Dope Squid's egg, only with Thaumic Bases (null otherwise). */
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> DOPE_SQUID_SPAWN_EGG =
+            TCEntities.hasDopeSquid() ? egg("dope_squid", TCEntities.DOPE_SQUID) : null;
+
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> VENGEFUL_GOLEM_SPAWN_EGG =
             egg("vengeful_golem", TCEntities.VENGEFUL_GOLEM);
 

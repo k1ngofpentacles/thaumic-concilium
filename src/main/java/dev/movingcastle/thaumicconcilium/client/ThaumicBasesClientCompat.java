@@ -12,6 +12,13 @@ public final class ThaumicBasesClientCompat {
     private ThaumicBasesClientCompat() {
     }
 
+    /** U-3: registers the Dope Squid's renderer when Bases is present. */
+    public static void registerRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        if (ThaumicBasesCompat.BASES) {
+            BasesClientHooks.registerRenderers(event, dev.movingcastle.thaumicconcilium.registry.TCEntities.DOPE_SQUID.get());
+        }
+    }
+
     /** Draws the bracelet's band on the arm the pose stack is at; nothing when the stack is no bracelet. */
     public static void drawBand(ItemStack bracelet, PoseStack pose, MultiBufferSource buffers, HumanoidArm arm, boolean slim,
                                 int light) {

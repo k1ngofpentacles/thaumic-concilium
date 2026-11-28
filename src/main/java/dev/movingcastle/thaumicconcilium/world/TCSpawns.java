@@ -68,6 +68,9 @@ public final class TCSpawns {
         event.put(TCEntities.OVERANIMATED.get(), dev.movingcastle.thaumicconcilium.entity.mob.Overanimated.createAttributes().build());
         event.put(TCEntities.ALIVE_LIMB.get(), dev.movingcastle.thaumicconcilium.entity.mob.AliveLimb.createAttributes().build());
         event.put(TCEntities.RED_POWERED_MIND.get(), dev.movingcastle.thaumicconcilium.entity.mob.RedPoweredMind.createAttributes().build());
+        if (TCEntities.hasDopeSquid()) {
+            dev.movingcastle.thaumicconcilium.integration.thaumicbases.BasesEntities.attributes(event, TCEntities.DOPE_SQUID.get());
+        }
         if (TCEntities.hasBotanist()) {
             event.put(TCEntities.WITHERED_BOTANIST.get(), Corpse.createAttributes().build());
         }
