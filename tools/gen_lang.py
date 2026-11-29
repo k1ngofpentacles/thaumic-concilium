@@ -91,6 +91,7 @@ parts2 = {
  'taint_animation': ('Taint Animation', 'Raises taintacles and swarms from fibres and flux gas, or sets tainted creatures on a victim.'),
  'ethereal_manipulator': ('Ethereal Manipulator', 'Holds the item or projectile you look at in mid-air. Mouse wheel adjusts the distance.'),
  'spotlight': ('Spotlight', 'A searing, armour-piercing heat that builds while held. Needs the Ring of Blustering Light.'),
+ 'spotlight_beam': ('Spotlight Beam', 'The Spotlight\'s fifty-block beam.'),
  'alchemist_spree': ("Alchemist's Spree", 'Re-forges projectiles that reach you and fires them along your aim. Needs the Ring of Blustering Light.'),
  'warp_extraction': ('Warp Extraction', 'Draws a harmful charge of warp out of your mind. Needs the Ring of Blustering Light.'),
 }

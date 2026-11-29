@@ -1,0 +1,17 @@
+{
+  "aspect": "thaumaturge:lux",
+  "behavior": {
+    "type": "thaumaturge:ray",
+    "visual": "beam",
+    "width": 0.0,
+    "range": 50.0
+  },
+  "color": 15590328,
+  "complexity": 6,
+  "hidden": true,
+  "icon": "thaumaturge:textures/foci/beam.png",
+  "power": 0.8,
+  "research": {
+    "entry": "thaumicconcilium:spotlight_focus"
+  }
+}

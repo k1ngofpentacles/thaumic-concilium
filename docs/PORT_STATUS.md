@@ -592,6 +592,15 @@ dropped on logout and cleared on server stop (B1, A1). The Pontifex toggle (10 t
 throttled per player by an unsaved attachment (A2). The toml licence is the SPDX id `MIT` (C4). `PERMISSIONS.md` now says
 no Thaumaturge file is bundled (C3). The op `qa` commands stay (A3; the QA book uses them). Bug fixes only: no QA check.
 
+## Oculifelis audit fixes (0.26.4)
+
+From `../../docs/audits/oculifelis-comparison.md`. **Spotlight reach is 50 again** (original `SpotlightFoci.java:124-128`).
+It was 24 because the host beam clamps its `range` setting to 8-24 (`SpellPartBootstrap.java:128`). The focus now uses
+a hidden part, `thaumicconcilium:spotlight_beam`, on the host's `thaumaturge:ray` delivery with `range` 50 and no
+setting. Tests: `PhaseAuditSpotlightTests` (batch `concilium_audit_spotlight`). Scope: the Samurai is to be ported 1:1
+later (user); the Eldritch Trap is not ported (never registered in the original). Burlak was already recorded. Client
+classes on the server path (`PontifexHammer:88`, `EnslavePayload`, `BloodBurstPayload`) are all safe; details in the lane file.
+
 ## Remaining phases (planned)
 
 Dependencies mirror the original's (`required-after: Thaumcraft, ForbiddenMagic, ThaumicTinkerer`):

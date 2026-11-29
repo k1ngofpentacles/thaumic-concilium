@@ -464,6 +464,8 @@
   "spell.thaumicconcilium.signal.name": "Signal",
   "spell.thaumicconcilium.spotlight.desc": "A searing, armour-piercing heat that builds while held. Needs the Ring of Blustering Light.",
   "spell.thaumicconcilium.spotlight.name": "Spotlight",
+  "spell.thaumicconcilium.spotlight_beam.desc": "The Spotlight's fifty-block beam.",
+  "spell.thaumicconcilium.spotlight_beam.name": "Spotlight Beam",
   "spell.thaumicconcilium.taint_animation.desc": "Raises taintacles and swarms from fibres and flux gas, or sets tainted creatures on a victim.",
   "spell.thaumicconcilium.taint_animation.name": "Taint Animation",
   "spell.thaumicconcilium.value.aegis.duration.s10": "10 seconds",

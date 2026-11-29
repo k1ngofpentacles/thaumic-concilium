@@ -61,8 +61,15 @@ for name, p in parts.items():
     if p.get('settings'): obj['settings'] = p['settings']
     w(f'data/{NS}/thaumaturge/spell_part/{name}.json', obj)
 
+# The original Spotlight reaches 50 blocks; the host beam clamps its range setting to 8-24, so a hidden copy of the beam
+# (host ray delivery, fixed codec range 50, no range setting) is the Spotlight's delivery.
+w(f'data/{NS}/thaumaturge/spell_part/spotlight_beam.json',
+  {'aspect': f'{T}:lux', 'behavior': {'type': f'{T}:ray', 'visual': 'beam', 'width': 0.0, 'range': 50.0},
+   'color': 15590328, 'complexity': 6, 'hidden': True, 'icon': f'{T}:textures/foci/beam.png', 'power': 0.8,
+   'research': {'entry': f'{NS}:spotlight_focus'}})
+
 # ---------------------------------------------------------------- research
-CAT = f'{NS}:concilium'
+CAT =f'{NS}:concilium'
 def entry(name, col, row, icon, parents, notes, complexity=2, recipes=(), warp=0, stages=2, obtain=None, meta=None):
     st = [{'text': f'research.{NS}.{name}.stage_0',
            'required_knowledge': [{'type': 'theory', 'category': CAT, 'amount': 1}]}]
@@ -121,7 +128,7 @@ PRESETS = {
   'wrath_attraction_focus': (spell('instant', n('wrath_attraction')), 3),
   'taint_animation_focus': (spell('channeled', n('taint_animation')), 4),
   'ethereal_manipulator_focus': (spell('channeled', n('ethereal_manipulator')), 0),
-  'spotlight_focus': (spell('channeled', n('beam', {'range': 24}, [n('spotlight')], ns=T)), 0),
+  'spotlight_focus': (spell('channeled', n('spotlight_beam', None, [n('spotlight')])), 0),
   'alchemist_spree_focus': (spell('channeled', n('alchemist_spree')), 0),
   'warp_extraction_focus': (spell('channeled', n('warp_extraction')), 5),
 }

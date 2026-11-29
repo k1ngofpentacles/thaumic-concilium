@@ -126,10 +126,7 @@
           "part": "thaumaturge:origin",
           "children": [
             {
-              "part": "thaumaturge:beam",
-              "settings": {
-                "range": 24
-              },
+              "part": "thaumicconcilium:spotlight_beam",
               "children": [
                 {
                   "part": "thaumicconcilium:spotlight"

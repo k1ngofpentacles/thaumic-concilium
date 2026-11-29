@@ -68,7 +68,7 @@ public final class FocusPresets {
     public static final Preset ETHEREAL_MANIPULATOR = new Preset("ethereal_manipulator_focus", CastStyle.CHANNELED,
             origin(node("ethereal_manipulator", Map.of())));
     public static final Preset SPOTLIGHT = new Preset("spotlight_focus", CastStyle.CHANNELED,
-            origin(thaumaturge("beam", Map.of("range", 24), node("spotlight", Map.of()))));
+            origin(node("spotlight_beam", Map.of(), node("spotlight", Map.of()))));
     public static final Preset ALCHEMIST_SPREE = new Preset("alchemist_spree_focus", CastStyle.CHANNELED,
             origin(node("alchemist_spree", Map.of())));
     public static final Preset WARP_EXTRACTION = new Preset("warp_extraction_focus", CastStyle.CHANNELED,
