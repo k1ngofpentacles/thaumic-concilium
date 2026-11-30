@@ -23,6 +23,8 @@ public final class TCSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SAD = register("sad");
     public static final DeferredHolder<SoundEvent, SoundEvent> CLACK = register("clack");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPELL = register("spell");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UAGH = register("uagh");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SPEECH = register("speech");
     public static final DeferredHolder<SoundEvent, SoundEvent> THINK = register("think");
     public static final DeferredHolder<SoundEvent, SoundEvent> GROWL = register("growl");
     public static final DeferredHolder<SoundEvent, SoundEvent> CHANT = register("chant");

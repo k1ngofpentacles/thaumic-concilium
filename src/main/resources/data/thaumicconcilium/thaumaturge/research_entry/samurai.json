@@ -1,0 +1,33 @@
+{
+  "category": "thaumicconcilium:concilium",
+  "name": "research.thaumicconcilium.samurai.title",
+  "parents": [
+    "thaumicconcilium:fallen",
+    "thaumaturge:scanned/entity/thaumicconcilium/samurai"
+  ],
+  "column": -5,
+  "row": -4,
+  "icons": [
+    "thaumicconcilium:textures/gui/samurai.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicconcilium.samurai.stage_0"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "autounlock"
+  ]
+}

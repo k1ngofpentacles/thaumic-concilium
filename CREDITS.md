@@ -21,7 +21,7 @@ The Elemental Surfer Shorts' icon and armour texture are original to this port (
 
 ## Sounds
 
-Every `.ogg` in `assets/thaumicconcilium/sounds/` is Thaumic Concilium 1.1.1's own sound (Ilya3000, WTFPL/CC0), copied unaltered: `breath`, `bubbles`, `chant`, `clack`, `gargle_many`, `gargle_one`, `gargle_pain`, `gnaw1`, `gnaw2`, `growl`, `hum`, `ira`, `melted1`, `melted2`, `melted3`, `mill`, `sad1`, `sad2`, `sad3`, `shackles`, `shackles_throw`, `shard_drop1`, `shard_drop2`, `spell1`, `spell2`, `stab`, `think1`, `think2`, `thump`, `whispers` (all `.ogg`).
+Every `.ogg` in `assets/thaumicconcilium/sounds/` is Thaumic Concilium 1.1.1's own sound (Ilya3000, WTFPL/CC0), copied unaltered: `breath`, `bubbles`, `chant`, `clack`, `gargle_many`, `gargle_one`, `gargle_pain`, `gnaw1`, `gnaw2`, `growl`, `hum`, `ira`, `melted1`, `melted2`, `melted3`, `mill`, `sad1`, `sad2`, `sad3`, `shackles`, `shackles_throw`, `shard_drop1`, `shard_drop2`, `speech1`, `speech2`, `spell1`, `spell2`, `stab`, `think1`, `think2`, `thump`, `uagh`, `whispers` (all `.ogg`).
 
 These Thaumaturge sounds and sound types are played by reference from Thaumaturge (Leclowndu93150), used with the author's permission (`docs/licences/thaumaturge-assets-permission.md` in the development workspace), and are not bundled: `TTSounds` BUBBLE, CRAFTFAIL, EGATTACK, EVILPORTAL, GORE, HEARTBEAT, ICE, JACOBS, LEARN, MONOLITH, PECH_DICE, RUNICSHIELDCHARGE, RUNICSHIELDEFFECT, SHOCK, WAND, WANDFAIL, WHISPERS, WIND, WISPDEAD, WISPLIVE, WRITE, ZAP; `TTSoundTypes` CRYSTAL, GORE.
 

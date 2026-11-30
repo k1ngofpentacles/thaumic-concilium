@@ -347,6 +347,24 @@
           "amount": 10
         }
       ]
-    }
+    },
+    "thaumicconcilium:samurai": [
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      }
+    ]
   }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "thaumicconcilium:configured_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "spawners": [
+    {
+      "type": "thaumicconcilium:samurai",
+      "weight": 5,
+      "minCount": 3,
+      "maxCount": 5
+    }
+  ]
+}

@@ -57,6 +57,7 @@ public final class TCSpawns {
                 dev.movingcastle.thaumicconcilium.entity.mob.QuicksilverElemental.createAttributes().build());
         event.put(TCEntities.BRIGHTEST_ONE.get(), dev.movingcastle.thaumicconcilium.entity.mob.BrightestOne.createAttributes().build());
         event.put(TCEntities.CRIMSON_PALADIN.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonPaladin.createAttributes().build());
+        event.put(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.entity.mob.Samurai.createAttributes().build());
         event.put(TCEntities.CRIMSON_ARCHER.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher.createAttributes().build());
         event.put(TCEntities.CRIMSON_RANGER.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonRanger.createAttributes().build());
         event.put(TCEntities.LESSER_CRIMSON_PORTAL.get(), dev.movingcastle.thaumicconcilium.entity.mob.LesserCrimsonPortal.createAttributes().build());
@@ -101,6 +102,12 @@ public final class TCSpawns {
         // U-1: the monster rule on the ground (the weight and groups are the biome modifier, with Horizons).
         event.register(TCEntities.OVERANIMATED.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // S1-1: the monster rules; natural spawns also need the nearest player (128 blocks) to have completed the void metal research.
+        event.register(TCEntities.SAMURAI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+                        && (reason != MobSpawnType.NATURAL
+                        || dev.movingcastle.thaumicconcilium.entity.mob.Samurai.naturalSpawnAllowed(level.getLevel(), pos)),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(TCEntities.NETHER_EXPLORER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING,
                 (type, level, reason, pos, random) -> true, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         if (dev.movingcastle.thaumicconcilium.compat.witchery.WitcheryGate.loaded()) {

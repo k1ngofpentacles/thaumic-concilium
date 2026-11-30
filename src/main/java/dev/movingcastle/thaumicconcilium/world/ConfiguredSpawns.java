@@ -41,6 +41,9 @@ public record ConfiguredSpawns(HolderSet<Biome> biomes, List<SpawnerData> spawne
         if (type == TCEntities.VENGEFUL_GOLEM.get()) {
             return TCConfig.vengefulGolemSpawnWeight();
         }
+        if (type == TCEntities.SAMURAI.get()) {
+            return TCConfig.paranoidWarriorSpawnWeight();
+        }
         if (isAlchemist(type)) {
             return TCConfig.sloppyAlchemistSpawnWeight();
         }
@@ -63,6 +66,9 @@ public record ConfiguredSpawns(HolderSet<Biome> biomes, List<SpawnerData> spawne
     private static boolean blacklisted(EntityType<?> type, Holder<Biome> biome) {
         if (type == TCEntities.VENGEFUL_GOLEM.get()) {
             return biome.unwrapKey().map(k -> TCConfig.vengefulGolemBiomeBlacklist().contains(k.location().toString())).orElse(false);
+        }
+        if (type == TCEntities.SAMURAI.get()) {
+            return biome.unwrapKey().map(k -> TCConfig.paranoidWarriorBiomeBlacklist().contains(k.location().toString())).orElse(false);
         }
         if (isAlchemist(type)) {
             return biome.unwrapKey().map(k -> TCConfig.sloppyAlchemistBiomeBlacklist().contains(k.location().toString())).orElse(false);

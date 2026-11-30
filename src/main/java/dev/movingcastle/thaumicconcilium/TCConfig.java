@@ -126,6 +126,19 @@ public final class TCConfig {
             .defineListAllowEmpty("witchery.sloppyAlchemistBiomeBlacklist", java.util.List.of(), () -> "minecraft:basalt_deltas",
                     o -> o instanceof String);
 
+    // ---------------------------------------------------------------- port finish S1 (the Paranoid Warrior)
+    public static final ModConfigSpec.IntValue PARANOID_WARRIOR_SPAWN_WEIGHT = B
+            .comment("Spawn weight of the Paranoid Warrior (monster category, groups of 3-5, every Overworld biome, and only near a",
+                    "player who has completed Material Studies: Void Metal; original: paranoidWarriorSpawnChance, 5). 0 disables its",
+                    "natural spawning. Read as the server starts.")
+            .defineInRange("mobs.paranoidWarriorSpawnChance", 5, 0, 1000);
+
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> PARANOID_WARRIOR_BIOME_BLACKLIST = B
+            .comment("Biome ids (for example \"minecraft:plains\") where the Paranoid Warrior does not spawn naturally",
+                    "(original: paranoidWarriorBiomeBlacklist). Read as the server starts.")
+            .defineListAllowEmpty("mobs.paranoidWarriorBiomeBlacklist", java.util.List.of(), () -> "minecraft:plains",
+                    o -> o instanceof String);
+
     // ---------------------------------------------------------------- phase 10-2 (the Burned Witch)
     public static final ModConfigSpec.IntValue BURNED_WITCH_SPAWN_WEIGHT = B
             .comment("Spawn weight of the Burned Witch (monster category, alone, every Nether biome; original: burnedWitchSpawnChance, 5).",
@@ -187,6 +200,22 @@ public final class TCConfig {
             return IMP_PACT_TIME.get();
         } catch (IllegalStateException e) {
             return 72000;
+        }
+    }
+
+    public static int paranoidWarriorSpawnWeight() {
+        try {
+            return PARANOID_WARRIOR_SPAWN_WEIGHT.get();
+        } catch (IllegalStateException e) {
+            return 5;
+        }
+    }
+
+    public static java.util.List<? extends String> paranoidWarriorBiomeBlacklist() {
+        try {
+            return PARANOID_WARRIOR_BIOME_BLACKLIST.get();
+        } catch (IllegalStateException e) {
+            return java.util.List.of();
         }
     }
 

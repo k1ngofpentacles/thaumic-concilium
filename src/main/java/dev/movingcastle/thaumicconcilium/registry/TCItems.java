@@ -174,6 +174,7 @@ public final class TCItems {
 
     // ---------------------------------------------------------------- phase 5a, cycle 2 (the Crimson forces)
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_PALADIN_SPAWN_EGG = egg("crimson_paladin", TCEntities.CRIMSON_PALADIN);
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> SAMURAI_SPAWN_EGG = egg("samurai", TCEntities.SAMURAI);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_ARCHER_SPAWN_EGG = egg("crimson_archer", TCEntities.CRIMSON_ARCHER);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_RANGER_SPAWN_EGG = egg("crimson_ranger", TCEntities.CRIMSON_RANGER);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> LESSER_CRIMSON_PORTAL_SPAWN_EGG = egg("lesser_crimson_portal", TCEntities.LESSER_CRIMSON_PORTAL);

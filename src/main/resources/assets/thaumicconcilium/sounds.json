@@ -132,6 +132,28 @@
       }
     ]
   },
+  "uagh": {
+    "subtitle": "subtitles.thaumicconcilium.uagh",
+    "sounds": [
+      {
+        "name": "thaumicconcilium:uagh",
+        "stream": false
+      }
+    ]
+  },
+  "speech": {
+    "subtitle": "subtitles.thaumicconcilium.speech",
+    "sounds": [
+      {
+        "name": "thaumicconcilium:speech1",
+        "stream": false
+      },
+      {
+        "name": "thaumicconcilium:speech2",
+        "stream": false
+      }
+    ]
+  },
   "think": {
     "subtitle": "subtitles.thaumicconcilium.think",
     "sounds": [

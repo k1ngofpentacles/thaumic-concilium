@@ -34,6 +34,11 @@ public final class TCEntities {
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonPaladin>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonPaladin::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8).updateInterval(3).build("crimson_paladin"));
 
+    /** Original: 1.0 x 1.8, tracked at 64 blocks (tracking range 4 chunks), update interval 3. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>> SAMURAI = ENTITY_TYPES.register("samurai",
+            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>of(dev.movingcastle.thaumicconcilium.entity.mob.Samurai::new, MobCategory.MONSTER)
+                    .sized(1.0F, 1.8F).eyeHeight(1.62F).clientTrackingRange(4).updateInterval(3).build("samurai"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher>> CRIMSON_ARCHER = ENTITY_TYPES.register("crimson_archer",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8).updateInterval(3).build("crimson_archer"));
