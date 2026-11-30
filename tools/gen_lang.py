@@ -181,6 +181,9 @@ BR = {
 }
 for k, v in BR.items():
     L[f'item.{NS}.{k}_bracelet'] = v
+# The host names a wand from its rod id's path; bracelet rods are virtual (no item), but the rod registry is public.
+for k in list(BR) + ['blood']:
+    L[f'wand.thaumaturge.rod.bracelet_{k}'] = 'Bracelet'
 # B2: the tooltip, the cast key and the no-focus message are Thaumic Bases' now (thaumicbases:...); these two are our hooks'.
 L[f'message.{NS}.bracelet_drum_undirected'] = "You cannot aim while drumming"
 L[f'message.{NS}.bracelet_shield_busy'] = 'You cannot aim past your shield'
