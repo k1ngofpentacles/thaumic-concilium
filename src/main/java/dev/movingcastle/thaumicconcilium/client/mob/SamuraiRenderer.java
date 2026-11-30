@@ -16,19 +16,17 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.HumanoidArm;
 
 /**
- * The Paranoid Warrior. PROVISIONAL(S1-look): the body is Thaumaturge's biped in the Thaumaturge texture, the armour is the host's
- * Fortress armour for all three metals, the sword is the host's thaumium sword and there is no scabbard; the chief's look round
- * replaces the katana, the scabbard and the void and shadow textures.
+ * The Paranoid Warrior: Thaumaturge's biped in the Thaumaturge texture, the host's Fortress armour model in a texture per metal
+ * ({@link SamuraiArmorLayer}), and our own katana and scabbard ({@link SamuraiKatana}).
  */
 public final class SamuraiRenderer extends HumanoidMobRenderer<Samurai, HumanoidModel<Samurai>> {
     private static final ResourceLocation TEXTURE = ThaumicConcilium.id("textures/entity/thaumaturge.png");
@@ -44,10 +42,12 @@ public final class SamuraiRenderer extends HumanoidMobRenderer<Samurai, Humanoid
         return TEXTURE;
     }
 
-    /** Render-only held item, from the synched health and anger: the wand at a third of its health or less, the sword when angry. */
+    /**
+     * Render-only gear, from the synched health and anger: the scabbard at the hip, the katana in it when calm and in the right
+     * hand when angry, the wand in the hand instead below a third of its health.
+     */
     private static final class HeldLayer extends RenderLayer<Samurai, HumanoidModel<Samurai>> {
         private static ItemStack wand;
-        private static ItemStack sword;
 
         HeldLayer(RenderLayerParent<Samurai, HumanoidModel<Samurai>> parent) {
             super(parent);
@@ -56,14 +56,20 @@ public final class SamuraiRenderer extends HumanoidMobRenderer<Samurai, Humanoid
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, Samurai samurai, float limbSwing, float limbSwingAmount,
                            float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-            ItemStack stack;
-            if (samurai.getHealth() < samurai.getMaxHealth() / 3.0F) {
-                stack = wand();
-            } else if (samurai.anger() != 0) {
-                stack = sword();
-            } else {
+            if (samurai.isInvisible()) {
                 return;
             }
+            boolean drawn = samurai.anger() != 0;
+            int overlay = LivingEntityRenderer.getOverlayCoords(samurai, 0.0F);
+            // As the original: the scabbard always, the katana in it while calm.
+            SamuraiKatana.renderAtHip(getParentModel(), pose, buffers, light, overlay, samurai.variant(), !drawn);
+            if (samurai.getHealth() >= samurai.getMaxHealth() / 3.0F) {
+                if (drawn) {
+                    SamuraiKatana.renderInHand(getParentModel(), pose, buffers, light, overlay, samurai.variant());
+                }
+                return;
+            }
+            ItemStack stack = wand();
             pose.pushPose();
             getParentModel().translateToHand(HumanoidArm.RIGHT, pose);
             pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
@@ -72,16 +78,6 @@ public final class SamuraiRenderer extends HumanoidMobRenderer<Samurai, Humanoid
             Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(samurai, stack,
                     ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, pose, buffers, light);
             pose.popPose();
-        }
-
-        private static ItemStack sword() {
-            if (sword == null) {
-                sword = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge", "thaumium_sword")));
-                if (sword.isEmpty()) {
-                    sword = new ItemStack(Items.IRON_SWORD);
-                }
-            }
-            return sword;
         }
 
         /** The Paladin's staff recipe, with Forbidden Magic's profane rod and a crimson or cloth cap where they exist. */
