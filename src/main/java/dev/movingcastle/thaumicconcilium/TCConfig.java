@@ -139,6 +139,35 @@ public final class TCConfig {
             .defineListAllowEmpty("mobs.paranoidWarriorBiomeBlacklist", java.util.List.of(), () -> "minecraft:plains",
                     o -> o instanceof String);
 
+    // ---------------------------------------------------------------- port finish S2 (the Dissolved)
+    public static final ModConfigSpec.IntValue DISSOLVED_SPAWN_WEIGHT = B
+            .comment("Spawn weight of the Dissolved (monster category, groups of 1-2, every Overworld biome, and only near a player who",
+                    "has completed the Rift focus research; original: dissolvedSpawnChance, 5). 0 disables its natural spawning.",
+                    "Read as the server starts.")
+            .defineInRange("mobs.dissolvedSpawnChance", 5, 0, 1000);
+
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> DISSOLVED_BIOME_BLACKLIST = B
+            .comment("Biome ids (for example \"minecraft:plains\") where the Dissolved does not spawn naturally",
+                    "(original: dissolvedBiomeBlacklist). Read as the server starts.")
+            .defineListAllowEmpty("mobs.dissolvedBiomeBlacklist", java.util.List.of(), () -> "minecraft:plains",
+                    o -> o instanceof String);
+
+    public static int dissolvedSpawnWeight() {
+        try {
+            return DISSOLVED_SPAWN_WEIGHT.get();
+        } catch (IllegalStateException e) {
+            return 5;
+        }
+    }
+
+    public static java.util.List<? extends String> dissolvedBiomeBlacklist() {
+        try {
+            return DISSOLVED_BIOME_BLACKLIST.get();
+        } catch (IllegalStateException e) {
+            return java.util.List.of();
+        }
+    }
+
     // ---------------------------------------------------------------- phase 10-2 (the Burned Witch)
     public static final ModConfigSpec.IntValue BURNED_WITCH_SPAWN_WEIGHT = B
             .comment("Spawn weight of the Burned Witch (monster category, alone, every Nether biome; original: burnedWitchSpawnChance, 5).",

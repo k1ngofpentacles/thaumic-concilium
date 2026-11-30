@@ -1,0 +1,36 @@
+{
+  "category": "thaumicconcilium:concilium",
+  "name": "research.thaumicconcilium.dissolved.title",
+  "parents": [
+    "thaumicconcilium:fallen",
+    "thaumaturge:scanned/entity/thaumicconcilium/dissolved"
+  ],
+  "column": -6,
+  "row": -4,
+  "icons": [
+    "thaumicconcilium:textures/gui/dissolved.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicconcilium.dissolved.stage_0"
+    },
+    {
+      "text": "research.thaumicconcilium.dissolved.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 3
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "autounlock"
+  ]
+}

@@ -84,6 +84,8 @@ public final class TCClient {
         event.registerEntityRenderer(TCEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);
         event.registerEntityRenderer(TCEntities.CRIMSON_PALADIN.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
         event.registerEntityRenderer(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.client.mob.SamuraiRenderer::new);
+        event.registerEntityRenderer(TCEntities.DISSOLVED.get(), dev.movingcastle.thaumicconcilium.client.mob.DissolvedRenderer::new);
+        event.registerEntityRenderer(TCEntities.UPCOMING_HOLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(TCEntities.CRIMSON_ARCHER.get(), ctx -> new CrimsonCultistRenderer<>(ctx, HOST_CULTIST_SKIN,
                 CrimsonOverlayLayer.ARCHER, ThaumicConcilium.id("textures/entity/overlay/crimson_archer.png")));
         // 0.16.0: the Ranger and Archer take the host cultist skin by reference; their armour comes from data (crimson_outfits).

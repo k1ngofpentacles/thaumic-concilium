@@ -19,6 +19,8 @@ The Drainage Syringe's models (`syringe.obj`, `syringe_cap.obj`) and textures (`
 
 The Paranoid Warrior wears Thaumaturge's Fortress armour model and texture by reference. Its void and shadow armours (`textures/entity/samurai/fortress_void_layer_1.png`, `fortress_void_layer_2.png`, `fortress_shadow_layer_1.png`, `fortress_shadow_layer_2.png`) are **altered copies** of Thaumaturge's `fortress_layer_1.png` and `fortress_layer_2.png` (Leclowndu93150 and contributors), recoloured by us and used with the author's permission (`docs/licences/thaumaturge-assets-permission.md` in the development workspace). Its katana and scabbard (model and `textures/entity/samurai/katana_*.png`) are original to this port: the 1.7.10 release drew Tainted Magic's, of which nothing is used.
 
+The Dissolved's research picture (`textures/gui/dissolved.png`) is Thaumic Concilium's own (Ilya3000, WTFPL), copied unaltered.
+
 The Elemental Surfer Shorts' icon and armour texture are original to this port (the 1.7.10 release shipped none).
 
 ## Sounds

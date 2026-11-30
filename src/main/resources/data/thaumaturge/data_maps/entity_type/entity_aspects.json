@@ -365,6 +365,24 @@
         "aspect": "thaumaturge:praemunio",
         "amount": 4
       }
+    ],
+    "thaumicconcilium:dissolved": [
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 4
+      }
     ]
   }
 }

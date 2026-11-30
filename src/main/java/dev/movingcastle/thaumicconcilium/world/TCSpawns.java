@@ -58,6 +58,7 @@ public final class TCSpawns {
         event.put(TCEntities.BRIGHTEST_ONE.get(), dev.movingcastle.thaumicconcilium.entity.mob.BrightestOne.createAttributes().build());
         event.put(TCEntities.CRIMSON_PALADIN.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonPaladin.createAttributes().build());
         event.put(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.entity.mob.Samurai.createAttributes().build());
+        event.put(TCEntities.DISSOLVED.get(), dev.movingcastle.thaumicconcilium.entity.mob.Dissolved.createAttributes().build());
         event.put(TCEntities.CRIMSON_ARCHER.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher.createAttributes().build());
         event.put(TCEntities.CRIMSON_RANGER.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonRanger.createAttributes().build());
         event.put(TCEntities.LESSER_CRIMSON_PORTAL.get(), dev.movingcastle.thaumicconcilium.entity.mob.LesserCrimsonPortal.createAttributes().build());
@@ -107,6 +108,12 @@ public final class TCSpawns {
                 (type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
                         && (reason != MobSpawnType.NATURAL
                         || dev.movingcastle.thaumicconcilium.entity.mob.Samurai.naturalSpawnAllowed(level.getLevel(), pos)),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // S2-2: the monster rules; natural spawns also need the nearest player (128 blocks) to have completed the rift focus research.
+        event.register(TCEntities.DISSOLVED.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+                        && (reason != MobSpawnType.NATURAL
+                        || dev.movingcastle.thaumicconcilium.entity.mob.Dissolved.naturalSpawnAllowed(level.getLevel(), pos)),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(TCEntities.NETHER_EXPLORER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING,
                 (type, level, reason, pos, random) -> true, RegisterSpawnPlacementsEvent.Operation.REPLACE);

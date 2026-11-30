@@ -39,6 +39,14 @@ public final class TCEntities {
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>of(dev.movingcastle.thaumicconcilium.entity.mob.Samurai::new, MobCategory.MONSTER)
                     .sized(1.0F, 1.8F).eyeHeight(1.62F).clientTrackingRange(4).updateInterval(3).build("samurai"));
 
+    /** S2: the Dissolved, fire immune, biped size (the original set none); and the warning entity before its hole (not saved). */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Dissolved>> DISSOLVED = ENTITY_TYPES.register("dissolved",
+            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.Dissolved>of(dev.movingcastle.thaumicconcilium.entity.mob.Dissolved::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.8F).eyeHeight(1.62F).fireImmune().clientTrackingRange(4).updateInterval(3).build("dissolved"));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.UpcomingHole>> UPCOMING_HOLE = ENTITY_TYPES.register("upcoming_hole",
+            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.UpcomingHole>of(dev.movingcastle.thaumicconcilium.entity.UpcomingHole::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(1).noSave().build("upcoming_hole"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher>> CRIMSON_ARCHER = ENTITY_TYPES.register("crimson_archer",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8).updateInterval(3).build("crimson_archer"));

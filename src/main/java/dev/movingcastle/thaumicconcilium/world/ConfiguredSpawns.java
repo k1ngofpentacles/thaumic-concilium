@@ -44,6 +44,9 @@ public record ConfiguredSpawns(HolderSet<Biome> biomes, List<SpawnerData> spawne
         if (type == TCEntities.SAMURAI.get()) {
             return TCConfig.paranoidWarriorSpawnWeight();
         }
+        if (type == TCEntities.DISSOLVED.get()) {
+            return TCConfig.dissolvedSpawnWeight();
+        }
         if (isAlchemist(type)) {
             return TCConfig.sloppyAlchemistSpawnWeight();
         }
@@ -69,6 +72,9 @@ public record ConfiguredSpawns(HolderSet<Biome> biomes, List<SpawnerData> spawne
         }
         if (type == TCEntities.SAMURAI.get()) {
             return biome.unwrapKey().map(k -> TCConfig.paranoidWarriorBiomeBlacklist().contains(k.location().toString())).orElse(false);
+        }
+        if (type == TCEntities.DISSOLVED.get()) {
+            return biome.unwrapKey().map(k -> TCConfig.dissolvedBiomeBlacklist().contains(k.location().toString())).orElse(false);
         }
         if (isAlchemist(type)) {
             return biome.unwrapKey().map(k -> TCConfig.sloppyAlchemistBiomeBlacklist().contains(k.location().toString())).orElse(false);
