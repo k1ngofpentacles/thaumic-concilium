@@ -743,3 +743,10 @@ Needs in-game testing: nothing new beyond the bracelets QA checks (they now use 
 - Red Powered Mind block: Thaumaturge's `GORE` sound type; Destabilized Crystal: `CRYSTAL`.
 - Thaumaturge's fire loop stays the vanilla fire-charge sound (the host has none). The polished infusion screen's page sound does not apply (no such screen; the requirement is book text).
 - Removed the never-played events `pull`, `speech`, `uagh` (events, files, subtitles). QA check: `concilium_sounds`.
+
+## Research background (bug fix)
+
+- Bug: the Thaumonomicon tab background of our category tiled several copies of the image as the map was panned or zoomed.
+- Cause: the host draws the legacy background as a repeating tile; TC4 draws one copy and clamps the view.
+- Fix (as the original): `ConciliumResearchBackgroundMixin` draws one copy at 2 units per texel and the view is a window whose start follows the clamped map position (`client/ResearchBackdrop`, pure math).
+- Tests: `ConciliumResearchBackdropTests` (batch `concilium_research_bg`): `research_background_shows_one_copy`, `concilium_category_background_is_ours`.
