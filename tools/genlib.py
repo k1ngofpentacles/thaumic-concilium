@@ -267,6 +267,22 @@ def read_png(data):
     return wid, hei, px
 
 
+def write_atlas_png(path, data):
+    """Write PNG bytes for a texture that is stitched into an atlas (textures/item, textures/block). A side whose lowest set
+    bit is under 16 caps the WHOLE atlas's mip levels (SpriteLoader: "limits mip level from 4 to 0"), so such a texture is
+    scaled up by whole-texel copies (nearest neighbour) until both sides are multiples of 16. Normalised UVs (OBJ, model
+    JSON in 0-16 units) and the look at mip 0 are unchanged. write_atlas_png(out, jar_read('assets/..png'))"""
+    wid, hei, px = read_png(data)
+    k = 1
+    while (wid * k) % 16 or (hei * k) % 16:
+        k *= 2
+    if k == 1:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        open(path, 'wb').write(data)
+        return
+    write_png(path, wid * k, hei * k, [px[(y // k) * wid + (x // k)] for y in range(hei * k) for x in range(wid * k)])
+
+
 # ---------------------------------------------------------------- art: the original 1.7.10 jar (WTFPL), opened lazily
 _jar = None
 

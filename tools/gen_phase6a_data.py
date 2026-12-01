@@ -9,6 +9,8 @@ as the original's shader did) and the Vis Condenser's OBJ. The destabilized crys
 drew Thaumcraft 4's crystal, all rights reserved).
 """
 import json, math, os, struct, zipfile, zlib
+import sys as _sys; _sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from genlib import write_atlas_png
 NS = 'thaumicconcilium'
 ROOT = 'src/main/resources'
 T = 'thaumaturge'
@@ -221,7 +223,10 @@ if os.path.exists(JAR):
                      ('items/void_slag.png', 'item/void_slag.png'), ('misc/rift_res.png', 'research/rift_res.png'),
                      ('misc/dematerialization.png', 'research/dematerialization.png'), ('misc/hex.png', 'research/hex.png')]:
         out = f'{A}/textures/{dst}'; os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, 'wb').write(z.read(f'assets/{NS}/textures/{src}'))
+        if dst.startswith(('block/', 'item/')):  # atlas textures: keep the atlas's mip levels (hex caps 140x120 -> 560x480)
+            write_atlas_png(out, z.read(f'assets/{NS}/textures/{src}'))
+        else:
+            open(out, 'wb').write(z.read(f'assets/{NS}/textures/{src}'))
     # The runes: the original shader recoloured every pixel with no blue (the ink); split them into their own layer.
     wid, hei, px = png_rgba(z.read(f'assets/{NS}/textures/models/hex_runes.png'))
     ink = [(255, 255, 255, 255) if p[2] == 0 else (0, 0, 0, 0) for p in px]

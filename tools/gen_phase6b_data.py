@@ -387,8 +387,13 @@ if os.path.exists(JAR):
             fpx = [(33, 18, 52, q[3]) if is_gem(q) else q for q in fpx]
             write_png(out, fw, fh, fpx)
             if os.path.exists(f'{A}/textures/item/astral_gems.png'): os.remove(f'{A}/textures/item/astral_gems.png')
-            write_png(f'{A}/textures/item/astral_gems_body.png', CELL * 6, CELL, body)
-            write_png(f'{A}/textures/item/astral_gems_trim.png', CELL * 6, CELL, trim)
+            # Bound directly by the renderer, so kept out of textures/item: a 9-texel-high sprite in the block atlas caps the
+            # whole atlas's mip levels at 0 (SpriteLoader: "limits mip level from 4 to 0"), pack-wide.
+            os.makedirs(f'{A}/textures/misc', exist_ok=True)
+            for _old in ('astral_gems_body', 'astral_gems_trim'):
+                if os.path.exists(f'{A}/textures/item/{_old}.png'): os.remove(f'{A}/textures/item/{_old}.png')
+            write_png(f'{A}/textures/misc/astral_gems_body.png', CELL * 6, CELL, body)
+            write_png(f'{A}/textures/misc/astral_gems_trim.png', CELL * 6, CELL, trim)
             import json as _json
             open(f'{A}/astral_gems.json', 'w', newline='\n').write(_json.dumps(
                 {'texture_size': fw, 'cell': CELL, 'centres': centres}) + '\n')

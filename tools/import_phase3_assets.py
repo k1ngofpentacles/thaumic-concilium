@@ -7,6 +7,8 @@ share it. The Elemental Surfer Shorts never had art in the original, so their ic
 (original art, MIT like the rest of the port's code).
 """
 import os, shutil, struct, zlib
+import sys as _sys; _sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from genlib import write_atlas_png
 
 NS = 'thaumicconcilium'
 SRC = os.environ.get('TC_ORIGINAL_ASSETS', '../../reference/unpacked/ThaumicConcilium-1.1.1/assets/thaumicconcilium')
@@ -32,8 +34,10 @@ for src, dst in ITEMS.items():
 copy('textures/models/armor/chest_windings.png', 'textures/models/armor/windings_layer_1.png')
 copy('textures/models/armor/legs_windings.png', 'textures/models/armor/windings_layer_2.png')
 copy('textures/models/armor/dump_jackboots.png', 'textures/models/armor/dump_jackboots_layer_1.png')
-copy('textures/models/greatwood_shard_mill.png', 'textures/item/greatwood_shard_mill.png')
-copy('textures/models/silverwood_shard_mill.png', 'textures/item/silverwood_shard_mill.png')
+# 16x28 in the original: scaled to 64x112 so the item atlas keeps its mip levels (genlib.write_atlas_png).
+for _wood in ('greatwood', 'silverwood'):
+    write_atlas_png(os.path.join(OUT, f'textures/item/{_wood}_shard_mill.png'),
+                    open(os.path.join(SRC, f'textures/models/{_wood}_shard_mill.png'), 'rb').read())
 
 # ---------------------------------------------------------------- shard mill OBJ
 # Two models, both scaled to fit a block around the same centre: the body (body + cap) and the crank handle, which the
