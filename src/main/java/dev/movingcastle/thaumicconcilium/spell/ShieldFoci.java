@@ -51,6 +51,34 @@ public final class ShieldFoci {
         return dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.castingFromCurio(caster);
     }
 
+    /** Whether any part of the focus's spell is tagged {@link #TAG} (Riposte, Aegis, Bash). */
+    public static boolean isShieldFocus(ItemStack focus, RegistryAccess registries) {
+        com.leclowndu93150.thaumaturge.api.spell.Spell spell = com.leclowndu93150.thaumaturge.api.spell.Spells.spellOf(focus);
+        if (spell == null) {
+            return false;
+        }
+        var parts = registries.registryOrThrow(SpellPart.REGISTRY_KEY);
+        for (var node : spell.root().children()) {
+            if (hasShieldPart(node, parts)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasShieldPart(com.leclowndu93150.thaumaturge.api.spell.SpellNode node, net.minecraft.core.Registry<SpellPart> parts) {
+        var holder = parts.getHolder(node.part()).orElse(null);
+        if (holder != null && holder.is(TAG)) {
+            return true;
+        }
+        for (var child : node.children()) {
+            if (hasShieldPart(child, parts)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Whether the focus's spell may be cast from behind a shield: every branch is delivered unaimed from the body. */
     public static boolean castableBehindShield(ItemStack focus, RegistryAccess registries) {
         return DrumCastable.isCastable(focus, registries, GUARD_CASTABLE);

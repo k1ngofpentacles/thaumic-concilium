@@ -65,6 +65,25 @@ public final class ThaumicBasesCompat {
         return BASES && BasesHooks.drawWornVis(player, vis);
     }
 
+    /** Ticks left on V's own (cast key) cooldown; 0 without Thaumic Bases. */
+    public static int vCooldownTicks(net.minecraft.world.entity.LivingEntity entity) {
+        return BASES ? BasesHooks.vCooldownTicks(entity) : 0;
+    }
+
+    /** Sets V's own cooldown to at least {@code ticks} (raised, never lowered); no-op without Thaumic Bases. */
+    public static void raiseVCooldown(net.minecraft.world.entity.LivingEntity entity, int ticks) {
+        if (BASES) {
+            BasesHooks.raiseVCooldown(entity, ticks);
+        }
+    }
+
+    /** Sets V's own cooldown to exactly {@code ticks}; no-op without Thaumic Bases. */
+    public static void setVCooldown(net.minecraft.world.entity.LivingEntity entity, int ticks) {
+        if (BASES) {
+            BasesHooks.setVCooldown(entity, ticks);
+        }
+    }
+
     /** Stops a keyed (held) bracelet channel. */
     public static void cancel(ServerPlayer player) {
         if (BASES) {

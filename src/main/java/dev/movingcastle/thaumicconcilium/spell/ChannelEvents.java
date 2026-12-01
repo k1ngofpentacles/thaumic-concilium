@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.entity.ConcentratedWarpCharge;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import dev.movingcastle.thaumicconcilium.spell.effect.EtherealManipulatorEffect;
 import dev.movingcastle.thaumicconcilium.spell.effect.VisConductorEffect;
 import dev.movingcastle.thaumicconcilium.spell.effect.WarpExtractionEffect;
@@ -48,13 +49,18 @@ public final class ChannelEvents {
         if (spell == null) {
             return;
         }
-        channelEnded(entity, spell, event.getItem().getUseDuration(entity) - event.getDuration());
+        channelEnded(entity, spell, event.getItem().getUseDuration(entity) - event.getDuration(), false);
     }
 
     /** A channelled spell let go, from a held caster or a worn bracelet ({@link the bracelet API's channel-ended event}). */
-    public static void channelEnded(LivingEntity entity, Spell spell, int used) {
+    public static void channelEnded(LivingEntity entity, Spell spell, int used, boolean fromBracelet) {
         if (SpellTrees.contains(spell, SpellTrees.part("spotlight"))) {
-            CasterManager.setCooldown(entity, Math.min(1200, 20 + 2 * Math.max(0, used)));
+            int overheat = Math.min(1200, 20 + 2 * Math.max(0, used));
+            if (fromBracelet) {
+                ThaumicBasesCompat.setVCooldown(entity, overheat);   // V's own cooldown
+            } else {
+                CasterManager.setCooldown(entity, overheat);
+            }
         }
         if (entity instanceof Player player && SpellTrees.contains(spell, SpellTrees.part("warp_extraction"))) {
             for (ConcentratedWarpCharge charge : WarpExtractionEffect.chargesOf(player, 10.0)) {

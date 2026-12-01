@@ -195,6 +195,7 @@
   "message.thaumicconcilium.seeing_eye.bound": "Linked to the mind at %1$s %2$s %3$s",
   "message.thaumicconcilium.shield_focus_needs_thaumic_shield": "Shield foci need a thaumium shield in your off hand",
   "message.thaumicconcilium.shield_focus_needs_worn_bracelet": "Shield foci cast only from a bracelet worn on the wrist",
+  "message.thaumicconcilium.shield_focus_no_graft": "Shield foci need your shield raised, and cannot ride another caster's spell",
   "research.gadomancy.aura/forbiddenmagic/desidia.stage_0": "Slows down magical processes in your organism.",
   "research.gadomancy.aura/forbiddenmagic/desidia.title": "Desidia",
   "research.gadomancy.aura/forbiddenmagic/gula.stage_0": "Fills bellies of players nearby.",

@@ -3,7 +3,7 @@ package dev.movingcastle.thaumicconcilium.spell;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
-import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
+import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.compat.sable.BashSable;
@@ -186,8 +186,8 @@ public final class BashDash {
     /** The cast cooldown is at least {@link #MIN_RECAST_TICKS} from the cast; raised, never lowered. */
     private static void raiseRecast(ServerPlayer p, long startTick, long now) {
         long want = startTick + MIN_RECAST_TICKS - now;
-        if (want > 0L && !(CasterManager.getCooldown(p) * 20.0F >= want)) {
-            CasterManager.setCooldown(p, (int) want);
+        if (want > 0L && ThaumicBasesCompat.vCooldownTicks(p) < want) {
+            ThaumicBasesCompat.raiseVCooldown(p, (int) want);   // V's own cooldown (Bash casts only from the worn bracelet)
         }
     }
 

@@ -187,6 +187,7 @@ for k in list(BR) + ['blood']:
 # B2: the tooltip, the cast key and the no-focus message are Thaumic Bases' now (thaumicbases:...); these two are our hooks'.
 L[f'message.{NS}.bracelet_drum_undirected'] = "You cannot aim while drumming"
 L[f'message.{NS}.bracelet_shield_busy'] = 'You cannot aim past your shield'
+L[f'message.{NS}.shield_focus_no_graft'] = 'Shield foci need your shield raised, and cannot ride another caster\'s spell'
 L[f'message.{NS}.riposte_needs_shield'] = 'Riposte needs a shield in your off hand'
 L[f'message.{NS}.bash_needs_shield'] = 'Bash needs your shield raised'
 L[f'message.{NS}.shield_focus_needs_worn_bracelet'] = 'Shield foci cast only from a bracelet worn on the wrist'

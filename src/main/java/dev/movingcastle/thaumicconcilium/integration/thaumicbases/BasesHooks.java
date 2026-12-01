@@ -33,6 +33,7 @@ public final class BasesHooks {
     public static void init() {
         BraceletApi.addStance(new DrumBraceletStance());
         BraceletApi.addCastGate(BasesHooks::guardGate);
+        BraceletApi.registerGraftGate(BasesHooks::graftRefusal);
         NeoForge.EVENT_BUS.addListener(BasesHooks::channelEnded);
     }
 
@@ -79,7 +80,7 @@ public final class BasesHooks {
 
     /** Warp Extraction's throw, Spotlight's overheat... after a keyed channel is let go. */
     private static void channelEnded(BraceletChannelEndedEvent event) {
-        ChannelEvents.channelEnded(event.player(), event.spell(), event.ticksUsed());
+        ChannelEvents.channelEnded(event.player(), event.spell(), event.ticksUsed(), true);
     }
 
     // ------------------------------------------------------------------ the facade's answers
@@ -114,6 +115,29 @@ public final class BasesHooks {
             return false;
         }
         return wand.drawVis(worn, player, vis, false, true) && wand.drawVis(worn, player, vis, false, false);
+    }
+
+    public static int vCooldownTicks(LivingEntity entity) {
+        return BraceletApi.cooldown(entity);
+    }
+
+    public static void raiseVCooldown(LivingEntity entity, int ticks) {
+        if (BraceletApi.cooldown(entity) < ticks) {
+            BraceletApi.setCooldown(entity, ticks);
+        }
+    }
+
+    public static void setVCooldown(LivingEntity entity, int ticks) {
+        BraceletApi.setCooldown(entity, ticks);
+    }
+
+    /** DC-C1: a shield focus as the tone of a graft is refused (the focus's spell holds a part of the shield_foci tag). */
+    static Component graftRefusal(ServerPlayer player, ItemStack toneFocus) {
+        if (ShieldFoci.isShieldFocus(toneFocus, player.registryAccess())) {
+            return Component.translatable("message.thaumicconcilium.shield_focus_no_graft")
+                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC);
+        }
+        return null;
     }
 
     public static void cancel(ServerPlayer player) {
