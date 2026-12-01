@@ -55,6 +55,8 @@ The automated GameTest suite and its runner live in the
   `forbiddenmagic:ira`, `gula`, `invidia`, `superbia`, `desidia`, `luxuria`. Greed is Thaumaturge's desiderium.
   Infernum comes from Thaumic Additions CE when installed; otherwise Forbidden Magic supplies a fallback.
 - Baubles become Curios, golem cores become seals, and MineTweaker support becomes datapacks plus KubeJS.
+- The polished infusions' list is a datapack registry (`data/<namespace>/thaumicconcilium/polishment/*.json`), so a pack
+  can add, change or remove entries.
 
 ## Content
 
@@ -64,7 +66,7 @@ The automated GameTest suite and its runner live in the
 - **Gear:** the Ring of Blustering Light, gear and baubles, and the casting bracelets (with Thaumic Bases).
 - **Dual casting (with Thaumic Bases 0.15.0+):** the bracelet's cast key (V) has its own cooldown, separate from the
   held caster's, and Bash's recast and a bracelet Spotlight's overheat count on that cooldown. A shield focus cannot be
-  the tone of a graft onto another caster's spell, because the shield must be raised. Only one of Spotlight, Warp
+  grafted onto a spell cast from another caster, because the shield must be raised. Only one of Spotlight, Warp
   Extraction, Vis Conductor, Reflection and the Ethereal Manipulator can be held open at a time across both hands.
 - **Mobs:** the Thaumaturges (trading) and their mad kin; the crimson forces, with the Crimson Pontifex, the cult's tower,
   the Crimson Dagger and the Offertory; the Vengeful Golem and the Valet seal.
@@ -73,8 +75,7 @@ The automated GameTest suite and its runner live in the
 - **Machines:** the Astral Monitor and Lithographer (with Xylography and Coagulating Eye Drops), the Quicksilver
   Elemental and Reactor, and Thaumaturge's and the Warped Drum.
 - **Polished infusions:** twelve items only come out of an infusion if you draw the listed aspect from a Destabilized
-  Crystal with the Vis Conductor as it completes. The list is a datapack registry
-  (`data/<namespace>/thaumicconcilium/polishment/*.json`).
+  Crystal with the Vis Conductor as it completes.
 - **The Protobody:** it shatters into six Protolimbs in the void; absorbing all six teaches the Solid Void research.
 - **The witchery and Neo Vitae hooks:** with those mods installed.
 
