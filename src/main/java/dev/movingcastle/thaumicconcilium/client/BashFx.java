@@ -155,6 +155,8 @@ public final class BashFx {
             b.guardModel = mc.getItemRenderer().getModel(caster.getUseItem(), level, caster, caster.getId());
         }
         BASHES.put(casterId, b);
+        ShieldSounds.at(casterId, ShieldSounds.BASH_START);
+        ShieldSounds.at(casterId, ShieldSounds.BASH_WIND);
     }
 
     public static void bashShove(int casterId, int targetId, long tick, boolean atCone) {
@@ -167,6 +169,7 @@ public final class BashFx {
             b.shoveAt = level.getGameTime();
         }
         if (level.getEntity(targetId) instanceof LivingEntity target) {
+            ShieldSounds.at(target, ShieldSounds.BASH_SHOVE);
             Vec3 at = target.position().add(0.0, target.getBbHeight() * 0.55, 0.0);
             double r = target.getBbWidth() * 0.5;
             for (int i = 0; i < 5; i++) {
@@ -198,6 +201,7 @@ public final class BashFx {
         double dx = endPos.x - coneApex.x;
         double dz = endPos.z - coneApex.z;
         b.from = (float) Math.sqrt(dx * dx + dz * dz) + BashKeys.WAVE_LEAVES;
+        ShieldSounds.at(casterId, ShieldSounds.BASH_CONE);
         if (level.getEntity(casterId) instanceof LivingEntity caster) {
             boolean own = GuardFx.ownFirstPerson(caster);
             Vec3 at = GuardFx.shieldPoint(caster);
@@ -208,6 +212,7 @@ public final class BashFx {
 
     public static void bashRefused(int casterId, BashFxPayload.Reason reason) {
         ClientLevel level = Minecraft.getInstance().level;
+        ShieldSounds.at(casterId, ShieldSounds.REFUSED);
         if (level != null && reason == BashFxPayload.Reason.LETHAL_FALL) {
             refusedAt = level.getGameTime();
         }

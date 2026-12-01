@@ -66,17 +66,19 @@ public final class DrumPose {
         ModelPart hold = holdArm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
         ModelPart strike = holdArm == HumanoidArm.RIGHT ? model.leftArm : model.rightArm;
         float[] a = new float[3];
+        boolean mob = !(e instanceof net.minecraft.world.entity.player.Player);
+        float[] o = DrumBeat.MOB;
         DrumBeat.hold(t, playing, m, a);
-        hold.xRot = a[0];
-        hold.yRot = a[1];
-        hold.zRot = a[2];
+        hold.xRot = a[0] + (mob ? (float) Math.toRadians(o[2]) : 0.0F);
+        hold.yRot = a[1] + (mob ? (float) Math.toRadians(o[3]) * m : 0.0F);
+        hold.zRot = a[2] + (mob ? (float) Math.toRadians(o[4]) * m : 0.0F);
         if (!playing) {
             return;
         }
         float[] vanilla = {strike.xRot, strike.yRot, strike.zRot};
         DrumBeat.strike(t, m, vanilla, a);
-        strike.xRot = a[0];
-        strike.yRot = a[1];
+        strike.xRot = a[0] + (mob ? (float) Math.toRadians(o[0]) : 0.0F);
+        strike.yRot = a[1] + (mob ? (float) Math.toRadians(o[1]) * m : 0.0F);
         strike.zRot = a[2];
         float nod = DrumBeat.nod(t);
         model.head.xRot += nod;

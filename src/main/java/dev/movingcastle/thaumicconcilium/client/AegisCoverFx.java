@@ -12,11 +12,16 @@ public final class AegisCoverFx {
     /** The caster's cover record starts ({@code active}, until the game tick {@code untilTick}, around the caster within {@code radius}) or ends. */
     public static void aegisCover(int casterId, boolean active, float radius, long untilTick) {
         AegisCoverLook.cover(casterId, active, radius, untilTick);
+        if (active) {
+            ShieldSounds.at(casterId, ShieldSounds.COVER_ON);
+        }
     }
 
     /** One hit tanked for {@code allyId}: {@code k} the count after it, {@code nextCost} the shield wear of the next, {@code resetTick} when the count would reset. */
     public static void aegisTank(int casterId, int allyId, int k, int nextCost, long resetTick) {
         AegisCoverLook.tank(casterId, allyId, k, nextCost, resetTick);
+        ShieldSounds.at(allyId, ShieldSounds.TANK);
+        ShieldSounds.at(allyId, ShieldSounds.TANK_RING);
     }
 
     /**

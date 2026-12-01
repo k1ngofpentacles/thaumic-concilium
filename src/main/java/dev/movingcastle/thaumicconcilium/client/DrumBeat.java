@@ -23,6 +23,13 @@ package dev.movingcastle.thaumicconcilium.client;
  * (display rotation z 49, x 24); HIT crosses the right hand to that end at belt height (yRot -55, xRot -42); HOVER lifts
  * it to the upper chest, below the face (about a 38 degree arc; r3's 57 would reach the face). The djembe strap carry
  * (head at hip or stomach height, instruments-du-monde) backs the hip height. Fact check against frames: lane notes r4.
+ *
+ * <p>r6 (the user: the hand starts near drum level, a smaller stroke; the fist must land on the skin): HOVER drops to
+ * just above the skin (xRot -56, yRot -52), a short stroke from the elbow as in the real-world sources. Mobs hold the drum in
+ * the right hand with a different body, so their fist fell short; {@link #MOB} turns their strike 20 degrees further in and
+ * the drum 10 degrees toward it. HIT drops 4 degrees lower (xRot -46/-48) so the fist meets the skin point
+ * ({@code tools/pose-check/realworld.py}, rule hit-lands-on-skin). Checked from the front and from above at the hit frame:
+ * lane notes r6.
  */
 public final class DrumBeat {
     /** The drum's beat length in ticks, and the tick of the beat on which the hand first lands on the skin. */
@@ -37,13 +44,19 @@ public final class DrumBeat {
     /** Rows of {xRot, yRot, zRot} in degrees: HOLD (left arm), HOVER, HIT on even beats, HIT on odd beats (right arm). */
     public static final float[][] ROWS = {
             {-6.0F, 5.0F, -8.0F},
-            {-80.0F, -30.0F, 8.0F},
-            {-42.0F, -55.0F, 0.0F},
-            {-44.0F, -50.0F, 0.0F},
+            {-56.0F, -52.0F, 4.0F},
+            {-46.0F, -55.0F, 0.0F},
+            {-48.0F, -50.0F, 0.0F},
     };
 
     /** {hold arm's squeeze (xRot degrees at full squeeze), head nod (degrees at full squeeze), lift before the next drop (degrees)}. */
     public static final float[] TUNING = {5.0F, 3.0F, 6.0F};
+
+    /**
+     * Mob-only offsets in degrees, written for hold = left (mirrored like the rows): {strike xRot, strike yRot, hold xRot,
+     * hold yRot, hold zRot}. Mobs hold the drum in the main (right) hand and their fist fell short of it (lq-3 r5).
+     */
+    public static final float[] MOB = {0.0F, -20.0F, 0.0F, -10.0F, 0.0F};
 
     /** The hit lasts from the contact tick to this tick; the lift off the skin ends at {@link #LIFT_END}. */
     private static final float HIT_END = 2.5F;

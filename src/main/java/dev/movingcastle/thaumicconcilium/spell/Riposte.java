@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellStats;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
-import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.thaumicconcilium.TCConfig;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import java.util.HashMap;
@@ -16,8 +15,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -86,7 +83,6 @@ public final class Riposte {
         armed.expiresAt = now + armed.windowTicks;
         armed.volley = volleyToken;
         ARMED.put(player.getUUID(), armed);
-        play(player, TTSounds.RUNICSHIELDCHARGE.get(), 0.8F);
         GuardSync.armed(player, 1, armed.expiresAt);
         return 1;
     }
@@ -187,7 +183,6 @@ public final class Riposte {
                 base.caster(), base.castId());
         Vec3 direction = attacker.getBoundingBox().getCenter().subtract(player.getEyePosition());
         event.setShieldDamage(event.shieldDamage() + 1.0F);
-        play(player, TTSounds.RUNICSHIELDEFFECT.get(), 1.0F);
         GuardSync.released(player, Math.max(0, armed.charges), armed.expiresAt, direction);
         Spells.resume(player.serverLevel(), parried, List.of(SpellTarget.entity(attacker, direction)));
     }
@@ -208,9 +203,6 @@ public final class Riposte {
         return null;
     }
 
-    private static void play(ServerPlayer player, SoundEvent sound, float volume) {
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, volume, 1.0F);
-    }
 
     // ------------------------------------------------------------------------------ rules and cleanup
 

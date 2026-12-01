@@ -18,8 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -511,8 +509,7 @@ public final class AegisCover {
         event.setCanceled(true);
         ItemStack shield = caster.getOffhandItem();
         shield.hurtAndBreak(costOf(k), caster, EquipmentSlot.OFFHAND);
-        victim.level().playSound(null, victim.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F,
-                0.8F + victim.getRandom().nextFloat() * 0.4F);
+        // the shield-block sound is played by the client with the tank look (client/ShieldSounds)
         GuardSync.aegisTank(caster, victim, k, costOf(k + 1), now + RESET_TICKS);
     }
 

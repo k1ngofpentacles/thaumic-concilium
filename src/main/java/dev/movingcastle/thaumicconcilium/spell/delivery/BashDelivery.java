@@ -5,14 +5,12 @@ import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellStats;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
-import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.mojang.serialization.MapCodec;
 import dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat;
 import dev.movingcastle.thaumicconcilium.registry.TCSpellBehaviors;
 import dev.movingcastle.thaumicconcilium.spell.BashDash;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 
 /**
  * Delivery: the Bash focus (design: docs/design/s5-bash-design.md, S5b). With the off-hand shield raised (the gate is
@@ -42,8 +40,7 @@ public final class BashDelivery implements SpellBehavior {
         }
         boolean wide = ThaumicBasesCompat.isTerrasteelCast();
         double reach = BASE_REACH + ctx.state().get(SpellStats.RADIUS);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.RUNICSHIELDEFFECT.get(),
-                SoundSource.PLAYERS, 1.0F, 1.0F);
+        // the dash's sounds are played by the client with the start look (client/ShieldSounds)
         BashDash.start(player, ctx.continuation(), wide, reach);   // the children run as the dash and its cone reach creatures
     }
 

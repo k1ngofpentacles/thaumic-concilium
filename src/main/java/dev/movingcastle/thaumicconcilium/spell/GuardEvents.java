@@ -24,6 +24,23 @@ public final class GuardEvents {
     private GuardEvents() {
     }
 
+    /**
+     * The guard goes up: a shield of the thaumic line raised from the off hand (user, 2026-12-01: shield spells need audio for their
+     * events). One sound per raise, played by the server to everyone near; the other shield sounds ride on the look messages.
+     */
+    @SubscribeEvent
+    public static void raise(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start event) {
+        LivingEntity who = event.getEntity();
+        if (who.level().isClientSide || event.getItem() != who.getOffhandItem() || !ShieldFoci.holdsFocusShield(who)) {
+            return;
+        }
+        who.level().playSound(null, who.getX(), who.getY(), who.getZ(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON,
+                net.minecraft.sounds.SoundSource.PLAYERS, RAISE_VOLUME, RAISE_PITCH);
+    }
+
+    static final float RAISE_VOLUME = 0.6F;
+    static final float RAISE_PITCH = 1.2F;
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onShieldBlock(LivingShieldBlockEvent event) {
         LivingEntity who = event.getEntity();
@@ -51,10 +68,7 @@ public final class GuardEvents {
         if (source.getEntity() != null || source.is(TTDamageTypeTags.WARDED_BY_SHIELDS)) {
             event.setBlocked(true);
             event.setShieldDamage(event.getBlockedDamage() * 2.0F);
-            GuardSync.aegisBlock(who, source.getSourcePosition());
-            // Thaumaturge's runic shield sound, as its own RunicShieldingEvents plays it
-            who.level().playSound(null, who.blockPosition(), com.leclowndu93150.thaumaturge.registry.TTSounds.RUNICSHIELDEFFECT.get(),
-                    net.minecraft.sounds.SoundSource.PLAYERS, 0.66F, 1.1F + who.getRandom().nextFloat() * 0.1F);
+            GuardSync.aegisBlock(who, source.getSourcePosition());   // the client plays its sound with the flash (client/ShieldSounds)
         }
     }
 }

@@ -116,8 +116,12 @@ public final class GuardFx {
         }
         RandomSource random = level.getRandom();
         boolean own = ownFirstPerson(who);
+        boolean heard = who.tickCount > ShieldSounds.CATCH_UP_TICKS;   // a just-tracked entity's state catch-up stays silent
         switch (p.kind()) {
             case GuardFxPayload.ARMED -> {
+                if (heard) {
+                    ShieldSounds.at(who, ShieldSounds.ARMED);
+                }
                 Vec3 at = shieldPoint(who);
                 for (int i = 0; i < 6; i++) {
                     Vec3 j = jitter(random, 0.25);
@@ -126,13 +130,21 @@ public final class GuardFx {
                 }
             }
             case GuardFxPayload.RELEASED -> {
+                ShieldSounds.at(who, ShieldSounds.RELEASED);
+                ShieldSounds.at(who, ShieldSounds.RELEASED_STRIKE);
                 Vec3 at = shieldPoint(who);
                 Vec3 dir = new Vec3(p.dx(), p.dy(), p.dz());
                 level.addParticle(new LightningFlashParticleOptions(0xFF000000 | GuardFxState.WARD_HOT, 0.9F, own ? 3.0F : 6.0F), at.x, at.y, at.z, 0.0, 0.0, 0.0);
                 shards(level, random, at, dir, own ? 6 : 12, GuardFxState.RIPOSTE_COLOR, 4, 4);
                 bolts(level, random, at, dir, own ? 2 : 4, GuardFxState.RIPOSTE_COLOR);
             }
+            case GuardFxPayload.AEGIS_ON -> {
+                if (heard) {
+                    ShieldSounds.at(who, ShieldSounds.AEGIS_ON);
+                }
+            }
             case GuardFxPayload.AEGIS_BLOCK -> {
+                ShieldSounds.at(who, ShieldSounds.AEGIS_BLOCK);
                 Vec3 flat = flat(p.dx(), p.dz(), who);
                 Vec3 at = ringPoint(who, flat);
                 shards(level, random, at, flat, own ? 4 : 8, GuardFxState.AEGIS_COLOR, 4, 4);
