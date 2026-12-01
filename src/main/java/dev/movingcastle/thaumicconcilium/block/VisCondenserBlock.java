@@ -9,7 +9,12 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import org.joml.Vector3f;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,8 +41,36 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class VisCondenserBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
+    /** The wait after a side shot (original tile cooldown, 40 ticks); held as a state, cleared by one scheduled tick. */
+    public static final BooleanProperty COOLING = BooleanProperty.create("cooling");
+    public static final int COOLDOWN_TICKS = 40;
+    private static final Direction[] SIDE_ORDER = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH};
+
     public VisCondenserBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(COOLING, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(COOLING);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(COOLING)) {
+            level.setBlock(pos, state.setValue(COOLING, false), 3);
+        }
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(COOLING)) {
+            for (int i = 0; i < 5; i++) {
+                level.addParticle(new DustParticleOptions(new Vector3f(0.5882353F, 0.0F, 0.0F), 3.0F),
+                        pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
+            }
+        }
     }
 
     @Override
@@ -51,10 +84,16 @@ public class VisCondenserBlock extends Block {
         if (!(level instanceof ServerLevel server) || !(level.getBlockEntity(pos.above()) instanceof DestabilizedCrystalBlockEntity crystal)) {
             return;
         }
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            int power = level.getSignal(pos.relative(side), side);
-            if (power != 0) {
-                shoot(server, pos, crystal, side.getOpposite(), power);
+        // Original: one side per wait, in the order +x, -x, +z, -z; the signal from below is not gated.
+        if (!state.getValue(COOLING) && crystal.capacity() != 0) {
+            for (Direction side : SIDE_ORDER) {
+                int power = level.getSignal(pos.relative(side), side);
+                if (power != 0) {
+                    shoot(server, pos, crystal, side.getOpposite(), power);
+                    level.setBlock(pos, state.setValue(COOLING, true), 3);
+                    level.scheduleTick(pos, this, COOLDOWN_TICKS);
+                    break;
+                }
             }
         }
         if (level.getSignal(pos.below(), Direction.DOWN) != 0 && crystal.capacity() != 0) {

@@ -173,10 +173,12 @@ public class ConcentratedWarpCharge extends Entity {
         if (player.hasEffect(TTMobEffects.WARP_WARD)) {
             return;
         }
-        // The original, every tick: everything inside the charge (not the owner) is struck for permanent warp / 10
-        // times power, and each one touched burns a point of temporary warp, whether the blow lands or not.
+        // The original, every tick: everything inside the charge (not the owner, and never a Crimson Pontifex) is struck
+        // for permanent warp / 10 times power, and each one touched burns a point of the owner's temporary warp,
+        // whether the blow lands or not.
         float damage = warp.get(WarpType.PERMANENT) / 10.0F * this.power;
-        for (LivingEntity touched : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox(), e -> e != player && e.isAlive())) {
+        for (LivingEntity touched : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox(),
+                e -> e != player && e.isAlive() && !(e instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonPontifex))) {
             if (damage > 0.0F) {
                 touched.hurt(this.damageSources().indirectMagic(this, player), damage);
             }

@@ -76,7 +76,7 @@ P2 = {
  'alchemist_spree_focus': ('ALCHEMISTSPREE', 'entry.alchemistspreefoci.first', None,
     "While channeled, projectiles that reach you are re-forged and sent out along your aim: snowballs become frost shards, eggs hatch taint spiders, small fireballs become explosive ones and eldritch orbs become an eldritch ray. Primal Essence strengthens them further. Requires the Ring of Blustering Light."),
  'warp_extraction_focus': ('WARPEXTRACTIONFOCI', 'entry.warpextractionfoci.first', None,
-    "Channel to draw out the charge; it needs temporary warp, which Reflection can supply. Keep channeling to hold it before you and release to hurl it. Start channeling while sneaking to dismiss it. Its touch hurts in proportion to your lasting warp, and every creature inside the charge loses one point of temporary warp continually while it stays inside, whether the charge harms it or not. Requires the Ring of Blustering Light."),
+    "Channel to draw out the charge; it needs temporary warp, which Reflection can supply. Keep channeling to hold it before you and release to hurl it. Start channeling while sneaking to dismiss it. Its touch hurts in proportion to your lasting warp, and you lose one point of temporary warp for every creature inside the charge, continually while it stays there, whether the charge harms it or not. Requires the Ring of Blustering Light."),
 }
 for key, (orig, first, second, how) in P2.items():
     L[f'research.{NS}.{key}.title'] = o(f'tc.research_name.{orig}')
@@ -357,7 +357,7 @@ P6A = {
     o('focus.upgrade.dematerialization.text')),
  'vis_condenser': (o('tc.research_name.VISCONDENSER'), o('tc.research_text.VISCONDENSER'), o('entry.viscondenser.first'),
     join(o('entry.viscondenser.second'), "A signal from below sends the whole charge into a Hex of Predictability holding a "
-    "rift within eight blocks. A signal from the side fires a bolt of up to sixteen vis instead. Its harm is the charge plus one, less the signal's strength, never below nothing nor above sixteen.")),
+    "rift within eight blocks. A signal from the side fires a bolt of up to sixteen vis instead. Its harm is the charge plus one, less the signal's strength, never below nothing nor above sixteen. After a side signal fires it, the condenser rests for about two seconds before another side signal can fire it, and only one side fires at a time. The signal from below is not delayed.")),
  'hex_of_predictability': (o('tc.research_name.HEXOFPREDICTABILITY'), o('tc.research_text.HEXOFPREDICTABILITY'), o('entry.hex.first'),
     join(o('entry.hex.second'), "Eight ancient stone around a bedrock block, struck with a wand (100 ordo and 100 terra): "
     "the Hex. A jarred node set on its center and struck again unseals into a young rift, chained above it. Condensers send "
