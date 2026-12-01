@@ -126,8 +126,11 @@ DRUM_DISPLAY = {  # the OBJ is 1 x 2 x 1 blocks; tuned in the render harness (ph
     # The drum lies horizontal under the arm against the side, as a talking drum (Horniman HC.2014.33.1, docs/scouting/
     # real-world-hand-drums.md): its axis (0.75, 0.6, 0.25) in that frame = forward, inward, a little up, from the hip
     # toward the belly. Rotation z 49 / x 24 turns the model's axis there (the game mirrors y, z and x translation for the left hand itself). Scale 0.22: 43 x 18 cm (7 x 3.5 px).
-    'thirdperson_righthand': {'rotation': [24, 0, 49], 'translation': [0, 1, 1], 'scale': [0.22, 0.22, 0.22]},
-    'thirdperson_lefthand': {'rotation': [24, 0, 49], 'translation': [0, 1, 1], 'scale': [0.22, 0.22, 0.22]},
+    # lq-3 r7 (the user on r6: bring it up a little, a low strike reads wrong): rotation x 40 / z 65 lays the axis across
+    # the body (3 deg off across, 4 deg tilt in tools/pose-check/realworld.py), translation z 5 lifts it up the arm to the
+    # stomach (centre belt+5.5).
+    'thirdperson_righthand': {'rotation': [40, 0, 65], 'translation': [0, 1, 5], 'scale': [0.22, 0.22, 0.22]},
+    'thirdperson_lefthand': {'rotation': [40, 0, 65], 'translation': [0, 1, 5], 'scale': [0.22, 0.22, 0.22]},
     'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [1, -1, 0], 'scale': [0.3, 0.3, 0.3]},
     'firstperson_lefthand': {'rotation': [0, 45, 0], 'translation': [1, -1, 0], 'scale': [0.3, 0.3, 0.3]},
     'gui': {'rotation': [30, 225, 0], 'translation': [0, -4, 0], 'scale': [0.35, 0.35, 0.35]},

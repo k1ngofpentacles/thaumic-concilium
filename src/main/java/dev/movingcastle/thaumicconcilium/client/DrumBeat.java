@@ -30,6 +30,11 @@ package dev.movingcastle.thaumicconcilium.client;
  * the drum 10 degrees toward it. HIT drops 4 degrees lower (xRot -46/-48) so the fist meets the skin point
  * ({@code tools/pose-check/realworld.py}, rule hit-lands-on-skin). Checked from the front and from above at the hit frame:
  * lane notes r6.
+ *
+ * <p>r7 (the user on r6: "bring it up a little"; a strike low at the hip read wrong): the drum rides at the stomach, across
+ * the body (display rotation [40, 0, 65], translation [0, 1, 5]; HOLD yRot 15, zRot -14), and the striking fist never drops
+ * below 4 px above the belt (rule strike-above-belt in docs/scouting/real-world-hand-drums.md). HOVER and HIT follow the
+ * skin up. Every checkable rule of tools/pose-check/realworld.py matches: lane notes r7.
  */
 public final class DrumBeat {
     /** The drum's beat length in ticks, and the tick of the beat on which the hand first lands on the skin. */
@@ -43,10 +48,10 @@ public final class DrumBeat {
 
     /** Rows of {xRot, yRot, zRot} in degrees: HOLD (left arm), HOVER, HIT on even beats, HIT on odd beats (right arm). */
     public static final float[][] ROWS = {
-            {-6.0F, 5.0F, -8.0F},
-            {-56.0F, -52.0F, 4.0F},
-            {-46.0F, -55.0F, 0.0F},
-            {-48.0F, -50.0F, 0.0F},
+            {-6.0F, 15.0F, -14.0F},
+            {-72.0F, -64.0F, 4.0F},
+            {-58.0F, -66.0F, 0.0F},
+            {-60.0F, -61.0F, 0.0F},
     };
 
     /** {hold arm's squeeze (xRot degrees at full squeeze), head nod (degrees at full squeeze), lift before the next drop (degrees)}. */
@@ -54,9 +59,10 @@ public final class DrumBeat {
 
     /**
      * Mob-only offsets in degrees, written for hold = left (mirrored like the rows): {strike xRot, strike yRot, hold xRot,
-     * hold yRot, hold zRot}. Mobs hold the drum in the main (right) hand and their fist fell short of it (lq-3 r5).
+     * hold yRot, hold zRot}. Mobs hold the drum in the main (right) hand and their fist fell short of it (lq-3 r5). r7: all zero;
+     * with the drum raised and laid across, the mob's fist lands on the skin unaided (candidates sheet, lane notes r7).
      */
-    public static final float[] MOB = {0.0F, -20.0F, 0.0F, -10.0F, 0.0F};
+    public static final float[] MOB = {0.0F, 0.0F, 0.0F, 0.0F, 0.0F};
 
     /** The hit lasts from the contact tick to this tick; the lift off the skin ends at {@link #LIFT_END}. */
     private static final float HIT_END = 2.5F;
