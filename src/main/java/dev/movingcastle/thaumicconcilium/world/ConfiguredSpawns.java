@@ -36,6 +36,10 @@ public record ConfiguredSpawns(HolderSet<Biome> biomes, List<SpawnerData> spawne
     public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<ConfiguredSpawns>> TYPE =
             SERIALIZERS.register("configured_spawns", () -> CODEC);
 
+    /** {@link NoSpawns}: clears the Bouillon's spawners after other mods have added theirs. */
+    public static final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<NoSpawns>> NO_SPAWNS =
+            SERIALIZERS.register("no_spawns", () -> NoSpawns.CODEC);
+
     /** The config's weight for a type, or -1 when the type has none (the spawner keeps its JSON weight). */
     private static int configuredWeight(EntityType<?> type) {
         if (type == TCEntities.VENGEFUL_GOLEM.get()) {

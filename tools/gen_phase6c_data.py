@@ -86,6 +86,9 @@ w(f'data/{NS}/worldgen/biome/causal_bouillon.json', {
     'effects': {'sky_color': 0x181318, 'fog_color': 0x181318, 'water_color': 0x3F76E4, 'water_fog_color': 0x050533,
                 'particle': {'options': {'type': 'minecraft:ash'}, 'probability': 0.004}},
     'spawners': {}, 'spawn_costs': {}, 'carvers': {}, 'features': []})
+# The Bouillon is in no biome tag, so other mods' "every biome except ..." spawn rules reach it (Alex's Mobs, Aquaculture in the pack);
+# the original spawns nothing there: clear every spawner after all mods have added theirs (world/NoSpawns, REMOVE phase).
+w(f'data/{NS}/neoforge/biome_modifier/bouillon_no_spawns.json', {'type': f'{NS}:no_spawns', 'biomes': f'{NS}:causal_bouillon'})
 w(f'data/{NS}/dimension/causal_bouillon.json', {
     'type': f'{NS}:causal_bouillon',
     'generator': {'type': 'minecraft:flat', 'settings': {
