@@ -4,6 +4,6 @@
   "package": "dev.movingcastle.thaumicconcilium.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["CrucibleAccessor", "InfusionMatrixMixin", "RiftSweepMixin"],
-  "client": ["ConciliumResearchBackgroundMixin"],
+  "client": ["ConciliumResearchBackgroundMixin", "ConciliumRecipePageMixin"],
   "injectors": { "defaultRequire": 1 }
 }

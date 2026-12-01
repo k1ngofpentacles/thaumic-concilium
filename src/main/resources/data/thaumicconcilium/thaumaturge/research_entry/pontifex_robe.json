@@ -31,7 +31,13 @@
       ]
     },
     {
-      "text": "research.thaumicconcilium.pontifex_robe.stage_1"
+      "text": "research.thaumicconcilium.pontifex_robe.stage_1",
+      "recipes": [
+        "thaumicconcilium:rift/pontifex_helm",
+        "thaumicconcilium:rift/pontifex_chest",
+        "thaumicconcilium:rift/pontifex_legs",
+        "thaumicconcilium:rift/pontifex_boots"
+      ]
     }
   ],
   "note_aspects": [

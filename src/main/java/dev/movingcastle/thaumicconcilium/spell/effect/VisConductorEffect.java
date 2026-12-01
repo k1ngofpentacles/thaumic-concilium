@@ -204,7 +204,8 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
         if (bound == null || !(level.getBlockEntity(bound.pos()) instanceof DestabilizedCrystalBlockEntity crystal)) {
             return;
         }
-        Entity look = pointed(level, player, 32.0, 1.1, e -> e instanceof LivingEntity || e instanceof EntityFluxRift);
+        Entity look = pointed(level, player, 32.0, 1.1, e -> e instanceof LivingEntity || e instanceof EntityFluxRift
+                || e instanceof dev.movingcastle.thaumicconcilium.entity.MaterialPeeler);
         if (look == null) {
             // Original: let go at nothing, the drained cluster bursts.
             level.removeBlock(bound.pos(), false);
@@ -221,11 +222,19 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
             living.hurt(level.damageSources().indirectMagic(player, player), (float) drained / (6.0F - bound.potency()));
             level.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.SHOCK.get(), SoundSource.PLAYERS, 0.8F,
                     level.random.nextFloat() * 0.1F + 0.9F);
-            arc(level, look.position().add(0.0, 0.5, 0.0), player.position(), crystal.color());
+            dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, look.position().add(0.0, 0.5, 0.0), player.position().subtract(0.0, 0.5, 0.0), crystal.color(), 0.2F);
         }
         if (look instanceof EntityFluxRift rift && bound.aspect().equals(ResourceLocation.fromNamespaceAndPath("thaumaturge", "auram"))) {
             ConciliumRifts.dematerialize(rift, rift.currentSize() - drained * (1 + bound.potency()));
-            arc(level, rift.position(), player.position().add(0.0, 0.5, 0.0), crystal.color());
+            dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, rift.position().add(0.0, 0.5, 0.0), player.position().add(0.0, 0.5, 0.0), crystal.color(), 0.2F);
+        }
+        if (look instanceof dev.movingcastle.thaumicconcilium.entity.MaterialPeeler peeler
+                && bound.aspect().equals(ResourceLocation.fromNamespaceAndPath("thaumaturge", "auram"))) {
+            // Original A5: the conductor at a Peeler of Matter breaks it: a failing note, taint around it, an arc to the player, gone.
+            level.playSound(null, peeler.getX(), peeler.getY(), peeler.getZ(), TTSounds.CRAFTFAIL.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+            ConciliumRifts.spreadTaint(level, peeler.position(), 1.5);
+            dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, peeler.position().add(0.0, 0.5, 0.0), player.position().add(0.0, 0.5, 0.0), crystal.color(), 0.2F);
+            peeler.discard();
         }
     }
 

@@ -21,6 +21,8 @@ The Paranoid Warrior wears Thaumaturge's Fortress armour model and texture by re
 
 The Dissolved's research picture (`textures/gui/dissolved.png`) is Thaumic Concilium's own (Ilya3000, WTFPL), copied unaltered.
 
+The Polished Infusion and Void Permeation book pictures (`textures/gui/crystal_book.png`, `textures/gui/rift_book.png`) are Thaumic Concilium's own (Ilya3000, WTFPL), copied unaltered.
+
 The Elemental Surfer Shorts' icon and armour texture are original to this port (the 1.7.10 release shipped none).
 
 ## Sounds

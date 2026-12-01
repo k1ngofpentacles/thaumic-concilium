@@ -750,3 +750,16 @@ Needs in-game testing: nothing new beyond the bracelets QA checks (they now use 
 - Cause: the host draws the legacy background as a repeating tile; TC4 draws one copy and clamps the view.
 - Fix (as the original): `ConciliumResearchBackgroundMixin` draws one copy at 2 units per texel and the view is a window whose start follows the clamped map position (`client/ResearchBackdrop`, pure math).
 - Tests: `ConciliumResearchBackdropTests` (batch `concilium_research_bg`): `research_background_shows_one_copy`, `concilium_category_background_is_ours`.
+
+## Port finish S3 (0.29.0): arcs, bursts, book pages
+
+- Arcs: `ArcFxPayload` (from, to, colour, height, life), `client/ArcFx`, `fx/ArcPath`; senders in `VisConductorEffect`, `VisCondenserBlock`, `PolishmentGate`, `rift/Hexes`.
+- Bursts: `TaintBurstPayload` + `client/TaintBurst` (sent by `spell/Taint`); the host burst at `MaterialPeeler.summonBurst`.
+- Vis Conductor at a Material Peeler (A5): branch in `VisConductorEffect`.
+- Book: `mixin/ConciliumRecipePageMixin` (client), `client/BookRecipePages`, `client/BookPageLayout`, art by `tools/gen_s3_book_assets.py` (`textures/gui/crystal_book.png`, `rift_book.png`).
+- Quicksilver Reactor reach 8.
+- QA commands: `qa fx arc <height> <life>`, `qa fx taint`, `qa fx burst`; harness scene `concilium_s3_fx.json`.
+- Tests: `PhaseS3Tests` (batch `concilium_s3`, 11). `conductor_kills_a_peeler` is probabilistic (about 1 in 1000 places no taint block).
+- Not in this version: the creatures on the construct page (waits on Castle Lib).
+
+Needs in-game testing: QA check `polished_infusion` (book pages); arcs and bursts by look.

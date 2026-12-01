@@ -14,6 +14,7 @@ public final class TCNetwork {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToClient(FireworkBurstPayload.TYPE, FireworkBurstPayload.STREAM_CODEC, FireworkBurstPayload::handle);
         registrar.playToClient(LightningArcPayload.TYPE, LightningArcPayload.STREAM_CODEC, LightningArcPayload::handle);
+        registrar.playToClient(ArcFxPayload.TYPE, ArcFxPayload.STREAM_CODEC, ArcFxPayload::handle);
         registrar.playToServer(EtherealRangePayload.TYPE, EtherealRangePayload.STREAM_CODEC, EtherealRangePayload::handle);
         registrar.playToServer(MillSelectPayload.TYPE, MillSelectPayload.STREAM_CODEC, MillSelectPayload::handle);
         registrar.playToClient(LithographSyncPayload.TYPE, LithographSyncPayload.STREAM_CODEC, LithographSyncPayload::handle);
@@ -29,5 +30,6 @@ public final class TCNetwork {
         registrar.playToServer(BydloSwingPayload.TYPE, BydloSwingPayload.STREAM_CODEC, BydloSwingPayload::handle);
         registrar.playToClient(GuardFxPayload.TYPE, GuardFxPayload.STREAM_CODEC, GuardFxPayload::handle);
         registrar.playToClient(BloodBurstPayload.TYPE, BloodBurstPayload.STREAM_CODEC, BloodBurstPayload::handle);
+        registrar.playToClient(TaintBurstPayload.TYPE, TaintBurstPayload.STREAM_CODEC, TaintBurstPayload::handle);
     }
 }

@@ -24,7 +24,8 @@
     {
       "text": "research.thaumicconcilium.rift_gem.stage_1",
       "recipes": [
-        "thaumicconcilium:infusion/rift_gem"
+        "thaumicconcilium:infusion/rift_gem",
+        "thaumicconcilium:rift/rift_gem"
       ]
     }
   ],

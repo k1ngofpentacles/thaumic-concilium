@@ -42,9 +42,9 @@ w(f'data/{NS}/recipe/terra_gem_cast.json', {'type': f'{NS}:terra_gem_cast', 'cat
 
 # Research (original: RIFTGEM (-9,2) and TERRACAST (-9,0), both concealed; parents TCGADOMANCY = gadomancy:aura_core, and the hex).
 entry('rift_gem', -9, 2, f'{NS}:rift_gem', [f'{GAD}:aura_core', f'{NS}:hex_of_predictability'],
-      [('vitreus', 8), ('auram', 8), ('vacuos', 8), ('motus', 8)], [f'{NS}:infusion/rift_gem'], meta=['hidden'])
+      [('vitreus', 8), ('auram', 8), ('vacuos', 8), ('motus', 8)], [f'{NS}:infusion/rift_gem', f'{NS}:rift/rift_gem'], meta=['hidden'])
 entry('terra_cast_gem', -9, 0, f'{NS}:terra_cast_gem', [f'{GAD}:aura_core', f'{NS}:hex_of_predictability', f'{NS}:rift_gem'],
-      [('vitreus', 8), ('auram', 8), ('terra', 8), ('motus', 8)], [f'{NS}:infusion/terra_cast_gem'], meta=['hidden'])
+      [('vitreus', 8), ('auram', 8), ('terra', 8), ('motus', 8)], [f'{NS}:infusion/terra_cast_gem', f'{NS}:rift/terra_cast_gem'], meta=['hidden'])
 
 # Items: aspects for scanning (the original gems had none of their own)
 add_item_aspects('inert_rift_gem', [('vitreus', 20), ('vacuos', 20), ('motus', 20)])

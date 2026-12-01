@@ -58,9 +58,15 @@ public class MaterialPeeler extends Entity {
         Vec3 pos = hex != null ? new Vec3(hex.getX() + 0.5, hex.getY() + 2.0, hex.getZ() + 0.5) : at;
         peeler.moveTo(pos.x, pos.y, pos.z, level.random.nextFloat() * 360.0F, 0.0F);
         level.addFreshEntity(peeler);
-        level.sendParticles(ParticleTypes.PORTAL, pos.x, pos.y + 0.5, pos.z, 30, 0.5, 0.5, 0.5, 0.3);
+        summonBurst(level, pos);
         level.playSound(null, pos.x, pos.y, pos.z, TTSounds.CRAFTFAIL.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
         return peeler;
+    }
+
+    /** Original PacketFXBurst(2.0) at the summon point: the host white flash (also the QA command's burst). */
+    public static void summonBurst(ServerLevel level, Vec3 pos) {
+        com.leclowndu93150.thaumaturge.content.effect.Effects.spawn(level,
+                new com.leclowndu93150.thaumaturge.content.particle.BurstParticleOptions(2.0F), pos.x, pos.y, pos.z);
     }
 
     /** Whether a master hex lies two blocks below this block position (the Peeler's anchor). */

@@ -25,7 +25,8 @@
     {
       "text": "research.thaumicconcilium.terra_cast_gem.stage_1",
       "recipes": [
-        "thaumicconcilium:infusion/terra_cast_gem"
+        "thaumicconcilium:infusion/terra_cast_gem",
+        "thaumicconcilium:rift/terra_cast_gem"
       ]
     }
   ],

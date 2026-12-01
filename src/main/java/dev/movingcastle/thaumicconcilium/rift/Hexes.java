@@ -288,6 +288,17 @@ public final class Hexes {
         }
         AABB on = new AABB(pos.getX() - 2, pos.getY(), pos.getZ() - 2, pos.getX() + 3, pos.getY() + 5, pos.getZ() + 3);
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, on, e -> e.isAlive() && !e.getItem().is(TCItems.VOID_SLAG.get()));
+        if (hex.heat() > 0 && level.getGameTime() % 10L == 0L && !items.isEmpty()) {
+            // Original: one arc from the rift to each item lying there (up to 6), each its own hex aspect colour, height heat / 2400 * 2;
+            // redrawn for the 10 ticks until the next pass. The intake below still acts only with exactly one item.
+            Vec3 from = Vec3.atCenterOf(pos).add(0.0, CHAINED_HEIGHT, 0.0);
+            List<ResourceLocation> aspects = List.copyOf(hex.essentia().keySet());
+            for (int i = 0; i < Math.min(6, items.size()); i++) {
+                ResourceLocation aspect = aspects.get(level.random.nextInt(aspects.size()));
+                int rgb = level.registryAccess().registry(IAspect.REGISTRY_KEY).flatMap(r -> r.getOptional(aspect)).map(IAspect::color).orElse(0xFFFFFF);
+                dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, from, items.get(i).position(), rgb, hex.heat() / 2400.0F * 2.0F, 10);
+            }
+        }
         if (items.size() != 1) {
             return;
         }
@@ -303,14 +314,6 @@ public final class Hexes {
                 }
             }
             hex.setHeat(hex.heat() - 3);
-            if (level.getGameTime() % 10L == 0L) {
-                Vec3 from = Vec3.atCenterOf(pos).add(0.0, CHAINED_HEIGHT, 0.0);
-                Vec3 to = item.position().add(0.0, 0.2, 0.0);
-                for (int i = 0; i <= 8; i++) {
-                    Vec3 p = from.lerp(to, i / 8.0);
-                    level.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 1, 0.03, 0.03, 0.03, 0.0);
-                }
-            }
             return;
         }
         transmute(level, pos, hex, item);

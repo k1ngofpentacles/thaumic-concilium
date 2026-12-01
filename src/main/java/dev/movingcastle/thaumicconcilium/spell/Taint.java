@@ -57,7 +57,7 @@ public final class Taint {
     }
 
     public static void taintsplosion(ServerLevel level, Vec3 at) {
-        level.sendParticles(ParticleTypes.WITCH, at.x, at.y + 0.5, at.z, 24, 0.4, 0.4, 0.4, 0.05);
-        level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y + 0.5, at.z, 8, 0.3, 0.3, 0.3, 0.02);
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, 32.0,
+                new dev.movingcastle.thaumicconcilium.network.TaintBurstPayload(at.x, at.y, at.z));
     }
 }

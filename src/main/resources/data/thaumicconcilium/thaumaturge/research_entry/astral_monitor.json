@@ -21,7 +21,10 @@
       ]
     },
     {
-      "text": "research.thaumicconcilium.astral_monitor.stage_1"
+      "text": "research.thaumicconcilium.astral_monitor.stage_1",
+      "recipes": [
+        "thaumicconcilium:rift/astral_monitor"
+      ]
     }
   ],
   "note_aspects": [

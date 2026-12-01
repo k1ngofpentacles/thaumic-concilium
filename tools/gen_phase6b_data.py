@@ -87,7 +87,7 @@ entry('thaumdrum', -6, 7, f'{NS}:thaumaturge_drum', [f'{NS}:vis_conductor_focus'
       [('sensus', 10), ('auram', 20), ('victus', 10)], [f'{NS}:infusion/thaumaturge_drum'], meta=['hidden'])
 # WARPDRUM (-5,7): after the drum; hidden the Hex of Predictability; 3 warp.
 entry('warpdrum', -5, 7, f'{NS}:warped_drum', [f'{NS}:thaumdrum', f'~{NS}:hex_of_predictability'],
-      [('sensus', 10), ('cognitio', 20), ('victus', 10), ('perditio', 10), ('bestia', 10)], warp=3)
+      [('sensus', 10), ('cognitio', 20), ('victus', 10), ('perditio', 10), ('bestia', 10)], [f'{NS}:rift/warped_drum'], warp=3)
 # XYLOGRAPHY (-2,-3): auto-unlocked, round, one page.
 entry('xylography', -2, -3, f'{T}:wand', [CAT], [('instrumentum', 1), ('cognitio', 1), ('herba', 1)],
       meta=['round'], complexity=2, stages=1, autounlock=True)
@@ -151,7 +151,8 @@ w(f'data/{NS}/recipe/rift/astral_monitor.json', {
 # ASTRALMONITOR (-12,3): after the Hex of Predictability. LITHOGRAPHER (-13,5): after the monitor, hidden the advanced
 # alchemical furnace; 2 warp. Both complexity 3 as in the original.
 entry('astral_monitor', -12, 3, f'{NS}:astral_monitor', [f'{NS}:hex_of_predictability'],
-      [('sensus', 15), ('vitreus', 30), ('instrumentum', 15), ('spiritus', 30), ('vacuos', 10)], complexity=3)
+      [('sensus', 15), ('vitreus', 30), ('instrumentum', 15), ('spiritus', 30), ('vacuos', 10)], [f'{NS}:rift/astral_monitor'],
+      complexity=3)
 entry('lithographer', -13, 5, f'{NS}:textures/research/lithographer.png',
       [f'{NS}:astral_monitor', f'~{T}:advanced_alchemical_furnace'],
       [('sensus', 15), ('machina', 10), ('vacuos', 10), ('alienis', 10)], [f'{NS}:crucible/coagulating_eye_drops'],

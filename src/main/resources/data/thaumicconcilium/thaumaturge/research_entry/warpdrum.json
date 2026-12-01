@@ -23,7 +23,10 @@
       "warp": 3
     },
     {
-      "text": "research.thaumicconcilium.warpdrum.stage_1"
+      "text": "research.thaumicconcilium.warpdrum.stage_1",
+      "recipes": [
+        "thaumicconcilium:rift/warped_drum"
+      ]
     }
   ],
   "note_aspects": [

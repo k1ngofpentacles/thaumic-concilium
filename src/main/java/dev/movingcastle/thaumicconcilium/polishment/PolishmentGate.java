@@ -63,7 +63,7 @@ public final class PolishmentGate {
                 level.random.nextFloat() * 0.1F + 0.9F);
         player.swing(InteractionHand.MAIN_HAND, true);
         player.stopUsingItem();
-        VisConductorEffect.arc(level, player.getEyePosition().subtract(0.0, 0.4, 0.0), matrix, rgb);
+        dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, player.position().add(0.0, 1.0, 0.0), matrix, rgb, 1.0F);
         return true;
     }
 }

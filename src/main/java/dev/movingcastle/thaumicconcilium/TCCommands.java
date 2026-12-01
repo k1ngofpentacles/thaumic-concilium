@@ -135,7 +135,55 @@ public final class TCCommands {
                                         .executes(c -> protolimbs(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n")))))
                         .then(Commands.literal("ethereal")
                                 .then(Commands.literal("on").executes(c -> ethereal(c, true)))
-                                .then(Commands.literal("off").executes(c -> ethereal(c, false))))));
+                                .then(Commands.literal("off").executes(c -> ethereal(c, false))))
+                        // S3 restored effects (render harness): arc <height> <life> | taint | burst.
+                        .then(Commands.literal("fx")
+                                .then(Commands.literal("arc")
+                                        .then(Commands.argument("height", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.0F, 4.0F))
+                                                .then(Commands.argument("life", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 40))
+                                                        .executes(c -> fxArc(c,
+                                                                com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "height"),
+                                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "life"))))))
+                                .then(Commands.literal("taint").executes(TCCommands::fxTaint))
+                                .then(Commands.literal("burst").executes(TCCommands::fxBurst)))));
+    }
+
+    private static int fxArc(CommandContext<CommandSourceStack> ctx, float height, int life) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        net.minecraft.server.level.ServerLevel level = player.serverLevel();
+        net.minecraft.world.phys.Vec3 look = player.getLookAngle();
+        net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0.0, look.z);
+        flat = flat.lengthSqr() < 1.0E-6 ? new net.minecraft.world.phys.Vec3(0.0, 0.0, 1.0) : flat.normalize();
+        net.minecraft.world.phys.Vec3 right = new net.minecraft.world.phys.Vec3(-flat.z, 0.0, flat.x);
+        net.minecraft.world.phys.Vec3 from = player.position().add(0.0, 1.0, 0.0).add(right.scale(1.5));
+        net.minecraft.world.phys.Vec3 to = player.getEyePosition().add(flat.scale(4.0));
+        int rgb = level.registryAccess().registry(com.leclowndu93150.thaumaturge.api.aspect.IAspect.REGISTRY_KEY)
+                .flatMap(r -> r.getOptional(ResourceLocation.fromNamespaceAndPath("thaumaturge", "auram")))
+                .map(com.leclowndu93150.thaumaturge.api.aspect.IAspect::color).orElse(0xFFFFFF);
+        dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, from, to, rgb, height, life);
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: arc height " + height + " life " + life), false);
+        return 1;
+    }
+
+    private static net.minecraft.world.phys.Vec3 fxAhead(ServerPlayer player, double dist, boolean eye) {
+        net.minecraft.world.phys.Vec3 look = player.getLookAngle();
+        net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0.0, look.z);
+        flat = flat.lengthSqr() < 1.0E-6 ? new net.minecraft.world.phys.Vec3(0.0, 0.0, 1.0) : flat.normalize();
+        return (eye ? player.getEyePosition() : player.position()).add(flat.scale(dist));
+    }
+
+    private static int fxTaint(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        dev.movingcastle.thaumicconcilium.spell.Taint.taintsplosion(player.serverLevel(), fxAhead(player, 3.0, false));
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: taint burst"), false);
+        return 1;
+    }
+
+    private static int fxBurst(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        dev.movingcastle.thaumicconcilium.entity.MaterialPeeler.summonBurst(player.serverLevel(), fxAhead(player, 3.0, true));
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: peeler burst"), false);
+        return 1;
     }
 
     private static int flesh(CommandContext<CommandSourceStack> ctx, int n) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

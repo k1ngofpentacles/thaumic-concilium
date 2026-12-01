@@ -9,7 +9,6 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -26,7 +25,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.joml.Vector3f;
 
 /**
  * Vis Condenser (original: {@code VisCondenserBlock} / {@code VisCondenserTile}): a pedestal for a destabilized
@@ -93,7 +91,7 @@ public class VisCondenserBlock extends Block {
             }
         }
         level.playSound(null, pos, TTSounds.SHOCK.get(), SoundSource.BLOCKS, 0.8F, level.random.nextFloat() * 0.1F + 0.9F);
-        arc(level, start, end, crystal.color());
+        dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, start, end, crystal.color(), 0.01F);
     }
 
     private static void send(ServerLevel level, BlockPos pos, DestabilizedCrystalBlockEntity crystal) {
@@ -104,18 +102,10 @@ public class VisCondenserBlock extends Block {
                 hex.setHeat(1200);
                 crystal.setCapacity(0);
                 level.playSound(null, pos, TTSounds.SHOCK.get(), SoundSource.BLOCKS, 0.8F, level.random.nextFloat() * 0.1F + 0.9F);
-                arc(level, Vec3.atCenterOf(c), Vec3.atCenterOf(p).add(0.0, 1.0, 0.0), crystal.color());
+                dev.movingcastle.thaumicconcilium.network.ArcFxPayload.send(level, Vec3.atCenterOf(c), Vec3.atCenterOf(p).add(0.0, 1.0, 0.0), crystal.color(), 0.01F);
                 return;
             }
         }
     }
 
-    static void arc(ServerLevel level, Vec3 from, Vec3 to, int rgb) {
-        DustParticleOptions dust = new DustParticleOptions(new Vector3f((rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F), 1.0F);
-        int steps = Math.max(4, (int) (from.distanceTo(to) * 4));
-        for (int i = 0; i <= steps; i++) {
-            Vec3 p = from.lerp(to, i / (double) steps);
-            level.sendParticles(dust, p.x, p.y, p.z, 1, 0.04, 0.04, 0.04, 0.0);
-        }
-    }
 }

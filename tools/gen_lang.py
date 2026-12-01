@@ -618,6 +618,10 @@ for f in sorted(glob.glob(f'src/main/resources/data/{NS}/{NS}/polishment/*.json'
         f"Polished Infusion: needs {pol['amount']} {aspect_name(pol['aspect'])} drawn from a Destabilized Crystal with a Vis Conductor, "
         "held as the infusion completes; without it the result is lost.")
 
+# S3-1: the book page headers (client/mixin ConciliumRecipePageMixin): original tc.crafting.polishment / tc.crafting.chainedrift.
+L[f'gui.{NS}.polished_infusion'] = o('tc.crafting.polishment')
+L[f'gui.{NS}.void_permeation'] = o('tc.crafting.chainedrift')
+
 # ---------------------------------------------------------------- phase 7 (first cycle): the Valet seal
 # Original: tc.research_name.VALETCORE, tc.research_text.VALETCORE, entry.valetcore.first (golem core, markers and slips of paper).
 L[f'item.{NS}.seal_valet'] = 'Control Seal: Valet'

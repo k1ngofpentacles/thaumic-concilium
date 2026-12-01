@@ -270,7 +270,8 @@ entry('pontifex_hammer', -6, 10, f'{NS}:pontifex_hammer', [f'{NS}:crimson_pontif
       [('humanus', 8), ('victus', 8), ('forbiddenmagic:superbia', 8), ('aversio', 8), ('desiderium', 8)], [f'{NS}:infusion/pontifex_hammer'],
       warp=2, meta=['hidden'])
 entry('pontifex_robe', -7, 11, f'{NS}:pontifex_helm', [f'{NS}:crimson_pontifex'],
-      [('humanus', 8), ('victus', 8), ('forbiddenmagic:superbia', 8), ('praemunio', 8), ('fabrico', 8)], warp=2, meta=['hidden'])
+      [('humanus', 8), ('victus', 8), ('forbiddenmagic:superbia', 8), ('praemunio', 8), ('fabrico', 8)],
+      [f'{NS}:rift/pontifex_{p}' for p in PIECES], warp=2, meta=['hidden'])   # S3-1: the original's riftMultiPage (Void Permeation pages)
 entry('crimson_initiation', -6, 12, f'{NS}:pontifex_chest', [f'{NS}:pontifex_robe'],
       [('humanus', 8), ('victus', 8), ('permutatio', 8), ('cognitio', 8)], warp=3, meta=['hidden', 'round'], stages=1)
 for key in ('pontifex_hammer', 'pontifex_robe'):
