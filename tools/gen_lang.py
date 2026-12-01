@@ -187,6 +187,7 @@ for k in list(BR) + ['blood']:
 # B2: the tooltip, the cast key and the no-focus message are Thaumic Bases' now (thaumicbases:...); these two are our hooks'.
 L[f'message.{NS}.bracelet_drum_undirected'] = "You cannot aim while drumming"
 L[f'message.{NS}.bracelet_shield_busy'] = 'You cannot aim past your shield'
+L[f'message.{NS}.channel_busy'] = 'Your other hand already holds such a working open'
 L[f'message.{NS}.shield_focus_no_graft'] = 'Shield foci need your shield raised, and cannot ride another caster\'s spell'
 L[f'message.{NS}.riposte_needs_shield'] = 'Riposte needs a shield in your off hand'
 L[f'message.{NS}.bash_needs_shield'] = 'Bash needs your shield raised'
@@ -228,7 +229,9 @@ GUARD_STANCE = ("With a shield in your off hand, a worn bracelet will cast only 
                 "on you or around you (Self, Aura, Cloud), what your hand can touch or raise where you stand (Touch, Wall), and "
                 "Riposte, and any effect set straight on yourself. Whatever would be thrown or aimed refuses, and nothing is spent; "
                 "so do the effects that read your gaze. A shield in the main hand does not hinder it.")
-L[f'research.{NS}.casting_bracelets.stage_1'] = join(L[f'research.{NS}.casting_bracelets.stage_1'], GUARD_STANCE)
+ONE_WORKING = ("Of the Spotlight, Warp Extraction, the Vis Conductor, Reflection and the Ethereal Manipulator, you can hold only "
+               "one working open at a time, across the wand in your hand and the bracelet on your wrist.")
+L[f'research.{NS}.casting_bracelets.stage_1'] = join(L[f'research.{NS}.casting_bracelets.stage_1'], GUARD_STANCE, ONE_WORKING)
 
 # ---------------------------------------------------------------- shield foci (Riposte, Aegis, Bash)
 SHIELD_RESEARCH = {

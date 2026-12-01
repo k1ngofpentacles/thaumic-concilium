@@ -67,8 +67,12 @@ public final class WarpExtractionEffect extends AbstractEffectBehavior {
                 ConcentratedWarpCharge.summon(level, player, 1 + ctx.setting("potency"), ctx.setting("reach"), ctx.setting("mode"));
             }
             player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-            player.stopUsingItem();
-            dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.cancel(player);
+            // DC-C4: end only the source that cast this (a cast-key cast runs with its bracelet set; else the held wand).
+            if (dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.casting().isEmpty()) {
+                player.stopUsingItem();
+            } else {
+                dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.cancel(player);
+            }
             return;
         }
         // Held (the original's using tick): draw in the charge you're looking at, within 32 blocks; release throws it

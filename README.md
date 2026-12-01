@@ -64,7 +64,8 @@ The automated GameTest suite and its runner live in the
 - **Gear:** the Ring of Blustering Light, gear and baubles, and the casting bracelets (with Thaumic Bases).
 - **Dual casting (with Thaumic Bases 0.15.0+):** the bracelet's cast key (V) has its own cooldown, separate from the
   held caster's, and Bash's recast and a bracelet Spotlight's overheat count on that cooldown. A shield focus cannot be
-  the tone of a graft onto another caster's spell, because the shield must be raised.
+  the tone of a graft onto another caster's spell, because the shield must be raised. Only one of Spotlight, Warp
+  Extraction, Vis Conductor, Reflection and the Ethereal Manipulator can be held open at a time across both hands.
 - **Mobs:** the Thaumaturges (trading) and their mad kin; the crimson forces, with the Crimson Pontifex, the cult's tower,
   the Crimson Dagger and the Offertory; the Vengeful Golem and the Valet seal.
 - **The rift workshop:** spatial rifts, Hex of Predictability, Destabilized Crystal, Vis Condenser. Also the Gem of Rifts

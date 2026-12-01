@@ -84,6 +84,11 @@ public final class ThaumicBasesCompat {
         }
     }
 
+    /** DC-C4: the cast key holds a channel of one of the five open right now; false without Thaumic Bases. */
+    public static boolean vHoldsFiveChannel(ServerPlayer player) {
+        return BASES && BasesHooks.vHoldsFiveChannel(player);
+    }
+
     /** Stops a keyed (held) bracelet channel. */
     public static void cancel(ServerPlayer player) {
         if (BASES) {

@@ -8,6 +8,7 @@ import dev.movingcastle.thaumicbases.api.bracelet.BraceletStance;
 import dev.movingcastle.thaumicbases.api.bracelet.CastingBracelet;
 import dev.movingcastle.thaumicconcilium.item.ThaumaturgeDrum;
 import dev.movingcastle.thaumicconcilium.spell.ChannelEvents;
+import dev.movingcastle.thaumicconcilium.spell.ConciliumChannels;
 import dev.movingcastle.thaumicconcilium.spell.DrumCastable;
 import dev.movingcastle.thaumicconcilium.spell.DrumStance;
 import dev.movingcastle.thaumicconcilium.spell.ShieldFoci;
@@ -33,6 +34,7 @@ public final class BasesHooks {
     public static void init() {
         BraceletApi.addStance(new DrumBraceletStance());
         BraceletApi.addCastGate(BasesHooks::guardGate);
+        BraceletApi.addCastGate(BasesHooks::channelGate);
         BraceletApi.registerGraftGate(BasesHooks::graftRefusal);
         NeoForge.EVENT_BUS.addListener(BasesHooks::channelEnded);
     }
@@ -138,6 +140,48 @@ public final class BasesHooks {
                     .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC);
         }
         return null;
+    }
+
+    /** The spell of the focus the cast key casts from ({@link BraceletApi#caster}), or null. */
+    private static com.leclowndu93150.thaumaturge.api.spell.Spell vSpell(ServerPlayer player) {
+        ItemStack bracelet = BraceletApi.caster(player);
+        if (bracelet.getItem() instanceof CastingBracelet item) {
+            ItemStack focus = item.socketedFocus(bracelet);
+            return focus.isEmpty() ? null : com.leclowndu93150.thaumaturge.api.spell.Spells.spellOf(focus);
+        }
+        return null;
+    }
+
+    /** DC-C4: the cast key is channelling (Bases' held set) and its focus is a channel of one of the five. */
+    public static boolean vHoldsFiveChannel(ServerPlayer player) {
+        return BraceletApi.vChannelling(player) && ConciliumChannels.isFiveChannel(vSpell(player));
+    }
+
+    /**
+     * DC-C4: the cast key would start its own channel of one of the five while the main hand holds a channel of one of the
+     * five open. Not when a dual graft takes the press: Bases' {@code BraceletCasting.press} offers the press to the graft
+     * after the gates, when it is not a stance cast, no stance applies and the research is done (then the graft starts or is
+     * refused with its own message; it never falls through to a plain V cast).
+     */
+    private static boolean channelGate(ServerPlayer player, ItemStack bracelet, ItemStack focus, boolean stance) {
+        com.leclowndu93150.thaumaturge.api.spell.Spell tone = com.leclowndu93150.thaumaturge.api.spell.Spells.spellOf(focus);
+        if (!ConciliumChannels.isFiveChannel(tone)) {
+            return true;
+        }
+        ItemStack main = BraceletApi.mainCaster(player);
+        if (main.isEmpty() || !(main.getItem() instanceof com.leclowndu93150.thaumaturge.api.casters.FocusCaster caster)) {
+            return true;
+        }
+        if (!ConciliumChannels.isFiveChannel(com.leclowndu93150.thaumaturge.api.spell.Spells.spellOf(caster.socketedFocus(main)))) {
+            return true;
+        }
+        if (!stance && BraceletApi.stanceOf(player) == null
+                && com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess.of(player).hasCompleted(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("thaumicbases", "dual_casting"))) {
+            return true;   // a graft takes this press
+        }
+        ConciliumChannels.showBusy(player);
+        return false;
     }
 
     public static void cancel(ServerPlayer player) {
