@@ -570,8 +570,8 @@ L[f'research.{NS}.flesh_crucible.stage_1'] = (
     "Infused on a Quicksilver Reactor with a nether shard, three Crimson Plating, a bright nitor and three Primordial Motes. "
     "The motes are broken from a Primordial Pearl at an arcane workbench: three from each pearl, which comes back one wear step on. "
     "Stand in it carrying flesh and it takes one flesh from you every moment, one point of what it holds for each, up to sixty-four. "
-    "Feed it by herding a Mad Thaumaturge into it: each is dissolved for two points, and the basin turns back into an empty Quicksilver Reactor. "
-    "Anything else that stands in it is burned. A redstone signal quiets it.")
+    "Feed it by herding a Mad Thaumaturge into it: each is dissolved for two points, up to sixty-four, and the basin remains a Flesh Crucible. "
+    "Anything else that stands in it is burned, a little every half second. A redstone signal quiets it.")
 
 # phase 5b trunk: the Crimson Dagger, Crimson Blood, Crimson Plating, Primordial Mote (our own text)
 L[f'item.{NS}.crimson_dagger'] = 'Crimson Dagger'
@@ -579,7 +579,7 @@ L[f'item.{NS}.crimson_blood'] = 'Crimson Blood'
 L[f'item.{NS}.crimson_plating'] = 'Crimson Plating'
 L[f'item.{NS}.primordial_mote'] = 'Primordial Mote'
 L[f'{NS}.tooltip.crimson_dagger'] = ('Hold right-click to raise it. Raised, with Death Gaze, it stills the lesser cultists you look at. '
-                                     'Then stab: the wound bleeds. Sneak and right-click to cut your own hand for an Ara Vitae.')
+                                     'Then stab: the wound bleeds. With Neo Vitae, sneak and right-click to cut your own hand for an Ara Vitae.')
 L[f'message.{NS}.dagger_no_vitae'] = 'The dagger has nothing to bleed into'
 L[f'message.{NS}.dagger_no_altar'] = 'No Ara Vitae within reach'
 L[f'death.attack.{NS}.binding'] = '%1$s was drunk dry by the chain'
@@ -597,8 +597,9 @@ L[f'message.{NS}.raid_champion_took'] = 'The Raid Champion takes the dagger from
 L[f'effect.{NS}.bleed'] = 'Bleed'
 L[f'effect.{NS}.stunned'] = 'Stunned'
 L[f'research.{NS}.crimson_initiation.stage_0'] = join(L[f'research.{NS}.crimson_initiation.stage_0'],
-    "The Cult's own dagger: infused at the centre of the Crimson Rites, with a brain, tallow, a phial, a bone and a void sword in the ring. "
-    "Its blood, spilled by a stab or the bleeding after it, is what the Cult's plating is made of: infuse an iron block with Crimson Blood and gold nuggets.")
+    "The Cult's own dagger: infused at the centre of the Crimson Rites, with a brain, two tallow, a phial, a bone and a void sword in the ring. "
+    "When it, or the bleeding it leaves, kills one of the Cult, a drop of Crimson Blood falls, and that blood is what the Cult's plating "
+    "is made of: infuse an iron block with Crimson Blood and gold nuggets.")
 
 # phase 5b cycle 4: the Crimson Raid
 L[f'spell.{NS}.crimson_raid.name'] = o('am2.spell.crimson_raid')
