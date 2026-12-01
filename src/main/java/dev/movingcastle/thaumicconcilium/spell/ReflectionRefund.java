@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
 import com.leclowndu93150.thaumaturge.content.spell.casting.CasterHands;
+import com.leclowndu93150.thaumaturge.content.spell.engine.SpellAnalyzer;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import java.util.Map;
@@ -37,17 +38,29 @@ public final class ReflectionRefund {
     private ReflectionRefund() {
     }
 
-    /** Reflection's share of the spell's base vis (part vis + its settings' vis), 0 if absent. */
-    private static float share(LivingEntity caster, Spell spell) {
-        var registries = caster.level().registryAccess();
+    /**
+     * Reflection's share of what the spell costs, 0 if absent. Each node is priced as the host prices the spell
+     * ({@code SpellAnalyzer}: vis = (complexity x 0.2 + the nodes' vis) x the parts' vis multipliers): a node's price is
+     * 0.2 x its complexity x (k + 1) / 2 for its k-th occurrence, plus {@code nodeVis} (part vis, settings' vis by steps, the
+     * chosen affinity's vis). The multipliers scale every node alike and cancel in the share. The host rounds the total
+     * complexity; that rounding (at most 0.1 vis) is left out.
+     */
+    public static float share(net.minecraft.core.RegistryAccess registries, Spell spell) {
         ResourceKey<SpellPart> reflection = ResourceKey.create(SpellPart.REGISTRY_KEY, ThaumicConcilium.id("reflection"));
+        Map<ResourceKey<SpellPart>, Integer> occurrences = new java.util.HashMap<>();
         float total = 0.0F;
         float ours = 0.0F;
         for (SpellNode node : spell.nodes()) {
-            float vis = Spells.part(registries, node.part()).map(SpellPart::vis).orElse(0.0F);
-            total += vis;
+            var part = Spells.part(registries, node.part()).orElse(null);
+            if (part == null) {
+                continue;
+            }
+            int count = occurrences.merge(node.part(), 1, Integer::sum);
+            float price = 0.2F * SpellAnalyzer.nodeComplexity(node, part, registries) * (count + 1) / 2.0F
+                    + SpellAnalyzer.nodeVis(node, part, registries);
+            total += price;
             if (node.part().equals(reflection)) {
-                ours += vis;
+                ours += price;
             }
         }
         return ours <= 0.0F ? 0.0F : total <= 0.0F ? 1.0F : Math.min(1.0F, ours / total);
@@ -58,7 +71,7 @@ public final class ReflectionRefund {
         if (event.isCanceled() || !(event.caster() instanceof Player player) || player.level().isClientSide()) {
             return;
         }
-        float share = share(player, event.spell());
+        float share = share(player.level().registryAccess(), event.spell());
         if (share <= 0.0F) {
             return;
         }
