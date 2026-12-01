@@ -54,8 +54,11 @@ entry('fallen', -3, -3, f'{NS}:textures/category.png', [f'{NS}:thaumaturges', f'
                 'required_research': [scanned('entity', f'{NS}:withered_botanist')]},
                {'text': f'research.{NS}.fallen.vengeful',
                 'required_research': [scanned('entity', f'{NS}:vengeful_golem')]}])
-w(f'data/{NS}/thaumaturge/scan/fallen.json', {'entities': [f'{NS}:nether_explorer', f'{NS}:withered_botanist', f'{NS}:vengeful_golem', f'{NS}:overanimated'],
+w(f'data/{NS}/thaumaturge/scan/fallen.json', {'entities': [f'{NS}:nether_explorer', f'{NS}:vengeful_golem', f'{NS}:overanimated'],
                                               'key': f'{NS}:scanned/fallen'})
+# The Botanist only exists with Botania: its own scan file (same key), skipped without it (the host decodes entities strictly).
+w(f'data/{NS}/thaumaturge/scan/botania_fallen.json', {'neoforge:conditions': BOTANIA, 'entities': [f'{NS}:withered_botanist'],
+                                                      'key': f'{NS}:scanned/fallen'})
 # NETHER_MEMBRANE: secondary, lost, triggered by the membrane; a Nether Explorer grants it outright.
 # FLESH, NETHER, ARMOR, CLOTH 4 each (flesh -> Forbidden Magic's corpus; no cloth aspect in Thaumaturge: fabrico).
 entry('nether_membrane', 3, -2, f'{NS}:nether_membrane', [scanned('item', f'{NS}:nether_membrane')],
@@ -76,7 +79,8 @@ w(f'data/{T}/data_maps/entity_type/entity_aspects.json', {'values': {
     f'{NS}:thaumaturge': aspects([('humanus', 10), ('praecantatio', 10), ('auram', 10), ('ordo', 10)]),
     f'{NS}:mad_thaumaturge': aspects([('humanus', 10), ('cognitio', 10), ('alienis', 10), ('vacuos', 10)]),
     f'{NS}:nether_explorer': aspects([('humanus', 10), (INFERNUM, 10), ('mortuus', 10), ('praecantatio', 10)]),
-    f'{NS}:withered_botanist': aspects([('humanus', 10), ('herba', 10), ('mortuus', 10), ('permutatio', 10)]),
+    f'{NS}:withered_botanist': {'neoforge:conditions': BOTANIA,
+                                'value': aspects([('humanus', 10), ('herba', 10), ('mortuus', 10), ('permutatio', 10)])},
 }})
 w(f'data/{T}/data_maps/item/base_aspects.json', {'values': {
     f'{NS}:nether_membrane': aspects([('forbiddenmagic:corpus', 5), (INFERNUM, 5), ('praemunio', 5), ('fabrico', 5)]),
