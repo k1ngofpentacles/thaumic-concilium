@@ -15,6 +15,14 @@ package dev.movingcastle.thaumicconcilium.client;
  * forearm with the hand raised well above the skin first (bodhran tipper, lunga stick), so HOVER lifts the hand to chin
  * height (a 57 degree arc, from 22) where it shows from the front and from behind; the carrying forearm holds the drum
  * between elbow and wrist (tabor), a little higher (HOLD -40) toward the striking hand.
+ *
+ * <p>r4 (the user: at the hip, not in front): the talking drum is held under the arm against the side, horizontal, the
+ * elbow pressing its waist (Horniman HC.2014.33.1); the striking arm hangs loosely and strokes come from the elbow, toward
+ * and away from the skin (Tufts lunga page); both in {@code docs/scouting/real-world-hand-drums.md}. HOLD hangs the arm by
+ * the side, a little out; the drum lies from the hip forward and inward, its front head near the belly's left side
+ * (display rotation z 49, x 24); HIT crosses the right hand to that end at belt height (yRot -55, xRot -42); HOVER lifts
+ * it to the upper chest, below the face (about a 38 degree arc; r3's 57 would reach the face). The djembe strap carry
+ * (head at hip or stomach height, instruments-du-monde) backs the hip height. Fact check against frames: lane notes r4.
  */
 public final class DrumBeat {
     /** The drum's beat length in ticks, and the tick of the beat on which the hand first lands on the skin. */
@@ -28,10 +36,10 @@ public final class DrumBeat {
 
     /** Rows of {xRot, yRot, zRot} in degrees: HOLD (left arm), HOVER, HIT on even beats, HIT on odd beats (right arm). */
     public static final float[][] ROWS = {
-            {-40.0F, 20.0F, 0.0F},
-            {-105.0F, -18.0F, 10.0F},
-            {-48.0F, -38.0F, 0.0F},
-            {-50.0F, -31.0F, 0.0F},
+            {-6.0F, 5.0F, -8.0F},
+            {-80.0F, -30.0F, 8.0F},
+            {-42.0F, -55.0F, 0.0F},
+            {-44.0F, -50.0F, 0.0F},
     };
 
     /** {hold arm's squeeze (xRot degrees at full squeeze), head nod (degrees at full squeeze), lift before the next drop (degrees)}. */
