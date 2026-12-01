@@ -93,7 +93,7 @@ entry('warpdrum', -5, 7, f'{NS}:warped_drum', [f'{NS}:thaumdrum', f'~{NS}:hex_of
 entry('xylography', -2, -3, f'{T}:wand', [CAT], [('instrumentum', 1), ('cognitio', 1), ('herba', 1)],
       meta=['round'], complexity=2, stages=1, autounlock=True)
 # QUICKSILVERCRUCIBLE (-14,3): hidden until the elemental is seen (scanned); completed by one dying in a crucible; 3 warp.
-entry('quicksilver_crucible', -14, 3, f'{NS}:quicksilver_reactor',
+entry('quicksilver_reactor', -14, 3, f'{NS}:quicksilver_reactor',
       [f'{T}:scanned/entity/{NS}/quicksilver_elemental'],
       [('humanus', 10), ('permutatio', 10), ('metallum', 10), ('praecantatio', 10), ('forbiddenmagic:corpus', 10)], warp=3, meta=['hidden'],
       # S4 (Castle Lib creature cell): the original's picture page, the elemental above a crucible, after the first text page

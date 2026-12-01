@@ -1,6 +1,6 @@
 {
   "category": "thaumicconcilium:concilium",
-  "name": "research.thaumicconcilium.quicksilver_crucible.title",
+  "name": "research.thaumicconcilium.quicksilver_reactor.title",
   "parents": [
     "thaumaturge:scanned/entity/thaumicconcilium/quicksilver_elemental"
   ],
@@ -11,7 +11,7 @@
   ],
   "stages": [
     {
-      "text": "research.thaumicconcilium.quicksilver_crucible.stage_0",
+      "text": "research.thaumicconcilium.quicksilver_reactor.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -31,7 +31,7 @@
       "warp": 3
     },
     {
-      "text": "research.thaumicconcilium.quicksilver_crucible.stage_1"
+      "text": "research.thaumicconcilium.quicksilver_reactor.stage_1"
     }
   ],
   "note_aspects": [

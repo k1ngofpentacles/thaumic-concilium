@@ -748,8 +748,10 @@ Needs in-game testing: nothing new beyond the bracelets QA checks (they now use 
 
 - Bug: the Thaumonomicon tab background of our category tiled several copies of the image as the map was panned or zoomed.
 - Cause: the host draws the legacy background as a repeating tile; TC4 draws one copy and clamps the view.
-- Fix (as the original): `ConciliumResearchBackgroundMixin` draws one copy at 2 units per texel and the view is a window whose start follows the clamped map position (`client/ResearchBackdrop`, pure math).
-- Tests: `ConciliumResearchBackdropTests` (batch `concilium_research_bg`): `research_background_shows_one_copy`, `concilium_category_background_is_ours`.
+- Fix (as the original): one copy at 2 units per texel, the view a window whose start follows the clamped map position (first our own mixin, since 0.32.1 Castle Lib's).
+- Tests: `ConciliumResearchBackdropTests` (batch `concilium_research_bg`): `research_background_registered_with_castlelib`, `concilium_category_background_is_ours`.
+- 0.32.1: moved onto Castle Lib (`castlelib` [0.2.0,)). The own mixin `ConciliumResearchBackgroundMixin` and `client/ResearchBackdrop` are gone (so are their host watch items `renderBackgroundLayers`, `blitLegacyBackground`); Castle Lib draws the one copy from `assets/thaumicconcilium/castlelib/research_backgrounds.json`. No behaviour change.
+- 0.32.1: research id `thaumicconcilium:quicksilver_crucible` renamed to `thaumicconcilium:quicksilver_reactor` (entry, lang keys, Flesh Crucible parent, `QuicksilverElemental.RESEARCH`); no save migration.
 
 ## Port finish S3 (0.29.0): arcs, bursts, book pages
 

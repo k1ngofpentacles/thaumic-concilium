@@ -41,10 +41,11 @@ side = "BOTH"
 
 # S4: the Quicksilver Crucible page shows the elemental in an `entity:` construct cell, which only Castle Lib's hook can draw
 # (without it that cell crashes the host book). Data only; no compile dependency.
+# Castle Lib also draws the research tab background as one copy, from assets/thaumicconcilium/castlelib/research_backgrounds.json.
 [[dependencies.thaumicconcilium]]
 modId = "castlelib"
 type = "required"
-versionRange = "[0.1.1,)"
+versionRange = "[0.2.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

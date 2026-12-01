@@ -54,7 +54,7 @@ w(f'data/{NS}/loot_table/blocks/flesh_crucible.json', {
 
 # FLESHCRUCIBLE (Thaumonomicon.java:1096-1107): man, void, flesh, exchange, fire 8; (-8, 12); complexity 3; concealed; warp 4;
 # parent MATERIALPEELER, hidden parent QUICKSILVERCRUCIBLE; the peeler lists it as its sibling (:1028).
-entry('flesh_crucible', -8, 12, f'{NS}:flesh_crucible', [f'{NS}:material_peeler', f'~{NS}:quicksilver_crucible'],
+entry('flesh_crucible', -8, 12, f'{NS}:flesh_crucible', [f'{NS}:material_peeler', f'~{NS}:quicksilver_reactor'],
       [('humanus', 8), ('vacuos', 8), (FLESH_ASPECT, 8), ('permutatio', 8), ('ignis', 8)], [f'{NS}:infusion/flesh_crucible', f'{NS}:arcane_workbench/primordial_mote'],
       warp=4, meta=['hidden'], complexity=3)
 # P2/P2a: Tainted Magic's BREAKPEARL, one step: a Thaumaturge Primordial Pearl (any wear) -> 3 motes, perditio 25 (the original's

@@ -3,7 +3,7 @@
   "name": "research.thaumicconcilium.flesh_crucible.title",
   "parents": [
     "thaumicconcilium:material_peeler",
-    "~thaumicconcilium:quicksilver_crucible"
+    "~thaumicconcilium:quicksilver_reactor"
   ],
   "column": -8,
   "row": 12,

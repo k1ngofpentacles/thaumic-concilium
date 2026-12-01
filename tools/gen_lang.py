@@ -382,7 +382,7 @@ P6B = {
     "Throw a Thaumaturge's Drum onto a Hex of Predictability whose rift holds 128 sensus, 128 perditio, 64 cognitio, 64 bestia "
     "and 64 vitium. Played, the Warped Drum calls a harmless mind spider every half second, up to sixteen within thirty-two blocks."),
  'xylography': (o('tc.research_name.XYLOGRAPHY'), o('tc.research_text.XYLOGRAPHY'), o('entry.xylography.first'), None),
- 'quicksilver_crucible': (o('tc.research_name.QUICKSILVERCRUCIBLE'), o('tc.research_text.QUICKSILVERCRUCIBLE'),
+ 'quicksilver_reactor': (o('tc.research_name.QUICKSILVERCRUCIBLE'), o('tc.research_text.QUICKSILVERCRUCIBLE'),
     o('entry.quicksilvercrucible.first'),
     join(o('entry.quicksilvercrucible.second').replace('no more than two blocks away', 'within eight blocks'),
          "Throw quicksilver into the reactor to feed it (each fraction is two points of permutatio, up to sixty-four); a redstone "

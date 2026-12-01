@@ -51,7 +51,7 @@ import net.minecraft.world.level.block.Block;
  * as a Quicksilver Reactor and shows every player within 16 blocks how.
  */
 public class QuicksilverElemental extends Monster {
-    public static final ResourceLocation RESEARCH = ThaumicConcilium.id("quicksilver_crucible");
+    public static final ResourceLocation RESEARCH = ThaumicConcilium.id("quicksilver_reactor");
     private static final float FULL_HEALTH = 30.0F;
     private float scaledFor = -1.0F;
 
