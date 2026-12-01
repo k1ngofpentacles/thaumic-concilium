@@ -56,6 +56,8 @@ public final class Riposte {
         long expiresAt;
         Object volley;
         long lastRaise = -1;
+        /** Centivis a mob caster pays from its casting budget at release (worked out once at arming; 0 for a player, who paid at the cast). */
+        int cost;
     }
 
     private Riposte() {
@@ -67,7 +69,12 @@ public final class Riposte {
      * Stores the spell. A new arming replaces the old one, except casts of the same volley (same non-null token), which add a
      * charge each up to {@link #MAX_CHARGES}. Returns the charges now held.
      */
-    public static int arm(ServerPlayer player, SpellContinuation continuation, int windowTicks, Object volleyToken) {
+    public static int arm(LivingEntity player, SpellContinuation continuation, int windowTicks, Object volleyToken) {
+        return arm(player, continuation, windowTicks, volleyToken, 0);
+    }
+
+    /** As {@link #arm(LivingEntity, SpellContinuation, int, Object)}; {@code costCentivis} is what a mob pays at release. */
+    public static int arm(LivingEntity player, SpellContinuation continuation, int windowTicks, Object volleyToken, int costCentivis) {
         long now = player.level().getGameTime();
         Armed held = ARMED.get(player.getUUID());
         if (held != null && volleyToken != null && held.volley == volleyToken && now < held.expiresAt) {
@@ -82,13 +89,14 @@ public final class Riposte {
         armed.windowTicks = Math.max(1, windowTicks);
         armed.expiresAt = now + armed.windowTicks;
         armed.volley = volleyToken;
+        armed.cost = Math.max(0, costCentivis);
         ARMED.put(player.getUUID(), armed);
         GuardSync.armed(player, 1, armed.expiresAt);
         return 1;
     }
 
     /** Charges held by a player whose arming has not run out, else 0. */
-    public static int charges(ServerPlayer player) {
+    public static int charges(LivingEntity player) {
         Armed armed = ARMED.get(player.getUUID());
         return armed == null || player.level().getGameTime() >= armed.expiresAt ? 0 : armed.charges;
     }
@@ -102,7 +110,7 @@ public final class Riposte {
     }
 
     /** The armed state as the message a client is told it by (null: not armed, or run out). */
-    static dev.movingcastle.thaumicconcilium.network.GuardFxPayload state(ServerPlayer player) {
+    static dev.movingcastle.thaumicconcilium.network.GuardFxPayload state(LivingEntity player) {
         Armed armed = ARMED.get(player.getUUID());
         if (armed == null || player.level().getGameTime() >= armed.expiresAt) {
             return null;
@@ -146,8 +154,8 @@ public final class Riposte {
 
     // ------------------------------------------------------------------------------ release
 
-    /** Called for every shield-block event of an armed player (the caller has already returned for everyone else). */
-    static void release(LivingShieldBlockEvent event, ServerPlayer player) {
+    /** Called for every shield-block event of an armed entity (the caller has already returned for everyone else). */
+    static void release(LivingShieldBlockEvent event, LivingEntity player) {
         Armed armed = ARMED.get(player.getUUID());
         if (armed == null) {
             return;
@@ -173,6 +181,10 @@ public final class Riposte {
         if (attacker == null) {
             return;
         }
+        if (!(player instanceof net.minecraft.world.entity.player.Player) && armed.cost > 0
+                && !dev.movingcastle.thaumicconcilium.integration.castlelib.MobGuard.pay(player, armed.cost)) {
+            return;   // a mob that cannot pay releases nothing; the block still counts and the charge stays
+        }
         armed.lastRaise = raiseStart;
         armed.expiresAt = now + armed.windowTicks;
         if (--armed.charges <= 0) {
@@ -184,11 +196,11 @@ public final class Riposte {
         Vec3 direction = attacker.getBoundingBox().getCenter().subtract(player.getEyePosition());
         event.setShieldDamage(event.shieldDamage() + 1.0F);
         GuardSync.released(player, Math.max(0, armed.charges), armed.expiresAt, direction);
-        Spells.resume(player.serverLevel(), parried, List.of(SpellTarget.entity(attacker, direction)));
+        Spells.resume((net.minecraft.server.level.ServerLevel) player.level(), parried, List.of(SpellTarget.entity(attacker, direction)));
     }
 
     /** The creature to strike: the melee attacker, or a projectile's owner within range; null if none can be reached. */
-    private static LivingEntity attacker(DamageSource source, ServerPlayer player) {
+    private static LivingEntity attacker(DamageSource source, LivingEntity player) {
         Entity direct = source.getDirectEntity();
         if (direct instanceof Projectile projectile) {
             if (projectile.getOwner() instanceof LivingEntity owner && owner != player && owner.isAlive()
@@ -210,7 +222,9 @@ public final class Riposte {
     @SubscribeEvent
     public static void onCast(SpellCastEvent.Pre event) {
         boolean riposte = SpellTrees.contains(event.spell(), SpellTrees.part("riposte"));
-        if ((riposte || SpellTrees.contains(event.spell(), SpellTrees.part("aegis"))) && !ShieldFoci.castFromWornBracelet(event.caster())) {
+        // a mob caster is let through: its kit has already checked its shield (casting mobs C1)
+        boolean mobCaster = event.caster() instanceof net.minecraft.world.entity.Mob;
+        if ((riposte || SpellTrees.contains(event.spell(), SpellTrees.part("aegis"))) && !mobCaster && !ShieldFoci.castFromWornBracelet(event.caster())) {
             event.setCanceled(true);
             if (event.caster() instanceof ServerPlayer player) {
                 player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("message.thaumicconcilium.shield_focus_needs_worn_bracelet")
@@ -220,7 +234,7 @@ public final class Riposte {
         }
         boolean aegis = !riposte && SpellTrees.contains(event.spell(), SpellTrees.part("aegis"));
         if (riposte
-                && !(event.caster() instanceof ServerPlayer p && ShieldFoci.holdsFocusShield(p))) {
+                && !((event.caster() instanceof ServerPlayer || mobCaster) && ShieldFoci.holdsFocusShield(event.caster()))) {
             event.setCanceled(true);
             if (event.caster() instanceof ServerPlayer player) {
                 String key = ShieldFoci.holdsPlainShield(player) ? "message.thaumicconcilium.shield_focus_needs_thaumic_shield"
@@ -247,8 +261,17 @@ public final class Riposte {
 
     @SubscribeEvent
     public static void died(LivingDeathEvent event) {
-        if (!ARMED.isEmpty() && event.getEntity() instanceof ServerPlayer player && ARMED.remove(player.getUUID()) != null) {
-            GuardSync.disarmed(player);
+        if (!ARMED.isEmpty() && !event.getEntity().level().isClientSide && ARMED.remove(event.getEntity().getUUID()) != null) {
+            GuardSync.disarmed(event.getEntity());
+        }
+    }
+
+    /** A mob that leaves the level (unloaded, discarded) drops its arming; a player keeps theirs across dimensions. */
+    @SubscribeEvent
+    public static void left(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
+        if (!ARMED.isEmpty() && !event.getLevel().isClientSide && event.getEntity() instanceof LivingEntity living
+                && !(living instanceof net.minecraft.world.entity.player.Player)) {
+            ARMED.remove(living.getUUID());
         }
     }
 

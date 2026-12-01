@@ -49,14 +49,19 @@ public final class GuardEvents {
         }
         boolean aegis = who.hasEffect(TCEffects.AEGIS);
         boolean armed = Riposte.isArmed(who);
-        if (!aegis && !armed) {
+        boolean mob = who instanceof net.minecraft.world.entity.Mob;
+        if (!aegis && !armed && !mob) {
             return;
         }
         if (aegis) {
             force(event, who);
         }
-        if (armed && who instanceof ServerPlayer player) {
-            Riposte.release(event, player);
+        if (armed) {
+            Riposte.release(event, who);
+        }
+        // casting mobs C1: every block a mob's raised focus shield lands, released or not, is the riposte chain's trigger
+        if (mob && event.getBlocked() && ShieldFoci.holdsFocusShield(who)) {
+            dev.movingcastle.thaumicconcilium.integration.castlelib.MobGuard.blockLanded((net.minecraft.world.entity.Mob) who);
         }
     }
 

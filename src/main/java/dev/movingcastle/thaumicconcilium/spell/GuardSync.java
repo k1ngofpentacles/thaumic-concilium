@@ -37,11 +37,11 @@ public final class GuardSync {
         }
     }
 
-    static void armed(ServerPlayer player, int charges, long until) {
+    static void armed(LivingEntity player, int charges, long until) {
         send(player, GuardFxPayload.of(player.getId(), GuardFxPayload.ARMED, charges, until));
     }
 
-    static void released(ServerPlayer player, int charges, long until, Vec3 toAttacker) {
+    static void released(LivingEntity player, int charges, long until, Vec3 toAttacker) {
         Vec3 d = unit(toAttacker, player);
         send(player, new GuardFxPayload(player.getId(), GuardFxPayload.RELEASED, charges, until, (float) d.x, (float) d.y, (float) d.z));
     }
@@ -116,7 +116,7 @@ public final class GuardSync {
         sendCover(caster, dev.movingcastle.thaumicconcilium.network.AegisCoverPayload.tank(caster.getId(), ally.getId(), k, nextCost, resetTick));
     }
 
-    static void disarmed(ServerPlayer player) {
+    static void disarmed(LivingEntity player) {
         send(player, GuardFxPayload.of(player.getId(), GuardFxPayload.DISARMED, 0, 0L));
     }
 
@@ -170,8 +170,8 @@ public final class GuardSync {
         if (aegis != null) {
             PacketDistributor.sendToPlayer(watcher, GuardFxPayload.of(target.getId(), GuardFxPayload.AEGIS_ON, 0, aegisUntil(target, aegis)));
         }
-        if (target instanceof ServerPlayer armed && Riposte.isArmed(armed)) {
-            GuardFxPayload state = Riposte.state(armed);
+        if (Riposte.isArmed(target)) {
+            GuardFxPayload state = Riposte.state(target);
             if (state != null) {
                 PacketDistributor.sendToPlayer(watcher, state);
             }

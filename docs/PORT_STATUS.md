@@ -754,6 +754,13 @@ Needs in-game testing: nothing new beyond the bracelets QA checks (they now use 
 - 0.32.1: research id `thaumicconcilium:quicksilver_crucible` renamed to `thaumicconcilium:quicksilver_reactor` (entry, lang keys, Flesh Crucible parent, `QuicksilverElemental.RESEARCH`); no save migration.
 - 0.32.2: research text brought up to the built mechanics (user's standing rule): `bash_focus.stage_1` (level dash that works in mid-air, cone from the middle of the dash, 1.5 s shield drop, cancelled lunge, fall rule, Sable shove and Sable Trees felling), `aegis_focus.stage_1` (meter = Duration, 5 s hold then half-pace refill, lifetime six times Duration, recast renews the span, nearest caster who can pay), `spell.*.bash.desc`, `spell.*.aegis.desc`. The shield foci entries (`riposte_focus`, `aegis_focus`, `bash_focus`, both stages), the guard stance page and the shared bracelet how-to (`casting_bracelets.stage_1`, `eldritch_bracelet.stage_1`) rewritten from the first person into the original author's second-person narrator (user's style rule). Text only.
 - 0.33.8 (look, lq-3): the drum in third person. One two-handed arm pose (`client/DrumPose`, math in `client/DrumBeat`): the drum held on one forearm, and while played the free hand drops on the skin on the 8-tick beat (contact tick 2, even and odd beats differ), the holding arm gives a little, the head nods 3 degrees. The Thaumaturge mobs (`ThaumaturgeRenderer`) drum too when they hold one. Numbers and the drum's third-person display transform are PROVISIONAL (computed, not seen; harness tuning pending). Built, not deployed.
+- 0.34.0 (casting mobs C1, needs Castle Lib 0.4.0+): mobs can guard with a focus shield and riposte. The Riposte
+  arming, release and look sync work for any living entity. A mob pays its riposte from its Castle Lib casting budget at
+  release; if it cannot pay, the block still counts but nothing is released. Every block a mob's focus shield lands fires
+  `thaumicconcilium:block_landed`, the riposte chain's trigger. There are three Castle Lib move types,
+  `thaumicconcilium:guard`, `riposte` and `drum` (in `integration/castlelib/`). The Aegis cost of the guard move is 0
+  until an Aegis preset exists (PROVISIONAL c1-aegis-cost). Player shield foci are unchanged. Pack test batch
+  `concilium_c1` (MobGuardTests). No mob uses these moves yet; that is C2. Built, not deployed.
 - 0.33.10 (look lq-3 r7): the drum is held higher, at the stomach, and lies across the body. The striking fist lands
   on its inner skin and stays at least 4 px above the belt through the whole stroke. Mobs use the same pose, with no
   offsets. The real-world pose lint passes. Built, not deployed.
