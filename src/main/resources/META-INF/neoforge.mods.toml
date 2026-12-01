@@ -101,7 +101,8 @@ side = "BOTH"
 [[dependencies.thaumicconcilium]]
 modId = "thaumicbases"
 type = "optional"
-versionRange = "[0.2.0,)"
+# 0.33.0 (U-3 C1): V's own cooldown and the graft gate (BraceletApi.cooldown/setCooldown/registerGraftGate) arrive in Bases 0.15.0.
+versionRange = "[0.15.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

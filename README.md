@@ -22,8 +22,8 @@ tests but not yet the in-game test sweep. The `main` branch is development and m
 - **Armor Series - Crimson Cult** 1.2.1+ (Enderghast, with GeckoLib): the crimson mobs wear its armour.
 
 Optional:
-- **Thaumic Bases**: the casting-bracelet API. Without it Concilium has **no bracelets**: no bracelet items, recipes or
-  research, and no shield-focus research, which hangs on the bracelet entry.
+- **Thaumic Bases** 0.15.0+: the casting-bracelet API, with dual casting. Without it Concilium has **no bracelets**: no
+  bracelet items, recipes or research, and no shield-focus research, which hangs on the bracelet entry.
 - Thaumic Additions CE.
 - Botania Revived: the livingwood, dreamwood and terrasteel bracelets, and the mana reading on the Astral Monitor.
 - Neo Vitae: blood content.
@@ -62,6 +62,9 @@ The automated GameTest suite and its runner live in the
   manipulator, spotlight, alchemist's spree, warp extraction and Vis Conductor.
 - **Shield foci** cast from a worn bracelet with a thaumium shield raised: Riposte, Aegis and Bash.
 - **Gear:** the Ring of Blustering Light, gear and baubles, and the casting bracelets (with Thaumic Bases).
+- **Dual casting (with Thaumic Bases 0.15.0+):** the bracelet's cast key (V) has its own cooldown, separate from the
+  held caster's, and Bash's recast and a bracelet Spotlight's overheat count on that cooldown. A shield focus cannot be
+  the tone of a graft onto another caster's spell, because the shield must be raised.
 - **Mobs:** the Thaumaturges (trading) and their mad kin; the crimson forces, with the Crimson Pontifex, the cult's tower,
   the Crimson Dagger and the Offertory; the Vengeful Golem and the Valet seal.
 - **The rift workshop:** spatial rifts, Hex of Predictability, Destabilized Crystal, Vis Condenser. Also the Gem of Rifts
