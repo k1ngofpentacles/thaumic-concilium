@@ -86,5 +86,5 @@ mod of their own (tag `park/vessel-0.25.0`).
 
 Port code: MIT. Original Concilium and Forbidden Magic material: WTFPL. Credits are in `CREDITS.md`.
 
-The Aura Core (item, entity, wand event and art), adapted from Gadomancy under the LGPL, moved in 0.18.0 to the separate LGPL mod
-`gadomancy`, which this mod now requires; nothing LGPL remains here, so this mod is MIT only (with the WTFPL material credited above).
+The Aura Core (item, entity, wand event and art), adapted from Gadomancy under the LGPL, now lives in the separate LGPL mod
+`gadomancy`, which this mod requires; nothing LGPL remains here, so this mod is MIT only (with the WTFPL material credited above).
