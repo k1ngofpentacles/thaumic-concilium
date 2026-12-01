@@ -6,6 +6,7 @@
     "thaumaturge:cloud",
     "thaumaturge:touch",
     "thaumaturge:wall",
-    "thaumicconcilium:riposte"
+    "thaumicconcilium:riposte",
+    "thaumicconcilium:bash"
   ]
 }

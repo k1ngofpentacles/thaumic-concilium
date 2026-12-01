@@ -96,6 +96,11 @@ public final class BasesHooks {
         return BraceletApi.casting();
     }
 
+    /** The casting bracelet is the volley kind (terrasteel, the only one that volleys). */
+    public static boolean isTerrasteelCast() {
+        return BraceletApi.casting().getItem() instanceof CastingBracelet bracelet && bracelet.kind().volley();
+    }
+
     public static void cancel(ServerPlayer player) {
         BraceletApi.cancel(player);
     }

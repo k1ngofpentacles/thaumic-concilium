@@ -45,6 +45,11 @@ public final class ThaumicBasesCompat {
         return BASES ? BasesHooks.volleyToken() : null;
     }
 
+    /** Whether the cast running on this thread comes from a terrasteel (volley) bracelet; false without Thaumic Bases. */
+    public static boolean isTerrasteelCast() {
+        return BASES && BasesHooks.isTerrasteelCast();
+    }
+
     /** The bracelet whose cast runs on this thread, or empty. */
     public static ItemStack casting() {
         return BASES ? BasesHooks.casting() : ItemStack.EMPTY;

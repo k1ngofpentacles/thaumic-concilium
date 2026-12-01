@@ -1,0 +1,14 @@
+{
+  "aspect": "thaumaturge:aversio",
+  "behavior": {
+    "type": "thaumicconcilium:bash"
+  },
+  "color": 16749084,
+  "complexity": 5,
+  "icon": "thaumicconcilium:textures/foci/bash.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "thaumicconcilium:bash_focus"
+  },
+  "settings": []
+}

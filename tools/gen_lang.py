@@ -188,7 +188,8 @@ for k in list(BR) + ['blood']:
 L[f'message.{NS}.bracelet_drum_undirected'] = "You cannot aim while drumming"
 L[f'message.{NS}.bracelet_shield_busy'] = 'You cannot aim past your shield'
 L[f'message.{NS}.riposte_needs_shield'] = 'Riposte needs a shield in your off hand'
-L[f'key.categories.{NS}'] = 'Thaumic Concilium'
+L[f'message.{NS}.bash_needs_shield'] = 'Bash needs your shield raised'
+L[f'key.categories.{NS}'] ='Thaumic Concilium'
 HOW = ("Worn on the wrist, it leaves both hands free: press the cast key (V unless I change it) to cast, hold it to "
        "channel or charge, and use the change-focus key with no wand in hand to choose its focus. Its casts cost two "
        "thirds of a wand's and cool down in half the time, but it holds far less vis.")
@@ -240,6 +241,13 @@ SHIELD_RESEARCH = {
     "As an effect, on myself or through an Aura on those around me (they need their own raised shields). Each blow it forces "
     "wears the shield twice over. It never stops a fall, fire, drowning, hunger or the void, and it does nothing with the "
     "shield lowered."),
+ 'bash_focus': ('Bash', 'A shield is a door, and a door can be slammed',
+    "Riposte waits for the blow; this answers before it comes. With the shield up, I throw my weight behind it and the spell "
+    "rides the shove into whatever stands within three paces before me.",
+    "Build it in the focal manipulator as Bash, then the effects. It casts only while the shield is raised in the off hand, and a "
+    "worn bracelet allows it behind the guard. Up to eight creatures in a quarter circle before me are thrown back hard and take "
+    "the spell once each; Widen reaches further. The shield drops, cannot be raised again for a breath and a half, and wears "
+    "twice as for a blow. A terrasteel bracelet throws its weight wider: a third of the circle."),
 }
 for key, (title, sub, first, second) in SHIELD_RESEARCH.items():
     L[f'research.{NS}.{key}.title'] = title
@@ -247,6 +255,9 @@ for key, (title, sub, first, second) in SHIELD_RESEARCH.items():
     L[f'research.{NS}.{key}.stage_1'] = second
 L[f'spell.{NS}.riposte.name'] = 'Riposte'
 L[f'spell.{NS}.riposte.desc'] = 'Arms the spell in your shield. The next hit it blocks, just after you raise it, answers on the attacker at half again the power.'
+L[f'spell.{NS}.bash.name'] = 'Bash'
+L[f'spell.{NS}.bash.desc'] = ('With the shield raised, shoves everything in a short cone before you and casts the spell on each one. '
+                              'The shield drops for a moment and wears.')
 L[f'spell.{NS}.aegis.name'] = 'Aegis'
 L[f'spell.{NS}.aegis.desc'] = 'While their shield is raised, hits from any side and magic count as blocked, at double shield wear.'
 L[f'spell.{NS}.setting.window'] = 'Window'

@@ -98,9 +98,128 @@ public final class GuardFx {
 
     // ------------------------------------------------------------------------------ messages, sparks and crackle
 
+    // PROVISIONAL(S5-look): the bash's look, every number below is for the chief's look round to replace.
+    /** The arm thrust and the shield push last this many ticks from the message. */
+    private static final int BASH_TICKS = 6;
+    /** Entries are dropped this many ticks after the message. */
+    private static final int BASH_KEEP = 10;
+    /** Off arm pitch (radians, negative = forward and up) at the full thrust. */
+    private static final float BASH_ARM_PITCH = -1.5F;
+    /** First person: how far (blocks) the shield is pushed along the view at the full thrust. */
+    private static final float BASH_PUSH = 0.25F;
+    private static final int BASH_ARC_COUNT = 9;
+    private static final double BASH_ARC_RADIUS = 2.5;
+    private static final float BASH_ARC_DEGREES = 90.0F;
+    private static final float BASH_ARC_DEGREES_WIDE = 120.0F;
+    /** Entity id -> game tick of its latest bash. Empty while nobody bashes: the tick and the hooks return at once. */
+    private static final java.util.Map<Integer, Long> BASHES = new java.util.HashMap<>();
+    /** The pose the off arm takes while a bash shows (an enum extension, META-INF/enumextensions.json). */
+    public static final net.neoforged.fml.common.asm.enumextension.EnumProxy<net.minecraft.client.model.HumanoidModel.ArmPose> BASH_POSE =
+            new net.neoforged.fml.common.asm.enumextension.EnumProxy<>(net.minecraft.client.model.HumanoidModel.ArmPose.class,
+                    false, (net.neoforged.neoforge.client.IArmPoseTransformer) GuardFx::bashPose);
+
+    /** PROVISIONAL(S5-look): the bash's arm thrust, shield push and amber arc. */
+    public static void bash(int entityId, boolean wide) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        BASHES.put(entityId, level.getGameTime());
+        if (!(level.getEntity(entityId) instanceof LivingEntity who)) {
+            return;
+        }
+        float degrees = wide ? BASH_ARC_DEGREES_WIDE : BASH_ARC_DEGREES;
+        net.minecraft.core.particles.DustParticleOptions dust = new net.minecraft.core.particles.DustParticleOptions(
+                new org.joml.Vector3f((GuardFxState.WARD_COLOR >> 16 & 255) / 255.0F, (GuardFxState.WARD_COLOR >> 8 & 255) / 255.0F,
+                        (GuardFxState.WARD_COLOR & 255) / 255.0F), 1.0F);
+        Vec3 eye = who.getEyePosition().add(0.0, -0.3, 0.0);
+        for (int i = 0; i < BASH_ARC_COUNT; i++) {
+            float a = (i / (float) (BASH_ARC_COUNT - 1) - 0.5F) * degrees;
+            Vec3 d = Vec3.directionFromRotation(0.0F, who.getYRot() + a);
+            level.addParticle(dust, eye.x + d.x * BASH_ARC_RADIUS, eye.y, eye.z + d.z * BASH_ARC_RADIUS, 0.0, 0.0, 0.0);
+        }
+    }
+
+    /** 1 at the message, 0 when the thrust is over (eased out); 0 when this entity has no bash showing. */
+    private static float bashAmount(int entityId, double now) {
+        Long at = BASHES.get(entityId);
+        if (at == null) {
+            return 0.0F;
+        }
+        float p = (float) ((now - at) / BASH_TICKS);
+        return p < 0.0F || p >= 1.0F ? 0.0F : 1.0F - p * p;
+    }
+
+    private static void bashPose(net.minecraft.client.model.HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
+        if (BASHES.isEmpty()) {
+            return;
+        }
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float w = bashAmount(entity.getId(), entity.level().getGameTime() + partial);
+        if (w <= 0.0F) {
+            return;
+        }
+        net.minecraft.client.model.geom.ModelPart part = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
+        part.xRot = Mth.lerp(w, part.xRot, BASH_ARM_PITCH);
+        part.yRot = Mth.lerp(w, part.yRot, 0.0F);
+    }
+
+    /** Third person: the off arm takes the bash pose while one shows. */
+    @SubscribeEvent
+    public static void beforePlayer(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre event) {
+        if (BASHES.isEmpty()) {
+            return;
+        }
+        net.minecraft.world.entity.player.Player player = event.getEntity();
+        double now = player.level().getGameTime() + event.getPartialTick();
+        if (bashAmount(player.getId(), now) <= 0.0F) {
+            return;
+        }
+        PlayerModel<?> model = event.getRenderer().getModel();
+        if (player.getMainArm().getOpposite() == HumanoidArm.LEFT) {
+            model.leftArmPose = BASH_POSE.getValue();
+        } else {
+            model.rightArmPose = BASH_POSE.getValue();
+        }
+    }
+
+    /** First person: the off hand's item is pushed forward along the view (the translation stays on the stack for the hand that follows). */
+    @SubscribeEvent
+    public static void bashHand(RenderHandEvent event) {
+        if (BASHES.isEmpty() || event.getHand() != InteractionHand.OFF_HAND) {
+            return;
+        }
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
+        float w = bashAmount(player.getId(), player.level().getGameTime() + event.getPartialTick());
+        if (w > 0.0F) {
+            event.getPoseStack().translate(0.0F, 0.0F, -BASH_PUSH * w);
+        }
+    }
+
+    @SubscribeEvent
+    public static void bashTick(ClientTickEvent.Post event) {
+        if (BASHES.isEmpty()) {
+            return;
+        }
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            BASHES.clear();
+            return;
+        }
+        long now = level.getGameTime();
+        BASHES.values().removeIf(at -> now - at > BASH_KEEP || now < at);
+    }
+
     public static void receive(GuardFxPayload p) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
+            return;
+        }
+        if (p.kind() == GuardFxPayload.BASH) {
+            bash(p.entityId(), p.charges() != 0);   // no guard state to keep
             return;
         }
         GuardFxState.apply(p, level.getGameTime());

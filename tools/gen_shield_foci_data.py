@@ -27,15 +27,21 @@ w(f'data/{NS}/thaumaturge/spell_part/aegis.json', {
     'icon': f'{NS}:textures/foci/aegis.png',
     'research': {'entry': f'{NS}:aegis_focus'},
     'settings': [setting('aegis', 'duration', 1, 4, 2, 1.0, STEPS)]})
+# S5 Bash (docs/design/s5-bash-design.md): a delivery like Riposte's, no settings; reach, cone, shove and price are fixed in code.
+w(f'data/{NS}/thaumaturge/spell_part/bash.json', {
+    'aspect': f'{T}:aversio', 'behavior': {'type': f'{NS}:bash'}, 'color': 0xFF921C, 'complexity': 5,
+    'icon': f'{NS}:textures/foci/bash.png', 'max_per_spell': 1,
+    'research': {'entry': f'{NS}:bash_focus'},
+    'settings': []})
 
 # ---------------------------------------------------------------- tags
 # Deliveries a worn bracelet may cast behind a raised shield: those that act on or around the caster, plus riposte
 # (ShieldFoci.GUARD_CASTABLE, walked with DrumCastable). touch and wall are not aimed past the shield: touch reaches what the
 # arm reaches, wall rises where the caster stands. Everything beneath such a delivery is fine.
 w(f'data/{NS}/tags/thaumaturge/spell_part/guard_castable.json', {'replace': False, 'values': [
-    f'{T}:self', f'{T}:aura', f'{T}:cloud', f'{T}:touch', f'{T}:wall', f'{NS}:riposte']})
+    f'{T}:self', f'{T}:aura', f'{T}:cloud', f'{T}:touch', f'{T}:wall', f'{NS}:riposte', f'{NS}:bash']})
 # Marks our shield parts, for tooltips and research text (it is not the gate any more).
-w(f'data/{NS}/tags/thaumaturge/spell_part/shield_foci.json', {'replace': False, 'values': [f'{NS}:riposte', f'{NS}:aegis']})
+w(f'data/{NS}/tags/thaumaturge/spell_part/shield_foci.json', {'replace': False, 'values': [f'{NS}:riposte', f'{NS}:aegis', f'{NS}:bash']})
 
 # ---------------------------------------------------------------- research
 # Free cells beside the bracelet fan (casting_bracelets is at 5,1; scribing_focus at 3,2). Bash (later) takes 4,0.
@@ -45,8 +51,10 @@ entry('riposte_focus', 4, 1, f'focus:{NS}:riposte',
 entry('aegis_focus', 3, 1, f'focus:{NS}:aegis',
       [f'{NS}:riposte_focus', f'{T}:runic_shielding'],
       [('praemunio', 15), ('praecantatio', 10), ('aversio', 5)], complexity=2)
-# B2: both entries hang on casting_bracelets (a Thaumic Bases-gated entry), so they exist only with Thaumic Bases.
-for _name in ('riposte_focus', 'aegis_focus'):
+entry('bash_focus', 4, 0, f'focus:{NS}:bash', [f'{NS}:riposte_focus'],
+      [('aversio', 10), ('motus', 10), ('praemunio', 5)], complexity=2)
+# B2: the entries hang on casting_bracelets (a Thaumic Bases-gated entry), so they exist only with Thaumic Bases.
+for _name in ('riposte_focus', 'aegis_focus', 'bash_focus'):
     _p = f'data/{NS}/thaumaturge/research_entry/{_name}.json'
     w(_p, {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'thaumicbases'}]} | r(_p))
 
@@ -111,6 +119,14 @@ def riposte_icon():
     shaft, gap = segment(10.0, 21.0, 24.0, 7.0, 3.2), segment(10.0, 21.0, 26.0, 5.0, 7.0)
     head = triangle((30.5, 1.5), (20.0, 4.0), (28.0, 12.0))
     return raster(32, 32, lambda x, y: shaft(x, y) or head(x, y) or (outer(x, y) and not inner(x, y) and not gap(x, y)))
+
+
+def bash_icon():
+    """32 x 32, white: a heater shield's outline with a solid boss and a chevron pointing up (forward) over it."""
+    outer, inner = heater(16.0, 4.0, 22.0, 26.0), heater(16.0, 4.0, 22.0, 26.0, 2.6)
+    boss = lambda x, y: (x - 16.0) ** 2 + (y - 18.0) ** 2 <= 3.2 ** 2
+    left, right = segment(9.0, 14.0, 16.0, 7.5, 2.6), segment(23.0, 14.0, 16.0, 7.5, 2.6)
+    return raster(32, 32, lambda x, y: boss(x, y) or left(x, y) or right(x, y) or (outer(x, y) and not inner(x, y)))
 
 
 def aegis_shape(cx, cy, k):
@@ -191,6 +207,7 @@ def rune_strip():
 
 write_png(os.path.join(A, 'textures/foci/riposte.png'), 32, 32, riposte_icon())
 write_png(os.path.join(A, 'textures/foci/aegis.png'), 32, 32, aegis_icon())
+write_png(os.path.join(A, 'textures/foci/bash.png'), 32, 32, bash_icon())
 write_png(os.path.join(A, 'textures/mob_effect/aegis.png'), 18, 18, aegis_effect_icon())
 write_png(os.path.join(A, 'textures/misc/guard_halo.png'), 40, 60, halo())
 write_png(os.path.join(A, 'textures/misc/guard_ward.png'), 32, 32, ward())

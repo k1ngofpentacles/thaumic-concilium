@@ -147,6 +147,8 @@ public final class TCCommands {
                                 .then(Commands.literal("taint").executes(TCCommands::fxTaint))
                                 .then(Commands.literal("burst").executes(TCCommands::fxBurst))
                                 .then(Commands.literal("distortion").executes(TCCommands::fxDistortion))
+                                .then(Commands.literal("bash").executes(c -> fxBash(c, false))
+                                        .then(Commands.literal("wide").executes(c -> fxBash(c, true))))
                                 .then(Commands.literal("wrath").executes(c -> fxWrath(c, false))
                                         .then(Commands.literal("burnout").executes(c -> fxWrath(c, true)))))));
     }
@@ -190,6 +192,14 @@ public final class TCCommands {
         field.showTicks = 100;
         player.serverLevel().addFreshEntity(field);
         ctx.getSource().sendSuccess(() -> Component.literal("QA: distortion field (100 ticks)"), false);
+        return 1;
+    }
+
+    /** Plays the bash look (PROVISIONAL(S5-look)) on the caller without a cast: to tracking players and self. */
+    private static int fxBash(CommandContext<CommandSourceStack> ctx, boolean wide) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        dev.movingcastle.thaumicconcilium.spell.GuardSync.bash(player, wide);
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: bash look" + (wide ? " (wide)" : "")), false);
         return 1;
     }
 

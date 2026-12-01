@@ -45,6 +45,11 @@ public final class GuardSync {
         send(player, new GuardFxPayload(player.getId(), GuardFxPayload.RELEASED, charges, until, (float) d.x, (float) d.y, (float) d.z));
     }
 
+    /** A bash was thrown (S5): clients play the look; {@code charges} carries the terrasteel (wide) flag. */
+    public static void bash(ServerPlayer player, boolean wide) {
+        send(player, GuardFxPayload.of(player.getId(), GuardFxPayload.BASH, wide ? 1 : 0, 0L));
+    }
+
     static void disarmed(ServerPlayer player) {
         send(player, GuardFxPayload.of(player.getId(), GuardFxPayload.DISARMED, 0, 0L));
     }

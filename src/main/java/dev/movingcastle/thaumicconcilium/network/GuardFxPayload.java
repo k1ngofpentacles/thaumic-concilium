@@ -25,6 +25,8 @@ public record GuardFxPayload(int entityId, byte kind, int charges, long until, f
     public static final byte AEGIS_ON = 3;
     public static final byte AEGIS_OFF = 4;
     public static final byte AEGIS_BLOCK = 5;
+    /** Bash (S5): the entity threw a bash; {@code charges} is 1 for the wide (terrasteel) cone, else 0. */
+    public static final byte BASH = 6;
     public static final Type<GuardFxPayload> TYPE = new Type<>(ThaumicConcilium.id("guard_fx"));
     public static final StreamCodec<ByteBuf, GuardFxPayload> STREAM_CODEC = StreamCodec.of(
             (buf, p) -> {

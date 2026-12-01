@@ -69,6 +69,8 @@ public final class TCSpellBehaviors {
     // Shield foci
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<dev.movingcastle.thaumicconcilium.spell.delivery.RiposteDelivery>> RIPOSTE =
             register("riposte", SpellPartKind.DELIVERY, dev.movingcastle.thaumicconcilium.spell.delivery.RiposteDelivery.CODEC);
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<dev.movingcastle.thaumicconcilium.spell.delivery.BashDelivery>> BASH =
+            register("bash", SpellPartKind.DELIVERY, dev.movingcastle.thaumicconcilium.spell.delivery.BashDelivery.CODEC);
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<dev.movingcastle.thaumicconcilium.spell.effect.AegisEffect>> AEGIS =
             register("aegis", SpellPartKind.EFFECT, dev.movingcastle.thaumicconcilium.spell.effect.AegisEffect.CODEC);
 
