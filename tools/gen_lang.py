@@ -16,9 +16,9 @@ L['itemGroup.%s' % NS] = 'Thaumic Concilium'
 # research
 L[f'research.{NS}.concilium.title'] = o('tc.research_name.THAUMICCONCILIUM')
 L[f'research.{NS}.concilium.stage_0'] = ("Thaumaturgy does not stay in the laboratory. It changes the people who practise it, the people who fear it, "
-    "and the people who would profit from it. Some of my colleagues have formed a concilium of sorts: they trade knowledge, "
-    "signal one another across the wilds, and watch for those who have gone too far.<BR>I should learn their methods.")
-L[f'research.{NS}.concilium.stage_1'] = ("The concilium's foci are refinements of tools I already know, rebuilt to work alongside the parts I inscribe in my "
+    "and the people who would profit from it. Some of your colleagues have formed a concilium of sorts: they trade knowledge, "
+    "signal one another across the wilds, and watch for those who have gone too far.<BR>You should learn their methods.")
+L[f'research.{NS}.concilium.stage_1'] = ("The concilium's foci are refinements of tools you already know, rebuilt to work alongside the parts you inscribe in your "
     "focal manipulator. Each can also be bound, ready-made, onto a blank focus.")
 for key, orig in [('signal_focus','SIGNALFOCI'),('impulse_focus','IMPULSEFOCI'),('positive_burst_focus','POSITIVEBURSTFOCI'),('cooling_focus','COOLINGFOCI')]:
     L[f'research.{NS}.{key}.title'] = o(f'tc.research_name.{orig}')
@@ -62,21 +62,21 @@ P2 = {
  'scribing_focus': ('SCRIBINGFOCI', 'entry.scribingfoci.first', None,
     "Channel a beam onto an ally to restore their runic shielding, two points (plus potency) each pulse, never beyond what their runic gear can hold. The runes cannot be written on yourself."),
  'ethereal_manipulator_focus': ('ETHEREALMANIPULATOR', 'entry.ethman.first', None,
-    "While channelling, the dropped item or projectile you look at is held in the air in front of you. Turn the mouse wheel to draw it nearer or push it further, between one and sixteen blocks."),
+    "While channeling, the dropped item or projectile you look at is held in the air in front of you. Turn the mouse wheel to draw it nearer or push it further, between one and sixteen blocks."),
  'wrath_attraction_focus': ('WRATHATTRACTION', 'entry.wrathattraction.first', None,
     "Every hostile creature nearby turns its anger on the target: on yourself when cast directly, or on whoever a delivery strikes. Reach widens the call; Burnout leaves the embittered creatures weakened."),
  'taint_animation_focus': ('TAINTANIMATION', 'entry.taintanimation.first', 'entry.taintanimation.second',
     "In the focal manipulator the part can be fixed to animating or commanding alone. Flux Vaporization boils flux goo into gas; Thought Manifestation twists mind spiders into taint spiders."),
  'reflection_focus': ('REFLECTIONFOCI', 'entry.reflectionfoci.first', 'entry.reflectionfoci.second',
-    "While channelled, the focus drains experience and turns it into temporary warp. Tuned to Oblivion it takes research instead: a point of some compound aspect you know, forgotten for a larger dose of warp."),
+    "While channeled, the focus drains experience and turns it into temporary warp. Tuned to Oblivion it takes research instead: a point of some compound aspect you know, forgotten for a larger dose of warp."),
  'ring_of_blustering_light': ('RINGOFBLUSTERINGLIGHT', 'entry.ringofblusteringlight.first', None,
-    "Worn as a ring, it carries a deep runic shield and feeds raw primal vis into the wand on my belt. Only with it on can I command the Spotlight, the Alchemist's Spree and Warp Extraction."),
+    "Worn as a ring, it carries a deep runic shield and feeds raw primal vis into the wand on your belt. Only with it on can you command the Spotlight, the Alchemist's Spree and Warp Extraction."),
  'spotlight_focus': ('SPOTLIGHTFOCI', 'entry.spotlightfoci.first', None,
-    "The beam's heat grows the longer it is held, and ignores armour. Letting go leaves the focus too hot to use for a while, longer the longer it burned. Warming Up turns it into a healing ray; Taint Purification cures tainted creatures, scorches the corrupted and scrubs taint from the ground. Requires the Ring of Blustering Light."),
+    "The beam's heat grows the longer it is held, and ignores armor. Letting go leaves the focus too hot to use for a while, longer the longer it burned. Warming Up turns it into a healing ray; Taint Purification cures tainted creatures, scorches the corrupted and scrubs taint from the ground. Requires the Ring of Blustering Light."),
  'alchemist_spree_focus': ('ALCHEMISTSPREE', 'entry.alchemistspreefoci.first', None,
-    "While channelled, projectiles that reach me are re-forged and sent out along my aim: snowballs become frost shards, eggs hatch taint spiders, small fireballs become explosive ones and eldritch orbs become an eldritch ray. Primal Essence strengthens them further. Requires the Ring of Blustering Light."),
+    "While channeled, projectiles that reach you are re-forged and sent out along your aim: snowballs become frost shards, eggs hatch taint spiders, small fireballs become explosive ones and eldritch orbs become an eldritch ray. Primal Essence strengthens them further. Requires the Ring of Blustering Light."),
  'warp_extraction_focus': ('WARPEXTRACTIONFOCI', 'entry.warpextractionfoci.first', None,
-    "Channel to draw out the charge; it needs temporary warp, which Reflection can supply. Keep channelling to hold it before you and release to hurl it. Start channelling while sneaking to dismiss it. Its touch hurts in proportion to my lasting warp, burning a point of temporary warp each time. Requires the Ring of Blustering Light."),
+    "Channel to draw out the charge; it needs temporary warp, which Reflection can supply. Keep channeling to hold it before you and release to hurl it. Start channeling while sneaking to dismiss it. Its touch hurts in proportion to your lasting warp, and every creature inside the charge loses one point of temporary warp continually while it stays inside, whether the charge harms it or not. Requires the Ring of Blustering Light."),
 }
 for key, (orig, first, second, how) in P2.items():
     L[f'research.{NS}.{key}.title'] = o(f'tc.research_name.{orig}')
@@ -126,23 +126,23 @@ P3 = {
  'bottle_of_clear_water': ('BOTTLEWATER', ['entry.clearwater.first'], None, None),
  'bottle_of_thick_taint': ('BOTTLEOFTHICKTAINT', ['entry.bottleofthicktaint.first'], None,
     "Thrown, it bursts into a cloud that gives Flux Taint to every living, untainted creature within five blocks, and "
-    "seeds the ground around with taint fibres, flux gas and ecological pressure."),
+    "seeds the ground around with taint fibers, flux gas and ecological pressure."),
  'shard_mill': ('SHARDMILL', ['entry.shardmill.first'], ['entry.shardmill.second', 'entry.shardmill.third'],
     "Sneak and use the mill to open or close its lid. With the lid open, hold use to tip in a shard of the selected kind; "
     "with it closed, hold use to crank out the powder. Sneak and turn the mouse wheel to choose the shard."),
  'silverwood_shard_mill': ('SILVERWOODSHARDMILL', ['entry.silverwoodshardmill.first'],
     ['entry.silverwoodshardmill.second', 'entry.silverwoodshardmill.third', 'entry.silverwoodshardmill.fourth'], None),
  'runic_windings': ('RUNICWINDINGS', ['entry.runicwindings.first'], None,
-    "Each winding holds a great runic charge, refills the shield faster than any rune I know and eases the cost of vis by "
+    "Each winding holds a great runic charge, refills the shield faster than any rune you know and eases the cost of vis by "
     "three parts in a hundred."),
  'dump_jackboots': ('DUMPJACKBOOTS', ['entry.dumpjackboots.first'], None,
-    "Sneak with a block in hand and the boots lift me steadily upward, laying the block beneath my feet as I rise."),
+    "Sneak with a block in hand and the boots lift you steadily upward, laying the block beneath your feet as you rise."),
  'tight_belt': ('TIGHTBELT', ['entry.tightbelt.first'], None,
-    "While I carry temporary warp it squeezes me with Thaumarhia, and slowly wrings the warp out of me, leaking flux gas "
+    "While you carry temporary warp it squeezes you with Thaumarhia, and slowly wrings the warp out of you, leaking flux gas "
     "as it does."),
  'burdening_amulet': ('BURDENINGAMULET', ['entry.burdeningamulet.first'], ['entry.burdeningamulet.second'],
-    "My gaze turns on everything I look at, my own creatures too. A carved pumpkin over my face blinds it: the amulet "
-    "still drinks my warp and my creatures still go where I look, but they do the killing."),
+    "Your gaze turns on everything you look at, your own creatures too. A carved pumpkin over your face blinds it: the amulet "
+    "still drinks your warp and your creatures still go where you look, but they do the killing."),
 }
 for key, (orig, first, second, how) in P3.items():
     L[f'research.{NS}.{key}.title'] = o(f'tc.research_name.{orig}')
@@ -199,23 +199,23 @@ HOW = ("Worn on the wrist, it leaves both hands free: press the cast key (V unle
 P3B = {
  'casting_bracelets': ('Casting Bracelets', 'A wand you wear',
     "A wand need not be a rod in the hand. Bent into a band about the wrist, a capped core still holds and channels vis, "
-    "if rather less of it.", HOW + " The iron bracelet holds 10 vis; the thaumium one, 20."),
+    "if rather less of it.", HOW + " The iron bracelet holds ten vis; the thaumium one, 20."),
  'livingwood_bracelet': (o('tc.research_name.LIVINGWOODBRACELET'), o('tc.research_text.LIVINGWOODBRACELET'),
-    o('entry.livingwoodbracelet.first'), "It holds 30 vis, and while I wear it, it refills from the mana tablets and rings "
-    "I carry, six mana for every hundredth of a vis."),
+    o('entry.livingwoodbracelet.first'), "It holds 30 vis, and while you wear it, it refills from the mana tablets and rings "
+    "you carry, six mana for every hundredth of a vis."),
  'dreamwood_bracelet': (o('tc.research_name.DREAMWOODBRACELET'), o('tc.research_text.DREAMWOODBRACELET'),
-    o('entry.dreamwoodbracelet.first'), "It holds 50 vis and refills from my mana items as the livingwood one does."),
+    o('entry.dreamwoodbracelet.first'), "It holds 50 vis and refills from your mana items as the livingwood one does."),
  'terrasteel_bracelet': (o('tc.research_name.TERRASTEELBRACELET'), o('tc.research_text.TERRASTEELBRACELET'),
     o('entry.terrasteelbracelet.first'), "It holds 50 vis and refills from mana at twenty mana for every hundredth of a "
     "vis. Every instant spell it casts fires ten times over, each at three times a plain wand's price, and the "
-    "cooldown triples."),
+    "wait before it may be cast again triples."),
  'infernal_bracelet': (o('tc.research_name.INFERNALBRACELET'), o('tc.research_text.INFERNALBRACELET'),
     o('entry.infernalbracelet.first'), "It holds 35 vis, and draws fire from the Nether as an infernal wand does."),
  'tainted_bracelet': (o('tc.research_name.TAINTEDBRACELET'), o('tc.research_text.TAINTEDBRACELET'),
     o('entry.taintedbracelet.first'), "It holds 35 vis, and feeds on taint as a tainted wand does."),
- 'eldritch_bracelet': ('Eldritch Bracelet', 'It knows what I have seen',
-    "The more permanently the Outer Lands have marked me, the faster this bracelet refills, a little of every primal at a "
-    "time, unless I am warded against warp. It holds 90 vis.", None),
+ 'eldritch_bracelet': ('Eldritch Bracelet', 'It knows what you have seen',
+    "The more permanently the Outer Lands have marked you, the faster this bracelet refills, a little of every primal at a "
+    "time, unless you are warded against warp. It holds 90 vis.", None),
 }
 for key, (title, sub, first, second) in P3B.items():
     L[f'research.{NS}.{key}.title'] = title
@@ -310,7 +310,7 @@ L[f'item.{NS}.research_hint'] = 'Scribbled Research Notes'
 L[f'research.{NS}.thaumaturges.title'] = o('tc.research_name.THAUMATURGES')
 L[f'research.{NS}.thaumaturges.stage_0'] = join(o('tc.research_text.THAUMATURGES'), o('entry.thaumaturges.first'))
 L[f'research.{NS}.thaumaturges.stage_1'] = join(o('entry.thaumaturges.second'),
-    "Now they will talk to me. Offered something they value at the trade table (mana beans, skulls, wands, bottles o' "
+    "Now they will talk to you. Offered something they value at the trade table (mana beans, skulls, wands, bottles o' "
     "enchanting, enchanted books) they lay out what they feel it is worth. A finished research note interests them most: "
     "in exchange they share an idea of their own.")
 L[f'research.{NS}.mad_thaumaturges.title'] = o('tc.research_name.MADTHAUMATURGES')
@@ -346,9 +346,9 @@ CLUSTER = ("Feed a cluster crystallized essentia by hand, one at a time: the fir
            "adds one. It holds what it is given; break it and it is lost.")
 P6A = {
  'vis_conductor_focus': (o('tc.research_name.VISCONDUCTOR'), o('tc.research_text.VISCONDUCTOR'), o('entry.visconductor.first'),
-    join(o('entry.visconductor.second'), "Channelled at a destabilized crystal cluster, it draws the cluster's charge into "
-    "itself; what happens when I let go depends on where I point it, and on the upgrade I set in the focal manipulator: "
-    "Dematerialization, once I understand rifts, or the Wisp Launcher, which reels in a wisp and flings it, charged.")),
+    join(o('entry.visconductor.second'), "Channeled at a destabilized crystal cluster, it draws the cluster's charge into "
+    "itself. What happens when you let go depends on where you point it, and on the upgrade you set in the focal manipulator: "
+    "Dematerialization, once you understand rifts, or the Wisp Launcher, which reels in a wisp and flings it, charged.")),
  'destabilized_crystal': (o('tc.research_name.DESTCRYSTAL'), o('tc.research_text.DESTCRYSTAL'), o('entry.destcrystal.first'), CLUSTER),
  'rifts': (o('tc.research_name.RIFTS'), o('tc.research_text.RIFTS'), o('entry.rifts.first'), join(o('entry.rifts.second'),
     "A rift torn from a node grows, lashes out at whatever lives near it, and taints the ground as it closes. The rifts "
@@ -357,14 +357,14 @@ P6A = {
     o('focus.upgrade.dematerialization.text')),
  'vis_condenser': (o('tc.research_name.VISCONDENSER'), o('tc.research_text.VISCONDENSER'), o('entry.viscondenser.first'),
     join(o('entry.viscondenser.second'), "A signal from below sends the whole charge into a Hex of Predictability holding a "
-    "rift within eight blocks.")),
+    "rift within eight blocks. A signal from the side fires a bolt of up to sixteen vis instead. Its harm is the charge plus one, less the signal's strength, never below nothing nor above sixteen.")),
  'hex_of_predictability': (o('tc.research_name.HEXOFPREDICTABILITY'), o('tc.research_text.HEXOFPREDICTABILITY'), o('entry.hex.first'),
     join(o('entry.hex.second'), "Eight ancient stone around a bedrock block, struck with a wand (100 ordo and 100 terra): "
-    "the Hex. A jarred node set on its centre and struck again unseals into a young rift, chained above it. Condensers send "
-    "it essentia; throw one item onto the hex and wait while the runes burn: the rift remakes it, if I know how. Void slag "
+    "the Hex. A jarred node set on its center and struck again unseals into a young rift, chained above it. Condensers send "
+    "it essentia; throw one item onto the hex and wait while the runes burn: the rift remakes it, if you know how. Void slag "
     "keeps it hot; too hot and the rift collapses.<BR>The same ring around a Barrier Stone makes a lesser hex (50 and 50). "
     "It cannot open a rift, but it calms a flux rift hanging above it: no more growth, no more taint when it closes, and it "
-    "will remake things too, for twice the essentia. Keep the rift three blocks or more above the ring, or it eats what I "
+    "will remake things too, for twice the essentia. A rift tamed by a lesser hex never summons the Brightest One. Only a chained rift does. Keep the rift three blocks or more above the ring, or it eats what you "
     "throw.")),
 }
 for key, (title, sub, first, second) in P6A.items():
@@ -415,7 +415,7 @@ P6B2 = {
     join(o('entry.astralmonitor.second'), o('entry.astralmonitor.third'),
          "Throw a Thaumometer onto a Hex of Predictability whose rift holds 128 sensus, 128 vacuos and 64 cognitio. Sneak and "
          "use the monitor to open its slot, which takes a xylographed wand; held in the main hand it reads that player's "
-         "health, mana (with Botania) and runic shielding every half second and shows them as constellation glyphs over its screen.")),
+         "health, mana (with Botania) and runic shielding every half second and shows them as constellation glyphs over its screen. With Neo Vitae it also reads blood, the soul network of the best blood orb the member carries.")),
  'lithographer': (o('tc.research_name.LITHOGRAPHER'), o('tc.research_text.LITHOGRAPHER'), o('entry.lithographer.first'),
     join(o('entry.lithographer.second'),
          "Build it with a wand (100 ignis, 100 ordo, 50 aqua, 100 aer): over the head of a bed set a thaumium block, with a block "
@@ -423,7 +423,7 @@ P6B2 = {
          "thaumium block and strike it with the wand. The Lithographer takes the thaumium block's place. Four Astral Monitors "
          "that are watching someone go in its slots. A redstone signal starts it: it needs a Vis Condenser directly above it, "
          "a destabilized crystal of sensus holding at least 32 above that, and someone asleep in the bed.",
-         "Coagulating Eye Drops (a phial of sensus, 4 perditio, 2 sensus, 2 victus in a crucible) switch the sight off and on again.")),
+         "Coagulating Eye Drops (a phial of sensus, four perditio, two sensus, two victus in a crucible) switch the sight off and on again.")),
 }
 for key, (title, sub, first, second) in P6B2.items():
     L[f'research.{NS}.{key}.title'] = title
@@ -448,7 +448,7 @@ L[f'research.{NS}.rift_gem.title'] = o('tc.research_name.RIFTGEM')
 L[f'research.{NS}.rift_gem.stage_0'] = join(o('tc.research_text.RIFTGEM'), o('entry.riftgem.first'), o('entry.riftgem.second'))
 L[f'research.{NS}.rift_gem.stage_1'] = join(
     o('entry.riftgem.third'), o('entry.riftgem.fourth'),
-    "Here: hold the use key with the gem in your hand and a wand with 10 perditio and 10 aer in your hotbar; every four seconds, "
+    "Hold the use key with the gem in your hand and a wand at your belt holding ten perditio and ten aer; every four seconds, "
     "where no other rift is within sixteen blocks, it opens a rift that lives about ten seconds. Step into it with the gem in your "
     "main hand to enter the Causal Bouillon at the same x and z; step into another rift there to leave, at ten times (or, with the "
     "space deflated, a tenth of) your x and z, to a safe surface. Shift + use cycles the casts. The gem is made by infusion from an "
@@ -457,7 +457,7 @@ L[f'research.{NS}.rift_gem.stage_1'] = join(
 L[f'research.{NS}.terra_cast_gem.title'] = o('tc.research_name.TERRACAST')
 L[f'research.{NS}.terra_cast_gem.stage_0'] = join(o('tc.research_text.TERRACAST'), o('entry.terracast.first'), o('entry.terracast.second'))
 L[f'research.{NS}.terra_cast_gem.stage_1'] = join(
-    "Here: hold the use key on a solid block that holds terra (10 terra and 10 aer from a wand in your hotbar). The block "
+    "Hold the use key on a solid block that holds terra (ten terra and ten aer from a wand at your belt). The block "
     "vanishes without a drop and the gem remembers it and your dimension. The gem is made by infusion from an earth aura core, and "
     "woken by throwing it onto a Hex of Predictability whose rift holds 128 motus, 128 perditio, 128 vitreus, 128 cognitio and 64 auram.")
 
@@ -466,8 +466,8 @@ L[f'entity.{NS}.brightest_one'] = o('entity.ThaumicConcilium.BrightestOne.name')
 L[f'research.{NS}.brightest_one.title'] = o('tc.research_name.BRIGHTESTONE')
 L[f'research.{NS}.brightest_one.stage_0'] = join(o('tc.research_text.BRIGHTESTONE'), o('entry.brightestone.first'))
 L[f'research.{NS}.brightest_one.stage_1'] = join(o('entry.brightestone.second'),
-    "Here: fling a charged wisp (Vis Conductor with the wisp launcher) into a chained rift on a Hex of Predictability. The rift "
-    "turns interdimensional and collapses, and the Brightest One is born from it. It cannot be hurt: every charged wisp that "
+    "A charged wisp (from the Vis Conductor with the wisp launcher), flung into a chained rift on a Hex of Predictability, turns the rift "
+    "interdimensional and collapses it, and the Brightest One is born from it. It cannot be hurt, though every charged wisp that "
     "reaches it changes its aspect and costs it one of its fifteen health.")
 
 # ---------------------------------------------------------------- phase 5a (first cycle): primal arrows (Thaumcraft 4 mechanics, port text)
@@ -495,13 +495,13 @@ L[f'research.{NS}.primal_arrows.stage_0'] = join('Arrows with a crystal heart',
     "A crystal of a primal, set in the head of an ordinary arrow, makes the arrow carry that primal with it. Six kinds are possible, "
     "one for each primal. They fly half as fast again as a plain arrow drawn the same, and any bow or crossbow will take them.")
 L[f'research.{NS}.primal_arrows.stage_1'] = join(
-    "Aer and Ordo arrows strike as magic and pass through armour; Ordo also saps the target's strength for ten seconds, but hits "
+    "Aer and Ordo arrows strike as magic and pass through armor; Ordo also saps the target's strength for ten seconds, but hits "
     "a fifth softer than a plain arrow. Ignis arrows burn, adding five seconds of fire to anything they hit (but never endermen), "
     "and Aqua arrows chill the target to a crawl for ten seconds and will not set it alight.",
     "Terra arrows hit half as hard again, and when a player shot them they knock the target back like an extra level of Punch. "
     "Perditio arrows wither what they hit for five seconds and also hit a fifth softer than a plain arrow.",
-    "Here: eight arrows of one kind are made at an arcane workbench from an arrow in every slot but the middle, which takes an "
-    "essentia crystal of that primal, and cost 8 vis of the primal. Infinity does not make them free. A player's own arrows can be picked up again.")
+    "Eight arrows of one kind are made at an arcane workbench from an arrow in every slot but the middle, which takes an "
+    "essentia crystal of that primal, and cost eight vis of the primal. Infinity does not make them free. A player's own arrows can be picked up again.")
 
 # ---------------------------------------------------------------- phase 5a (second cycle): the Crimson Paladin, Archer and Ranger
 for e, orig in (('crimson_paladin', 'CrimsonPaladin'), ('crimson_archer', 'CrimsonArcher'), ('crimson_ranger', 'CrimsonRanger')):
@@ -525,7 +525,7 @@ L[f'research.{NS}.crimson_annales.stage_0'] = join(o('tc.research_text.CRIMSONAN
 L[f'research.{NS}.crimson_annales.stage_1'] = o('entry.crimsonannales.second')
 L[f'research.{NS}.crimson_pontifex.title'] = o('tc.research_name.CRIMSONPONTIFEX')
 L[f'research.{NS}.crimson_pontifex.stage_0'] = join(o('tc.research_text.CRIMSONPONTIFEX'), o('entry.crimsonpontifex.first'),
-    "Here: with this knowledge, a Crimson Rites thrown into a chained rift is not wasted. The rift swallows it, turns on itself and "
+    "With this knowledge, a Crimson Rites thrown into a chained rift is not wasted. The rift swallows it, turns on itself and "
     "collapses, and a Lesser Crimson Portal that will not stop until it has brought the Pontifex through opens in its place.")
 
 # cycle 4b: the Pontifex's hammer and robe
@@ -544,10 +544,10 @@ L[f'research.{NS}.pontifex_hammer.stage_1'] = "Infused on a Crimson Blade with g
 L[f'research.{NS}.pontifex_robe.title'] = o('tc.research_name.PONTIFEXROBE')
 L[f'research.{NS}.pontifex_robe.stage_0'] = join(o('tc.research_text.PONTIFEXROBE'), o('entry.pontifexrobe.first'))
 L[f'research.{NS}.pontifex_robe.stage_1'] = join(o('entry.pontifexrobe.second'),
-    "Here: each piece is made by throwing a Crimson Robe piece (helm, robe, legs, boots) onto a hex whose chained rift holds the essentia.")
+    "Each piece is made by throwing a Crimson Robe piece (helm, robe, legs, boots) onto a hex whose chained rift holds the essentia.")
 L[f'research.{NS}.crimson_initiation.title'] = o('tc.research_name.CRIMSONINITIATION')
 L[f'research.{NS}.crimson_initiation.stage_0'] = join(o('tc.research_text.CRIMSONINITIATION'), o('entry.crimsonimitiation.first'),
-    "Here: Tainted Magic's crystal dagger is not in this pack; the Cult's own dagger will take its place. In the full vestments, "
+    "Tainted Magic's crystal dagger is not in this pack, and the Cult's own dagger will take its place. In the full vestments, "
     "right-click a Mad Thaumaturge with it and it is made a Crimson Knight, Cleric or Paladin.")
 L[f'{NS}.tooltip.hint.pontifexhammer'] = 'The weapon of the Pontifex: a hammer that drinks life. Its making is set down here...'
 L[f'{NS}.tooltip.hint.pontifexrobe'] = 'The vestments of the Pontifex, and how the Cult came to fear them. The method is set down here...'
@@ -558,7 +558,7 @@ L[f'entity.{NS}.material_peeler'] = o('entity.ThaumicConcilium.MaterialPeeler.na
 L[f'research.{NS}.material_peeler.title'] = o('tc.research_name.MATERIALPEELER')
 L[f'research.{NS}.material_peeler.stage_0'] = join(o('tc.research_text.MATERIALPEELER'), o('entry.materialpeeler.first'))
 L[f'research.{NS}.material_peeler.stage_1'] = join(o('entry.materialpeeler.second'),
-    "Here: throw a Primordial Life into a chained rift above a Hex of Predictability. The rift swallows it, collapses, and leaves a "
+    "Throw a Primordial Life into a chained rift above a Hex of Predictability. The rift swallows it, collapses, and leaves a "
     "Peeler hanging two blocks above the hex. Touching it every second flips you between flesh and ethereal and makes you sick, unless "
     "the Pontifex's robe is what holds you ethereal. While it hangs there, a wand will not tear a new rift from a jarred node on that hex.")
 
@@ -597,7 +597,7 @@ L[f'message.{NS}.raid_champion_took'] = 'The Raid Champion takes the dagger from
 L[f'effect.{NS}.bleed'] = 'Bleed'
 L[f'effect.{NS}.stunned'] = 'Stunned'
 L[f'research.{NS}.crimson_initiation.stage_0'] = join(L[f'research.{NS}.crimson_initiation.stage_0'],
-    "The Cult's own dagger: infused at the centre of the Crimson Rites, with a brain, two tallow, a phial, a bone and a void sword in the ring. "
+    "The Cult's own dagger is infused at the center of the Crimson Rites, with a brain, two tallow, a phial, a bone and a void sword in the ring. "
     "When it, or the bleeding it leaves, kills one of the Cult, a drop of Crimson Blood falls, and that blood is what the Cult's plating "
     "is made of: infuse an iron block with Crimson Blood and gold nuggets.")
 
@@ -619,7 +619,7 @@ L[f'research.{NS}.arcane_levitator.title'] = 'Arcane Levitator'
 L[f'research.{NS}.arcane_levitator.stage_0'] = join('Rising on a breath',
     'A chamber of greatwood and brass that holds a pocket of bound air, fed from a nitor. Anything above it, a dropped item, a beast or yourself, is lifted up the column of air.')
 L[f'research.{NS}.arcane_levitator.stage_1'] = join(
-    'The column is ten blocks tall and ends at the first solid block. Stacking levitators adds ten blocks each. Sneaking settles you gently; redstone on the levitator, or on the block above it, switches it off.')
+    'The column is ten blocks tall and ends at the first solid block. Levitators set one above another add ten blocks for each lifter, up to eight lifters. Sneaking settles you gently. Redstone on the levitator, or on the block above it, switches it off.')
 
 # ---------------------------------------------------------------- phase 8-4: Protobody, Protolimb, Solid Void
 # (before the polishment block below, which reads the Protobody's stage_1). The original's first page opens with a stray capital Pe (an
@@ -685,8 +685,8 @@ L[f'research.{NS}.assistant_seal.title'] = o('tc.research_name.ASSISTANCECORE')
 L[f'research.{NS}.assistant_seal.stage_0'] = o('tc.research_text.ASSISTANCECORE')
 L[f'research.{NS}.assistant_seal.stage_1'] = join(o('entry.assistancecore.first'),
     "In the first filter slots (nine) put blood samples of the creatures you want: the golem then jars only those species. " + clean('entry.assistancecore.second'),
-    "Entropy Upgrade Unlocked: switch on <Hostile creatures too> and the golem will try to put aggressive creatures in the jar as well. " + clean('entry.assistancecore.third').split('Unlocked')[1].strip(),
-    "Order Upgrade Unlocked: switch on <Only weakened prey> and the golem will only put into jars creatures already weak enough to do so. " + clean('entry.assistancecore.fourth').split('Unlocked')[1].strip(),
+    "With the Entropy Upgrade unlocked, switch on <Hostile creatures too> and the golem will try to put aggressive creatures in the jar as well. " + clean('entry.assistancecore.third').split('Unlocked')[1].strip(),
+    "With the Order Upgrade unlocked, switch on <Only weakened prey> and the golem will only put into jars creatures already weak enough to do so. " + clean('entry.assistancecore.fourth').split('Unlocked')[1].strip(),
     "The seal is the golem's point of work, with an area as the Butcher's: the golem must carry an empty warded jar (a Provider seal on a chest of them will do), "
     "hits its quarry until its next blow would finish it, puts the creature in the jar instead and drops the filled jar at its feet. Players, other golems and bosses "
     "are never jarred.")

@@ -19,7 +19,8 @@ LANG = {
         'Cast these as the Witch does her symbols: hold an Ent Twig, be infused, and draw the pictogram. Incarcerous (a thrown shackle, or '
         'orbs of sloth dust), Intrare Polosae (a critical arrow), Ariania Exumai (a bolt against arthropods), Trup Ehsolvi (a bolt against the undead) '
         'and Oculus Madesco (blurs the sight of what you point at). The Overworld infusion strengthens the arrow by your Aversio, the Light '
-        'infusion the bolts by your Lux, and the Infernal infusion turns Incarcerous into a shackle and blinds outright, by your Tenebrae.',
+        'infusion the bolts by your Lux, and the Infernal infusion turns Incarcerous into a shackle and blinds outright, by your Tenebrae. '
+        'Trup Ehsolvi also has a long form, drawn down five, up two, left two and right four, that casts a stronger bolt of the second level.',
     f'{NS}.tooltip.hint.crimsonspells': "Pictograms from the Pontifex's scrolls. They look like instructions for a kind of magic you once practised...",
 }
 # The remake shows a spell by 'witchery.symbology.<path>'.

@@ -10,8 +10,8 @@ for _line in open(_ORIG, encoding='utf-8'):
         _k, _v = _line.split('=', 1)
         _old[_k.strip()] = _v
 
-_HOW_BLOOD = ("Worn, it takes life points from my soul network, five for every hundredth of a vis (four with its alchemical cap), "
-              "a little of every primal at a time. A network that cannot pay takes my own health instead, and at three points of "
+_HOW_BLOOD = ("Worn, it takes life points from your soul network, five for every hundredth of a vis (four with its alchemical cap), "
+              "a little of every primal at a time. A network that cannot pay takes your own health instead, and at three points of "
               "health or fewer, all of it. It holds 50 vis.")
 
 LANG = {
