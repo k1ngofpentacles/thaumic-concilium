@@ -44,7 +44,7 @@ public final class GuardEvents {
     }
 
     private static void force(LivingShieldBlockEvent event, LivingEntity who) {
-        if (event.getOriginalBlock() || !who.isBlocking() || event.getBlockedDamage() <= 0.0F) {
+        if (event.getOriginalBlock() || !who.isBlocking() || event.getBlockedDamage() <= 0.0F || !ShieldFoci.holdsFocusShield(who)) {
             return;
         }
         var source = event.getDamageSource();

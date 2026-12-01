@@ -21,7 +21,9 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -65,6 +67,11 @@ public final class GuardFx {
     private static final float HALO_HALF_W = 10.0F * PX;
     private static final float HALO_HALF_H = 15.0F * PX;
     private static final float PLATE_MID = 1.5F * PX;
+    private static final float PLATE_HALF_W = 6.0F * PX;
+    private static final float PLATE_HALF_H = 11.0F * PX;
+    private static final float FIT_MAX = 1.6F;
+    private static final float FIT_SHARE = 0.6F;
+    private static final Map<BakedModel, float[]> FITS = new java.util.WeakHashMap<>();
     /** The viewer's own shield fills a third of the screen: its halo and shell are this much fainter. */
     private static final float OWN_GAIN = 0.4F;
     // the ward shell: a flattened ellipsoid about the plate's centre (half-axes in px), one more per layer, each a little larger
@@ -98,128 +105,9 @@ public final class GuardFx {
 
     // ------------------------------------------------------------------------------ messages, sparks and crackle
 
-    // PROVISIONAL(S5-look): the bash's look, every number below is for the chief's look round to replace.
-    /** The arm thrust and the shield push last this many ticks from the message. */
-    private static final int BASH_TICKS = 6;
-    /** Entries are dropped this many ticks after the message. */
-    private static final int BASH_KEEP = 10;
-    /** Off arm pitch (radians, negative = forward and up) at the full thrust. */
-    private static final float BASH_ARM_PITCH = -1.5F;
-    /** First person: how far (blocks) the shield is pushed along the view at the full thrust. */
-    private static final float BASH_PUSH = 0.25F;
-    private static final int BASH_ARC_COUNT = 9;
-    private static final double BASH_ARC_RADIUS = 2.5;
-    private static final float BASH_ARC_DEGREES = 90.0F;
-    private static final float BASH_ARC_DEGREES_WIDE = 120.0F;
-    /** Entity id -> game tick of its latest bash. Empty while nobody bashes: the tick and the hooks return at once. */
-    private static final java.util.Map<Integer, Long> BASHES = new java.util.HashMap<>();
-    /** The pose the off arm takes while a bash shows (an enum extension, META-INF/enumextensions.json). */
-    public static final net.neoforged.fml.common.asm.enumextension.EnumProxy<net.minecraft.client.model.HumanoidModel.ArmPose> BASH_POSE =
-            new net.neoforged.fml.common.asm.enumextension.EnumProxy<>(net.minecraft.client.model.HumanoidModel.ArmPose.class,
-                    false, (net.neoforged.neoforge.client.IArmPoseTransformer) GuardFx::bashPose);
-
-    /** PROVISIONAL(S5-look): the bash's arm thrust, shield push and amber arc. */
-    public static void bash(int entityId, boolean wide) {
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level == null) {
-            return;
-        }
-        BASHES.put(entityId, level.getGameTime());
-        if (!(level.getEntity(entityId) instanceof LivingEntity who)) {
-            return;
-        }
-        float degrees = wide ? BASH_ARC_DEGREES_WIDE : BASH_ARC_DEGREES;
-        net.minecraft.core.particles.DustParticleOptions dust = new net.minecraft.core.particles.DustParticleOptions(
-                new org.joml.Vector3f((GuardFxState.WARD_COLOR >> 16 & 255) / 255.0F, (GuardFxState.WARD_COLOR >> 8 & 255) / 255.0F,
-                        (GuardFxState.WARD_COLOR & 255) / 255.0F), 1.0F);
-        Vec3 eye = who.getEyePosition().add(0.0, -0.3, 0.0);
-        for (int i = 0; i < BASH_ARC_COUNT; i++) {
-            float a = (i / (float) (BASH_ARC_COUNT - 1) - 0.5F) * degrees;
-            Vec3 d = Vec3.directionFromRotation(0.0F, who.getYRot() + a);
-            level.addParticle(dust, eye.x + d.x * BASH_ARC_RADIUS, eye.y, eye.z + d.z * BASH_ARC_RADIUS, 0.0, 0.0, 0.0);
-        }
-    }
-
-    /** 1 at the message, 0 when the thrust is over (eased out); 0 when this entity has no bash showing. */
-    private static float bashAmount(int entityId, double now) {
-        Long at = BASHES.get(entityId);
-        if (at == null) {
-            return 0.0F;
-        }
-        float p = (float) ((now - at) / BASH_TICKS);
-        return p < 0.0F || p >= 1.0F ? 0.0F : 1.0F - p * p;
-    }
-
-    private static void bashPose(net.minecraft.client.model.HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
-        if (BASHES.isEmpty()) {
-            return;
-        }
-        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-        float w = bashAmount(entity.getId(), entity.level().getGameTime() + partial);
-        if (w <= 0.0F) {
-            return;
-        }
-        net.minecraft.client.model.geom.ModelPart part = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
-        part.xRot = Mth.lerp(w, part.xRot, BASH_ARM_PITCH);
-        part.yRot = Mth.lerp(w, part.yRot, 0.0F);
-    }
-
-    /** Third person: the off arm takes the bash pose while one shows. */
-    @SubscribeEvent
-    public static void beforePlayer(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre event) {
-        if (BASHES.isEmpty()) {
-            return;
-        }
-        net.minecraft.world.entity.player.Player player = event.getEntity();
-        double now = player.level().getGameTime() + event.getPartialTick();
-        if (bashAmount(player.getId(), now) <= 0.0F) {
-            return;
-        }
-        PlayerModel<?> model = event.getRenderer().getModel();
-        if (player.getMainArm().getOpposite() == HumanoidArm.LEFT) {
-            model.leftArmPose = BASH_POSE.getValue();
-        } else {
-            model.rightArmPose = BASH_POSE.getValue();
-        }
-    }
-
-    /** First person: the off hand's item is pushed forward along the view (the translation stays on the stack for the hand that follows). */
-    @SubscribeEvent
-    public static void bashHand(RenderHandEvent event) {
-        if (BASHES.isEmpty() || event.getHand() != InteractionHand.OFF_HAND) {
-            return;
-        }
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) {
-            return;
-        }
-        float w = bashAmount(player.getId(), player.level().getGameTime() + event.getPartialTick());
-        if (w > 0.0F) {
-            event.getPoseStack().translate(0.0F, 0.0F, -BASH_PUSH * w);
-        }
-    }
-
-    @SubscribeEvent
-    public static void bashTick(ClientTickEvent.Post event) {
-        if (BASHES.isEmpty()) {
-            return;
-        }
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level == null) {
-            BASHES.clear();
-            return;
-        }
-        long now = level.getGameTime();
-        BASHES.values().removeIf(at -> now - at > BASH_KEEP || now < at);
-    }
-
     public static void receive(GuardFxPayload p) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
-            return;
-        }
-        if (p.kind() == GuardFxPayload.BASH) {
-            bash(p.entityId(), p.charges() != 0);   // no guard state to keep
             return;
         }
         GuardFxState.apply(p, level.getGameTime());
@@ -294,7 +182,7 @@ public final class GuardFx {
     }
 
     /** Shards of the broken ward thrown out along {@code dir} (they slow at once: Thaumaturge's shard has friction 0.8). */
-    private static void shards(ClientLevel level, RandomSource random, Vec3 at, Vec3 dir, int count, int color, int minAge, int ageSpread) {
+    static void shards(ClientLevel level, RandomSource random, Vec3 at, Vec3 dir, int count, int color, int minAge, int ageSpread) {
         for (int i = 0; i < count; i++) {
             Vec3 j = jitter(random, 0.2);
             Vec3 v = dir.scale(0.08 + random.nextDouble() * 0.14).add(jitter(random, 0.10));
@@ -322,7 +210,7 @@ public final class GuardFx {
         return new Vec3((random.nextDouble() * 2.0 - 1.0) * by, (random.nextDouble() * 2.0 - 1.0) * by, (random.nextDouble() * 2.0 - 1.0) * by);
     }
 
-    private static boolean ownFirstPerson(Entity e) {
+    static boolean ownFirstPerson(Entity e) {
         Minecraft mc = Minecraft.getInstance();
         return e == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
     }
@@ -339,7 +227,7 @@ public final class GuardFx {
     }
 
     /** Where the off-hand shield is, near enough for a burst (the drawn cues use the real hand transform). */
-    private static Vec3 shieldPoint(LivingEntity e) {
+    static Vec3 shieldPoint(LivingEntity e) {
         boolean offLeft = e.getMainArm() == HumanoidArm.RIGHT;
         if (ownFirstPerson(e)) {
             Vec3 look = e.getLookAngle();
@@ -364,7 +252,7 @@ public final class GuardFx {
     }
 
     /** Moves the pose from the hand's item anchor into the item model's own space, as the item renderer does. */
-    private static void itemSpace(PoseStack pose, ItemStack stack, LivingEntity holder, ItemDisplayContext context, boolean left) {
+    static void itemSpace(PoseStack pose, ItemStack stack, LivingEntity holder, ItemDisplayContext context, boolean left) {
         BakedModel model = Minecraft.getInstance().getItemRenderer().getModel(stack, holder.level(), holder, holder.getId() + context.ordinal());
         ClientHooks.handleCameraTransforms(pose, model, context, left);
         pose.translate(-0.5F, -0.5F, -0.5F);
@@ -374,6 +262,44 @@ public final class GuardFx {
      * The rim halo and the ward shells, in the shield's model space. The shield must already be drawn (not merely batched): the
      * shells do not write depth, and an opaque item flushed after them would paint over the half that lies before its plate.
      */
+    private static void drawShield(PoseStack pose, MultiBufferSource buffers, State s, double t, float gain, ItemStack stack, LivingEntity holder) {
+        float[] fit = fit(stack, holder);
+        pose.pushPose();
+        pose.scale(fit[0], fit[1], 1.0F);
+        drawShield(pose, buffers, s, t, gain);
+        pose.popPose();
+    }
+
+    /**
+     * How much wider and taller than the plain plate (12 x 22 px, which the halo and the shells are sized for) a shield's model
+     * is: Thaumaturge's mirror shield has a frame that reaches past it. Read once per baked model from its quads.
+     */
+    private static float[] fit(ItemStack stack, LivingEntity holder) {
+        BakedModel model = Minecraft.getInstance().getItemRenderer().getModel(stack, holder.level(), holder, holder.getId());
+        return FITS.computeIfAbsent(model, GuardFx::measure);
+    }
+
+    private static float[] measure(BakedModel model) {
+        float maxX = 0.0F;
+        float maxY = 0.0F;
+        RandomSource random = RandomSource.create(42L);
+        for (int d = -1; d < 6; d++) {
+            for (BakedQuad quad : model.getQuads(null, d < 0 ? null : Direction.from3DDataValue(d), random)) {
+                int[] v = quad.getVertices();
+                for (int i = 0, stride = v.length / 4; i < 4; i++) {
+                    if (Float.intBitsToFloat(v[i * stride + 2]) < 0.0F) {
+                        continue;   // the handle, behind the plate
+                    }
+                    maxX = Math.max(maxX, Math.abs(Float.intBitsToFloat(v[i * stride])));
+                    maxY = Math.max(maxY, Math.abs(Float.intBitsToFloat(v[i * stride + 1])));
+                }
+            }
+        }
+        // a frame's furthest points are corner tips: the ward follows them by FIT_SHARE, not all the way
+        return new float[] {1.0F + FIT_SHARE * (Mth.clamp(maxX / PLATE_HALF_W, 1.0F, FIT_MAX) - 1.0F),
+                1.0F + FIT_SHARE * (Mth.clamp(maxY / PLATE_HALF_H, 1.0F, FIT_MAX) - 1.0F)};
+    }
+
     private static void drawShield(PoseStack pose, MultiBufferSource buffers, State s, double t, float gain) {
         Matrix4f m = pose.last().pose();
         int c = GuardFxState.RIPOSTE_COLOR;
@@ -432,10 +358,45 @@ public final class GuardFx {
                 Mth.clamp((int) (alpha * k * 255.0F), 0, 255));
     }
 
-    private static void flushBefore(MultiBufferSource buffers) {
+    static void flushBefore(MultiBufferSource buffers) {
         if (buffers instanceof MultiBufferSource.BufferSource source) {
             source.endBatch();
         }
+    }
+
+    /** The Riposte ward of {@code who}, if one shows, on a shield another class drew: the pose is in the shield's model space. */
+    static void ward(PoseStack pose, MultiBufferSource buffers, LivingEntity who, double t, float gain) {
+        State s = GuardFxState.isEmpty() ? null : GuardFxState.get(who.getId());
+        if (shows(s, t)) {
+            drawShield(pose, buffers, s, t, gain, who.getOffhandItem(), who);
+        }
+    }
+
+    /** One hot ward shell about the shield's plate, {@code k} times the Riposte shell's size (the Bash's thrust flash). */
+    static void burst(PoseStack pose, MultiBufferSource buffers, float k, int color, float alpha, double t) {
+        if (alpha > 0.0F) {
+            shell(buffers.getBuffer(TTRenderTypes.fxAlphaAdditive(WARD)), pose.last().pose(), SHELL_A * k, SHELL_B * k, SHELL_C * k * 1.5F,
+                    (float) (t * 0.05), (float) (t * 0.03), color, alpha, LAYER_FACE_DIM[0]);
+        }
+    }
+
+    /**
+     * The first-person place of an off-hand item, as {@code ItemInHandRenderer.renderArmWithItem} sets it: raised as a blocking
+     * item, or lowered with the swing.
+     */
+    static void handChain(PoseStack pose, int side, float swing, float equip, boolean using) {
+        if (using) {
+            pose.translate(side * 0.56F, -0.52F + equip * -0.6F, -0.72F);
+            return;
+        }
+        pose.translate(side * -0.4F * Mth.sin(Mth.sqrt(swing) * Mth.PI), 0.2F * Mth.sin(Mth.sqrt(swing) * Mth.TWO_PI), -0.2F * Mth.sin(swing * Mth.PI));
+        pose.translate(side * 0.56F, -0.52F + equip * -0.6F, -0.72F);
+        float f = Mth.sin(swing * swing * Mth.PI);
+        pose.mulPose(Axis.YP.rotationDegrees(side * (45.0F + f * -20.0F)));
+        float f1 = Mth.sin(Mth.sqrt(swing) * Mth.PI);
+        pose.mulPose(Axis.ZP.rotationDegrees(side * f1 * -20.0F));
+        pose.mulPose(Axis.XP.rotationDegrees(f1 * -80.0F));
+        pose.mulPose(Axis.YP.rotationDegrees(side * -45.0F));
     }
 
     /** Third person: round the off-hand shield of an armed player, in the hand transform of the game's own held-item layer. */
@@ -447,13 +408,17 @@ public final class GuardFx {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing,
                            float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (GuardFxState.isEmpty()) {
+            if (BashFx.third(this.getParentModel(), pose, buffers, light, player, partialTick)) {
+                return;   // a bash shows: the shield and every ward on it are drawn there
+            }
+            double t = player.level().getGameTime() + partialTick;
+            float cue = BashFx.cue(player, t);
+            if (GuardFxState.isEmpty() && cue <= 0.0F) {
                 return;
             }
             State s = GuardFxState.get(player.getId());
-            double t = player.level().getGameTime() + partialTick;
             ItemStack stack = player.getOffhandItem();
-            if (!shows(s, t) || player.isInvisible() || !stack.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
+            if (!shows(s, t) && cue <= 0.0F || player.isInvisible() || !stack.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
                 return;
             }
             HumanoidArm arm = player.getMainArm().getOpposite();
@@ -465,7 +430,10 @@ public final class GuardFx {
             pose.mulPose(Axis.YP.rotationDegrees(180.0F));
             pose.translate((left ? -1 : 1) / 16.0F, 0.125F, -0.625F);
             itemSpace(pose, stack, player, left ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, left);
-            drawShield(pose, buffers, s, t, 1.0F);
+            if (shows(s, t)) {
+                drawShield(pose, buffers, s, t, 1.0F, stack, player);
+            }
+            BashWave.cold(pose, buffers, cue, t, false);
             pose.popPose();
         }
     }
@@ -478,17 +446,21 @@ public final class GuardFx {
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRenderHand(RenderHandEvent event) {
-        if (GuardFxState.isEmpty() || event.getHand() != InteractionHand.OFF_HAND) {
+        if (event.getHand() != InteractionHand.OFF_HAND) {
             return;
         }
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || player.isInvisible() || player.isScoping() || player.isAutoSpinAttack()) {
             return;
         }
-        State s = GuardFxState.get(player.getId());
         double t = player.level().getGameTime() + event.getPartialTick();
+        float cue = BashFx.cue(player, t);
+        if (GuardFxState.isEmpty() && cue <= 0.0F) {
+            return;
+        }
+        State s = GuardFxState.get(player.getId());
         ItemStack stack = event.getItemStack();
-        if (!shows(s, t) || !stack.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
+        if (!shows(s, t) && cue <= 0.0F || !stack.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
             return;
         }
         boolean using = player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && player.getUsedItemHand() == InteractionHand.OFF_HAND;
@@ -505,23 +477,15 @@ public final class GuardFx {
         ItemDisplayContext context = right ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
         event.setCanceled(true);
         pose.pushPose();
-        if (using) {
-            pose.translate(side * 0.56F, -0.52F + equip * -0.6F, -0.72F);
-        } else {
-            pose.translate(side * -0.4F * Mth.sin(Mth.sqrt(swing) * Mth.PI), 0.2F * Mth.sin(Mth.sqrt(swing) * Mth.TWO_PI), -0.2F * Mth.sin(swing * Mth.PI));
-            pose.translate(side * 0.56F, -0.52F + equip * -0.6F, -0.72F);
-            float f = Mth.sin(swing * swing * Mth.PI);
-            pose.mulPose(Axis.YP.rotationDegrees(side * (45.0F + f * -20.0F)));
-            float f1 = Mth.sin(Mth.sqrt(swing) * Mth.PI);
-            pose.mulPose(Axis.ZP.rotationDegrees(side * f1 * -20.0F));
-            pose.mulPose(Axis.XP.rotationDegrees(f1 * -80.0F));
-            pose.mulPose(Axis.YP.rotationDegrees(side * -45.0F));
-        }
+        handChain(pose, side, swing, equip, using);
         Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, stack, context, !right, pose, buffers,
                 event.getPackedLight());
         flushBefore(buffers);
         itemSpace(pose, stack, player, context, !right);
-        drawShield(pose, buffers, s, t, OWN_GAIN);
+        if (shows(s, t)) {
+            drawShield(pose, buffers, s, t, OWN_GAIN, stack, player);
+        }
+        BashWave.cold(pose, buffers, cue, t, true);
         pose.popPose();
     }
 

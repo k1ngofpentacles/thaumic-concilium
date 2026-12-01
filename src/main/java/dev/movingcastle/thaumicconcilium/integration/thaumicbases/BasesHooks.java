@@ -101,6 +101,21 @@ public final class BasesHooks {
         return BraceletApi.casting().getItem() instanceof CastingBracelet bracelet && bracelet.kind().volley();
     }
 
+    /** The casting bracelet is the one worn in the Curios slot (the same stack instance), not a wand-hand or off-hand one. */
+    public static boolean castingFromCurio(net.minecraft.world.entity.LivingEntity entity) {
+        ItemStack casting = BraceletApi.casting();
+        return !casting.isEmpty() && casting == BraceletApi.curio(entity);
+    }
+
+    /** Pays {@code vis} (whole vis, not centivis) from the bracelet worn in the Curios slot; false (nothing paid) if there is none or it holds too little. */
+    public static boolean drawWornVis(net.minecraft.world.entity.player.Player player, float vis) {
+        ItemStack worn = BraceletApi.curio(player);
+        if (worn.isEmpty() || !(worn.getItem() instanceof com.leclowndu93150.thaumaturge.content.wands.ItemWand wand)) {
+            return false;
+        }
+        return wand.drawVis(worn, player, vis, false, true) && wand.drawVis(worn, player, vis, false, false);
+    }
+
     public static void cancel(ServerPlayer player) {
         BraceletApi.cancel(player);
     }

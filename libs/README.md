@@ -19,3 +19,5 @@ Optional integrations (compiled against, soft-loaded at runtime):
 
 All of them are already in the moving castle pack's `mods` folder: copy them across.
 - Thaumic Bases 0.2.0 (`thaumicbases-0.2.0-neoforge-1.21.1-0.2.0.jar`, from `mods/thaumic-bases/build/libs`: the casting-bracelet API, B2; our MIT sibling mod, optional at run time, soft-loaded through `integration/thaumicbases/`)
+
+- Sable (`sable-neoforge-1.21.1-2.0.6.jar` with `sable-companion-common-1.21.1-1.6.0.jar`, extracted from Sable's jar-in-jar) and Sable Trees (`sabletrees-neoforge-1.21.1-0.7.0.jar`): S5b-3, only `compat/sable/` names them, behind `ModList.isLoaded`.

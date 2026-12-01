@@ -29,6 +29,8 @@ public final class TCNetwork {
         registrar.playToServer(DaggerStabPayload.TYPE, DaggerStabPayload.STREAM_CODEC, DaggerStabPayload::handle);
         registrar.playToServer(BydloSwingPayload.TYPE, BydloSwingPayload.STREAM_CODEC, BydloSwingPayload::handle);
         registrar.playToClient(GuardFxPayload.TYPE, GuardFxPayload.STREAM_CODEC, GuardFxPayload::handle);
+        registrar.playToClient(BashFxPayload.TYPE, BashFxPayload.STREAM_CODEC, BashFxPayload::handle);
+        registrar.playToClient(AegisCoverPayload.TYPE, AegisCoverPayload.STREAM_CODEC, AegisCoverPayload::handle);
         registrar.playToClient(BloodBurstPayload.TYPE, BloodBurstPayload.STREAM_CODEC, BloodBurstPayload::handle);
         registrar.playToClient(TaintBurstPayload.TYPE, TaintBurstPayload.STREAM_CODEC, TaintBurstPayload::handle);
     }

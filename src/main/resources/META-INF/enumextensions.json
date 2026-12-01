@@ -23,8 +23,8 @@
       "name": "THAUMICCONCILIUM_BASH",
       "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
       "parameters": {
-        "class": "dev/movingcastle/thaumicconcilium/client/GuardFx",
-        "field": "BASH_POSE"
+        "class": "dev/movingcastle/thaumicconcilium/client/BashFx",
+        "field": "ARM"
       }
     }
   ]

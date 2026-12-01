@@ -30,6 +30,12 @@ public final class AegisEffect extends AbstractEffectBehavior {
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         if (target.entity().orElse(null) instanceof LivingEntity living) {
             int ticks = Math.round(Math.max(1, ctx.setting("duration")) * SECONDS_PER_STEP * 20 * ctx.state().get(SpellStats.DURATION));
+            // Through an Aura (S5b-10) the caster holds the cover; whoever the Aura picked gets nothing of their own, bar the caster.
+            if (ctx.caster() instanceof net.minecraft.server.level.ServerPlayer caster && living != caster) {
+                if (dev.movingcastle.thaumicconcilium.spell.AegisCover.auraAbove(ctx) != null) {
+                    return;   // the cover buff itself is armed at the cast (AegisCover.onCastDone), once, whoever the Aura picks
+                }
+            }
             living.addEffect(new MobEffectInstance(TCEffects.AEGIS, ticks, 0, false, true, true), ctx.caster());
         }
     }

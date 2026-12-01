@@ -42,6 +42,9 @@ w(f'data/{NS}/tags/thaumaturge/spell_part/guard_castable.json', {'replace': Fals
     f'{T}:self', f'{T}:aura', f'{T}:cloud', f'{T}:touch', f'{T}:wall', f'{NS}:riposte', f'{NS}:bash']})
 # Marks our shield parts, for tooltips and research text (it is not the gate any more).
 w(f'data/{NS}/tags/thaumaturge/spell_part/shield_foci.json', {'replace': False, 'values': [f'{NS}:riposte', f'{NS}:aegis', f'{NS}:bash']})
+# S5b-8: the shields the shield foci work with (every host ThaumicShieldItem; packs can extend the tag).
+w(f'data/{NS}/tags/item/shield_foci_shields.json', {'replace': False, 'values': [
+    'thaumaturge:thaumium_shield', 'thaumaturge:void_shield', 'thaumaturge:mirror_shield']})
 
 # ---------------------------------------------------------------- research
 # Free cells beside the bracelet fan (casting_bracelets is at 5,1; scribing_focus at 3,2). Bash (later) takes 4,0.
@@ -122,11 +125,12 @@ def riposte_icon():
 
 
 def bash_icon():
-    """32 x 32, white: a heater shield's outline with a solid boss and a chevron pointing up (forward) over it."""
-    outer, inner = heater(16.0, 4.0, 22.0, 26.0), heater(16.0, 4.0, 22.0, 26.0, 2.6)
-    boss = lambda x, y: (x - 16.0) ** 2 + (y - 18.0) ** 2 <= 3.2 ** 2
-    left, right = segment(9.0, 14.0, 16.0, 7.5, 2.6), segment(23.0, 14.0, 16.0, 7.5, 2.6)
-    return raster(32, 32, lambda x, y: boss(x, y) or left(x, y) or right(x, y) or (outer(x, y) and not inner(x, y)))
+    """32 x 32, white: a heater shield's outline with a solid boss, driven to the right: three impact strokes fan out from
+    its leading edge (the shove). The same shield as the riposte icon's, so the two read as a pair."""
+    outer, inner = heater(11.0, 5.0, 19.0, 25.0), heater(11.0, 5.0, 19.0, 25.0, 2.6)
+    boss = lambda x, y: (x - 11.0) ** 2 + (y - 14.5) ** 2 <= 3.0 ** 2
+    rays = (segment(24.0, 9.5, 29.5, 4.5, 2.8), segment(25.0, 15.5, 30.5, 15.5, 2.8), segment(24.0, 21.5, 29.5, 26.5, 2.8))
+    return raster(32, 32, lambda x, y: boss(x, y) or any(r(x, y) for r in rays) or (outer(x, y) and not inner(x, y)))
 
 
 def aegis_shape(cx, cy, k):

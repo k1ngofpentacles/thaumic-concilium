@@ -55,6 +55,16 @@ public final class ThaumicBasesCompat {
         return BASES ? BasesHooks.casting() : ItemStack.EMPTY;
     }
 
+    /** Whether the cast running on this thread comes from the bracelet worn in the Curios slot; false without Thaumic Bases. */
+    public static boolean castingFromCurio(net.minecraft.world.entity.LivingEntity entity) {
+        return BASES && BasesHooks.castingFromCurio(entity);
+    }
+
+    /** Pays whole vis from the bracelet worn in the Curios slot (Aegis cover); false when none is worn, too little vis, or no Thaumic Bases. */
+    public static boolean drawWornVis(net.minecraft.world.entity.player.Player player, float vis) {
+        return BASES && BasesHooks.drawWornVis(player, vis);
+    }
+
     /** Stops a keyed (held) bracelet channel. */
     public static void cancel(ServerPlayer player) {
         if (BASES) {

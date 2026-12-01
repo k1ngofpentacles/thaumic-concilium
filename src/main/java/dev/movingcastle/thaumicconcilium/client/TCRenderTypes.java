@@ -67,7 +67,8 @@ public final class TCRenderTypes extends RenderType {
 
     /**
      * The noise texture, repeating on both axes (the original set GL_REPEAT), and the shader's {@code Time} uniform set to the
-     * camera entity's tick count (the original's int ticksExisted) each time the type is set up.
+     * camera entity's tick count plus the partial tick each time the type is set up. A deliberate deviation (user, 2026-11-30,
+     * "Smooth it"): the original passed its int ticksExisted, so its shimmer stepped twenty times a second.
      */
     private static final class NoiseTextureShard extends RenderStateShard.TextureStateShard {
         NoiseTextureShard() {
@@ -84,13 +85,17 @@ public final class TCRenderTypes extends RenderType {
             RenderSystem.texParameter(3553, 10243, 10497);
             if (distortionShader != null) {
                 net.minecraft.world.entity.Entity cam = mc.getCameraEntity();
-                distortionShader.safeGetUniform("Time").set((float) (cam == null ? 0 : cam.tickCount));
+                distortionShader.safeGetUniform("Time").set(cam == null ? 0.0F : cam.tickCount + mc.getTimer().getGameTimeDeltaPartialTick(false));
             }
         }
     }
 
+    /**
+     * The original's state for the field: plain alpha blending, no culling, no depth write, the six faces in the order they
+     * are written (not sorted by distance: the original drew its model's quads in a fixed order).
+     */
     public static final RenderType DISTORTION = RenderType.create("tc_distortion", DefaultVertexFormat.POSITION_TEX,
-            VertexFormat.Mode.QUADS, 1536, false, true,
+            VertexFormat.Mode.QUADS, 1536, false, false,
             RenderType.CompositeState.builder()
                     .setShaderState(new RenderStateShard.ShaderStateShard(() -> distortionShader))
                     .setTextureState(new NoiseTextureShard())

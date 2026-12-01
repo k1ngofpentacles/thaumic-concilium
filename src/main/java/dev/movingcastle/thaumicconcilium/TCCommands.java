@@ -148,9 +148,45 @@ public final class TCCommands {
                                 .then(Commands.literal("burst").executes(TCCommands::fxBurst))
                                 .then(Commands.literal("distortion").executes(TCCommands::fxDistortion))
                                 .then(Commands.literal("bash").executes(c -> fxBash(c, false))
-                                        .then(Commands.literal("wide").executes(c -> fxBash(c, true))))
+                                        .then(Commands.literal("wide").executes(c -> fxBash(c, true)))
+                                        .then(Commands.literal("cancel").executes(c -> {
+                                            int r = fxBash(c, false);
+                                            dev.movingcastle.thaumicconcilium.spell.BashDash.qaCancelAt(c.getSource().getPlayerOrException(), 2L);
+                                            return r;
+                                        })))
+                                .then(Commands.literal("aegis_cover")
+                                        .then(Commands.argument("k", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 40))
+                                                .executes(c -> fxAegisCover(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "k"), 100.0F, 200.0F, true))
+                                                .then(Commands.argument("meter", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.0F, 4000.0F))
+                                                        .then(Commands.argument("max", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(1.0F, 4000.0F))
+                                                                .executes(c -> fxAegisCover(c, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "k"),
+                                                                        com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "meter"),
+                                                                        com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "max"), true))
+                                                                .then(Commands.literal("raised").executes(c -> fxAegisCover(c,
+                                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "k"),
+                                                                        com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "meter"),
+                                                                        com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "max"), true)))
+                                                                .then(Commands.literal("lowered").executes(c -> fxAegisCover(c,
+                                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "k"),
+                                                                        com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "meter"),
+                                                                        com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "max"), false)))))))
                                 .then(Commands.literal("wrath").executes(c -> fxWrath(c, false))
                                         .then(Commands.literal("burnout").executes(c -> fxWrath(c, true)))))));
+    }
+
+    /** Look scaffolding: Aegis cover's two messages (the cover starts, then one tanked hit, count k) to this player, with no cast. */
+    /** QA look scaffold: cover (lifetime 6 x max, as a real cast), one meter message, one tank message; no real cover record. */
+    private static int fxAegisCover(CommandContext<CommandSourceStack> ctx, int k, float meter, float max, boolean raised)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        long now = player.level().getGameTime();
+        float m = Math.min(meter, max);
+        dev.movingcastle.thaumicconcilium.spell.GuardSync.aegisCover(player, true, 6.0F, now + (long) (6.0F * max));
+        dev.movingcastle.thaumicconcilium.spell.GuardSync.aegisMeter(player, raised, m, max, now, raised ? 0L : now + 100L);
+        dev.movingcastle.thaumicconcilium.spell.GuardSync.aegisTank(player, player, k,
+                dev.movingcastle.thaumicconcilium.spell.AegisCover.costOf(k + 1), now + dev.movingcastle.thaumicconcilium.spell.AegisCover.RESET_TICKS);
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: aegis cover k=" + k), false);
+        return 1;
     }
 
     private static int fxArc(CommandContext<CommandSourceStack> ctx, float height, int life) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -195,10 +231,10 @@ public final class TCCommands {
         return 1;
     }
 
-    /** Plays the bash look (PROVISIONAL(S5-look)) on the caller without a cast: to tracking players and self. */
+    /** Plays a real bash on the caller without a cast (an empty continuation: shoves and cone, no spell, no price, no fall). */
     private static int fxBash(CommandContext<CommandSourceStack> ctx, boolean wide) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        dev.movingcastle.thaumicconcilium.spell.GuardSync.bash(player, wide);
+        dev.movingcastle.thaumicconcilium.spell.BashDash.start(player, null, wide, dev.movingcastle.thaumicconcilium.spell.delivery.BashDelivery.BASE_REACH);
         ctx.getSource().sendSuccess(() -> Component.literal("QA: bash look" + (wide ? " (wide)" : "")), false);
         return 1;
     }

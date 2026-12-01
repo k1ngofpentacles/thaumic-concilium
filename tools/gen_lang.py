@@ -189,6 +189,9 @@ L[f'message.{NS}.bracelet_drum_undirected'] = "You cannot aim while drumming"
 L[f'message.{NS}.bracelet_shield_busy'] = 'You cannot aim past your shield'
 L[f'message.{NS}.riposte_needs_shield'] = 'Riposte needs a shield in your off hand'
 L[f'message.{NS}.bash_needs_shield'] = 'Bash needs your shield raised'
+L[f'message.{NS}.shield_focus_needs_worn_bracelet'] = 'Shield foci cast only from a bracelet worn on the wrist'
+L[f'message.{NS}.shield_focus_needs_thaumic_shield'] = 'Shield foci need a thaumium shield in your off hand'
+L[f'message.{NS}.bash_lethal_fall'] = 'The fall would kill you before the shove lands'
 L[f'key.categories.{NS}'] ='Thaumic Concilium'
 HOW = ("Worn on the wrist, it leaves both hands free: press the cast key (V unless I change it) to cast, hold it to "
        "channel or charge, and use the change-focus key with no wand in hand to choose its focus. Its casts cost two "
@@ -231,23 +234,28 @@ SHIELD_RESEARCH = {
     "A mine for the man who carries a shield: the spell is paid at once and waits in the shield. The next blow the shield stops, "
     "if I raised it only an instant before, is answered on the one who struck it at half again its strength, and the shield "
     "pays a little more for the privilege.",
-    "Build it in the focal manipulator as Riposte, then the effects: it arms the caster, so it needs a shield in the off hand "
-    "to cast. The window sets how long it waits, five to twenty seconds, then the vis is lost. A melee attacker is always "
+    "Build it in the focal manipulator as Riposte, then the effects: it arms the caster, so it needs a thaumium shield (or one of its line) in the off "
+    "hand to cast. The window sets how long it waits, five to twenty seconds, then the vis is lost. A melee attacker is always "
     "reached; an archer only within eight blocks. One answer for each raise of the shield, and a terrasteel bracelet's volley "
-    "of ten leaves ten answers waiting."),
+    "of ten leaves ten answers waiting. It casts only from a bracelet worn on the wrist."),
  'aegis_focus': ('Aegis', 'A ward that wants a shield',
     "The runes of a shield, made to answer for a while: with the shield raised, blows from the side and from behind count as "
     "blocked, and so does magic.",
-    "As an effect, on myself or through an Aura on those around me (they need their own raised shields). Each blow it forces "
-    "wears the shield twice over. It never stops a fall, fire, drowning, hunger or the void, and it does nothing with the "
-    "shield lowered."),
+    "As an effect on myself, each blow it forces wears the shield twice over. Through an Aura it is cover instead: I cast it with my "
+    "shield raised, and while I hold the shield up I take the hits meant for nearby players and my own pets. Its strength drains "
+    "while the shield is raised and slowly returns after I lower it; spent, it casts no more until it has returned. Each hit costs "
+    "more shield and vis than the last, and the count "
+    "resets after five seconds without one. It never stops a fall, fire, drowning, hunger or the void, and it does nothing with the "
+    "shield lowered. It needs a thaumium shield (or one of its line) in the off hand, and casts only from a bracelet worn on the wrist."),
  'bash_focus': ('Bash', 'A shield is a door, and a door can be slammed',
     "Riposte waits for the blow; this answers before it comes. With the shield up, I throw my weight behind it and the spell "
-    "rides the shove into whatever stands within three paces before me.",
+    "rides the shove: I lunge three paces ahead, and whatever I pass is thrown aside.",
     "Build it in the focal manipulator as Bash, then the effects. It casts only while the shield is raised in the off hand, and a "
-    "worn bracelet allows it behind the guard. Up to eight creatures in a quarter circle before me are thrown back hard and take "
-    "the spell once each; Widen reaches further. The shield drops, cannot be raised again for a breath and a half, and wears "
-    "twice as for a blow. A terrasteel bracelet throws its weight wider: a third of the circle."),
+    "worn bracelet allows it behind the guard. I dash about three blocks, shoving what I pass, and at the end of the lunge a "
+    "quarter circle before me is thrown back hard. Up to eight creatures in all take the spell once each; Widen reaches the "
+    "end blow further. The shield drops and stays down, I cannot cast again for five seconds, and it loses 1 durability "
+    "for each creature it strikes. I cannot lunge from a fall that would kill me: it costs half the fall, and the fall ends. A terrasteel bracelet "
+    "throws its weight wider: a third of the circle. It needs a thaumium shield (or one of its line) in the off hand, and casts only from a bracelet worn on the wrist."),
 }
 for key, (title, sub, first, second) in SHIELD_RESEARCH.items():
     L[f'research.{NS}.{key}.title'] = title
@@ -256,10 +264,14 @@ for key, (title, sub, first, second) in SHIELD_RESEARCH.items():
 L[f'spell.{NS}.riposte.name'] = 'Riposte'
 L[f'spell.{NS}.riposte.desc'] = 'Arms the spell in your shield. The next hit it blocks, just after you raise it, answers on the attacker at half again the power.'
 L[f'spell.{NS}.bash.name'] = 'Bash'
-L[f'spell.{NS}.bash.desc'] = ('With the shield raised, shoves everything in a short cone before you and casts the spell on each one. '
-                              'The shield drops for a moment and wears.')
+L[f'spell.{NS}.bash.desc'] = ('With the shield raised, dashes about three blocks, shoving what it passes, then shoves everything in a '
+                              'short cone at the end and casts the spell on each one. The shield stays down and loses 1 durability for each creature struck, and five '
+                              'seconds pass before the next cast.')
 L[f'spell.{NS}.aegis.name'] = 'Aegis'
-L[f'spell.{NS}.aegis.desc'] = 'While their shield is raised, hits from any side and magic count as blocked, at double shield wear.'
+L[f'spell.{NS}.aegis.desc'] = ('While their shield is raised, hits from any side and magic count as blocked, at double shield wear. Through an Aura, cast with your shield raised, it '
+                                    'covers nearby players and your pets while you hold the shield up; its strength drains while raised and slowly returns after you lower it.')
+L[f'message.{NS}.aegis_cover_needs_raised'] = "Raise your shield to cast Aegis's cover"
+L[f'message.{NS}.aegis_spent'] = 'Aegis is spent'
 L[f'spell.{NS}.setting.window'] = 'Window'
 L[f'spell.{NS}.setting.duration'] = 'Duration'
 for part in ('riposte', 'aegis'):

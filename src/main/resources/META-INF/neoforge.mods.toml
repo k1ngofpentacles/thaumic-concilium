@@ -135,3 +135,18 @@ config = "thaumicconcilium.mixins.json"
 # Applied only when witchery is loaded (WitcheryMixinPlugin); optional, nothing breaks if the target changes.
 [[mixins]]
 config = "thaumicconcilium.witchery.mixins.json"
+
+# Bash meets Sable (S5b-3): the dash shoves sublevels and fells natural trees. Every class reference is in compat/sable, behind ModList.isLoaded.
+[[dependencies.thaumicconcilium]]
+    modId="sable"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.thaumicconcilium]]
+    modId="sabletrees"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

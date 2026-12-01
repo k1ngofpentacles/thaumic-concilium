@@ -162,7 +162,7 @@ public final class Riposte {
             GuardSync.disarmed(player);
             return;
         }
-        if (!event.getBlocked()) {
+        if (!event.getBlocked() || !ShieldFoci.holdsFocusShield(player)) {
             return;
         }
         int raised = player.getTicksUsingItem();
@@ -217,11 +217,30 @@ public final class Riposte {
     /** Riposte needs a shield in the off hand: refused before any vis is paid. */
     @SubscribeEvent
     public static void onCast(SpellCastEvent.Pre event) {
-        if (SpellTrees.contains(event.spell(), SpellTrees.part("riposte"))
-                && !(event.caster() instanceof ServerPlayer p && ShieldFoci.holdsShield(p))) {
+        boolean riposte = SpellTrees.contains(event.spell(), SpellTrees.part("riposte"));
+        if ((riposte || SpellTrees.contains(event.spell(), SpellTrees.part("aegis"))) && !ShieldFoci.castFromWornBracelet(event.caster())) {
             event.setCanceled(true);
             if (event.caster() instanceof ServerPlayer player) {
-                player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("message.thaumicconcilium.riposte_needs_shield")
+                player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("message.thaumicconcilium.shield_focus_needs_worn_bracelet")
+                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC)));
+            }
+            return;
+        }
+        boolean aegis = !riposte && SpellTrees.contains(event.spell(), SpellTrees.part("aegis"));
+        if (riposte
+                && !(event.caster() instanceof ServerPlayer p && ShieldFoci.holdsFocusShield(p))) {
+            event.setCanceled(true);
+            if (event.caster() instanceof ServerPlayer player) {
+                String key = ShieldFoci.holdsPlainShield(player) ? "message.thaumicconcilium.shield_focus_needs_thaumic_shield"
+                        : "message.thaumicconcilium.riposte_needs_shield";
+                player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable(key)
+                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC)));
+            }
+        } else if (aegis && !ShieldFoci.holdsFocusShield(event.caster())) {
+            // S5b-9: Aegis needs a thaumic shield in the off hand; no shield and a plain shield are both refused
+            event.setCanceled(true);
+            if (event.caster() instanceof ServerPlayer player) {
+                player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("message.thaumicconcilium.shield_focus_needs_thaumic_shield")
                         .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC)));
             }
         }
