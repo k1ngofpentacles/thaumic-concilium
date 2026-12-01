@@ -33,6 +33,7 @@ public final class TCClient {
     public static void itemExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new MillClientExtensions(), TCItems.SHARD_MILL.get(), TCItems.SILVERWOOD_SHARD_MILL.get());
         event.registerItem(new AstralMonitorRenderer.Extensions(), TCItems.ASTRAL_MONITOR.get());
+        event.registerItem(new DrumPose.Extensions(), TCItems.THAUMATURGE_DRUM.get(), TCItems.WARPED_DRUM.get()); // lq-3
         event.registerItem(new PontifexClient.Extensions(), PontifexClient.pieces());
         event.registerItem(new GildedHelmModel.Extensions(), TCItems.GILDED_CRIMSON_HELM.get());
         event.registerItem(new GemRenderer.Extensions(), TCItems.INERT_RIFT_GEM.get(), TCItems.RIFT_GEM.get(),

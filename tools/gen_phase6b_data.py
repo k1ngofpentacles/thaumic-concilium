@@ -122,8 +122,9 @@ def gen(name, tex=None):
 gen('coagulating_eye_drops'); gen('polishment_device')
 w(f'assets/{NS}/models/item/quicksilver_elemental_spawn_egg.json', {'parent': 'minecraft:item/template_spawn_egg'})
 DRUM_DISPLAY = {  # the OBJ is 1 x 2 x 1 blocks; tuned in the render harness (phase6b.json)
-    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.3, 0.3, 0.3]},
-    'thirdperson_lefthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.3, 0.3, 0.3]},
+    # lq-3: the hand frame has y = forearm front, z = up the arm; the hold arm is raised 35 degrees, so x 55 stands the skin up (r2)
+    'thirdperson_righthand': {'rotation': [55, 0, 0], 'translation': [-3, 1.5, 0], 'scale': [0.3, 0.3, 0.3]},
+    'thirdperson_lefthand': {'rotation': [55, 0, 0], 'translation': [3, 1.5, 0], 'scale': [0.3, 0.3, 0.3]},
     'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [1, -1, 0], 'scale': [0.3, 0.3, 0.3]},
     'firstperson_lefthand': {'rotation': [0, 45, 0], 'translation': [1, -1, 0], 'scale': [0.3, 0.3, 0.3]},
     'gui': {'rotation': [30, 225, 0], 'translation': [0, -4, 0], 'scale': [0.35, 0.35, 0.35]},

@@ -26,6 +26,15 @@
         "class": "dev/movingcastle/thaumicconcilium/client/BashFx",
         "field": "ARM"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THAUMICCONCILIUM_DRUM",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/movingcastle/thaumicconcilium/client/DrumPose",
+        "field": "HOLD"
+      }
     }
   ]
 }

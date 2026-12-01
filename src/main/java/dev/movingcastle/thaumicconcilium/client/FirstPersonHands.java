@@ -71,13 +71,13 @@ public final class FirstPersonHands {
     static float IDLE_ROLL = 0.0F;
 
     private static final int FULL_BRIGHT = 0xF000F0;
-    /** The drum's beat length in ticks, and the tick of the beat on which the hand first lands on the skin (e reaches 1). */
-    private static final int DRUM_BEAT_TICKS = 8;
-    private static final int DRUM_CONTACT_TICK = 2;
+    /** The beat length and contact tick are {@link DrumBeat}'s, shared with the third-person pose. */
+    private static final int DRUM_BEAT_TICKS = DrumBeat.DRUM_BEAT_TICKS;
+    private static final int DRUM_CONTACT_TICK = DrumBeat.DRUM_CONTACT_TICK;
 
     /** True on the use tick on which the striking hand lands on the skin (read-only; for test harnesses). */
     public static boolean drumContactAt(int useTicks) {
-        return useTicks >= 0 && useTicks % DRUM_BEAT_TICKS == DRUM_CONTACT_TICK;
+        return DrumBeat.drumContactAt(useTicks);
     }
 
     private FirstPersonHands() {
