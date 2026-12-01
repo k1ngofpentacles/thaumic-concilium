@@ -760,6 +760,6 @@ Needs in-game testing: nothing new beyond the bracelets QA checks (they now use 
 - Quicksilver Reactor reach 8.
 - QA commands: `qa fx arc <height> <life>`, `qa fx taint`, `qa fx burst`; harness scene `concilium_s3_fx.json`.
 - Tests: `PhaseS3Tests` (batch `concilium_s3`, 11). `conductor_kills_a_peeler` is probabilistic (about 1 in 1000 places no taint block).
-- Not in this version: the creatures on the construct page (waits on Castle Lib).
+- Quicksilver Crucible picture page: built (S4 bump), stage 0 construct with a Castle Lib creature cell (`entity:` above `thaumaturge:crucible`); castlelib required (>= 0.1.1).
 
 Needs in-game testing: QA check `polished_infusion` (book pages); arcs and bursts by look.

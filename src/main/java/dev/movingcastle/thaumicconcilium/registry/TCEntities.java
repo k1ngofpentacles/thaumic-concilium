@@ -46,6 +46,15 @@ public final class TCEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.UpcomingHole>> UPCOMING_HOLE = ENTITY_TYPES.register("upcoming_hole",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.UpcomingHole>of(dev.movingcastle.thaumicconcilium.entity.UpcomingHole::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(1).noSave().build("upcoming_hole"));
+    /** S4: the Ira sigil of Wrath Attraction (cosmetic, lives 25 ticks, no lang name). */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.WrathEffect>> WRATH_EFFECT = ENTITY_TYPES.register("wrath_effect",
+            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.WrathEffect>of(dev.movingcastle.thaumicconcilium.entity.WrathEffect::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F).clientTrackingRange(4).updateInterval(1).build("wrath_effect"));
+
+    /** S4: the Alchemist's Spree field (cosmetic, follows its channelling owner, no lang name). */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.DistortionEffect>> DISTORTION_EFFECT = ENTITY_TYPES.register("distortion_effect",
+            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.DistortionEffect>of(dev.movingcastle.thaumicconcilium.entity.DistortionEffect::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F).clientTrackingRange(4).updateInterval(1).build("distortion_effect"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher>> CRIMSON_ARCHER = ENTITY_TYPES.register("crimson_archer",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher::new, MobCategory.MONSTER)

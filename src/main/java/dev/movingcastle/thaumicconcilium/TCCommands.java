@@ -145,7 +145,10 @@ public final class TCCommands {
                                                                 com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "height"),
                                                                 com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "life"))))))
                                 .then(Commands.literal("taint").executes(TCCommands::fxTaint))
-                                .then(Commands.literal("burst").executes(TCCommands::fxBurst)))));
+                                .then(Commands.literal("burst").executes(TCCommands::fxBurst))
+                                .then(Commands.literal("distortion").executes(TCCommands::fxDistortion))
+                                .then(Commands.literal("wrath").executes(c -> fxWrath(c, false))
+                                        .then(Commands.literal("burnout").executes(c -> fxWrath(c, true)))))));
     }
 
     private static int fxArc(CommandContext<CommandSourceStack> ctx, float height, int life) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -176,6 +179,27 @@ public final class TCCommands {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         dev.movingcastle.thaumicconcilium.spell.Taint.taintsplosion(player.serverLevel(), fxAhead(player, 3.0, false));
         ctx.getSource().sendSuccess(() -> Component.literal("QA: taint burst"), false);
+        return 1;
+    }
+
+    private static int fxDistortion(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        var field = dev.movingcastle.thaumicconcilium.registry.TCEntities.DISTORTION_EFFECT.get().create(player.serverLevel());
+        field.setPos(player.getX(), player.getY(), player.getZ());
+        field.setOwner(player.getUUID());
+        field.showTicks = 100;
+        player.serverLevel().addFreshEntity(field);
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: distortion field (100 ticks)"), false);
+        return 1;
+    }
+
+    private static int fxWrath(CommandContext<CommandSourceStack> ctx, boolean burnout) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        var sigil = dev.movingcastle.thaumicconcilium.registry.TCEntities.WRATH_EFFECT.get().create(player.serverLevel());
+        sigil.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
+        sigil.setBurnout(burnout);
+        player.serverLevel().addFreshEntity(sigil);
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: wrath sigil" + (burnout ? " (burnout)" : "")), false);
         return 1;
     }
 

@@ -19,6 +19,15 @@
           "amount": 1
         }
       ],
+      "construct": {
+        "x_size": 1,
+        "y_size": 2,
+        "z_size": 1,
+        "cells": [
+          "entity:thaumicconcilium:quicksilver_elemental",
+          "thaumaturge:crucible"
+        ]
+      },
       "warp": 3
     },
     {

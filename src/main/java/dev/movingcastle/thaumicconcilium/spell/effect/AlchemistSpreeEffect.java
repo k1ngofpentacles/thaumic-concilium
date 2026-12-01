@@ -8,7 +8,9 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityEldritchOrb;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.movingcastle.thaumicconcilium.entity.DistortionEffect;
 import dev.movingcastle.thaumicconcilium.entity.FlurryShot;
+import dev.movingcastle.thaumicconcilium.registry.TCEntities;
 import dev.movingcastle.thaumicconcilium.registry.TCSounds;
 import dev.movingcastle.thaumicconcilium.entity.ClearWaterBottle;
 import dev.movingcastle.thaumicconcilium.entity.ThickTaintBottle;
@@ -94,6 +96,15 @@ public final class AlchemistSpreeEffect extends AbstractEffectBehavior {
         }
         level.sendParticles(ParticleTypes.EFFECT, anchor.getX(), anchor.getY(0.5), anchor.getZ(), 3, this.reachXz * 0.4, 0.5, this.reachXz * 0.4, 0.0);
 
+        if (anchor == caster && caster instanceof net.minecraft.world.entity.player.Player
+                && level.getEntitiesOfClass(DistortionEffect.class, caster.getBoundingBox().inflate(2.0)).isEmpty()) {
+            DistortionEffect field = TCEntities.DISTORTION_EFFECT.get().create(level);
+            if (field != null) {
+                field.setOwner(caster.getUUID());
+                field.setPos(caster.getX(), caster.getY(), caster.getZ());
+                level.addFreshEntity(field);
+            }
+        }
         for (Projectile p : level.getEntitiesOfClass(Projectile.class, area, Entity::isAlive)) {
             if (p instanceof Snowball) {
                 p.discard();

@@ -80,12 +80,20 @@ public final class TCClient {
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/entity/cultist.png");
 
     @SubscribeEvent
+    public static void shaders(net.neoforged.neoforge.client.event.RegisterShadersEvent event) throws java.io.IOException {
+        event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), ThaumicConcilium.id("distortion"),
+                com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX), shader -> TCRenderTypes.distortionShader = shader);
+    }
+
+    @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(TCEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);
         event.registerEntityRenderer(TCEntities.CRIMSON_PALADIN.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
         event.registerEntityRenderer(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.client.mob.SamuraiRenderer::new);
         event.registerEntityRenderer(TCEntities.DISSOLVED.get(), dev.movingcastle.thaumicconcilium.client.mob.DissolvedRenderer::new);
         event.registerEntityRenderer(TCEntities.UPCOMING_HOLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(TCEntities.WRATH_EFFECT.get(), WrathEffectRenderer::new);
+        event.registerEntityRenderer(TCEntities.DISTORTION_EFFECT.get(), DistortionEffectRenderer::new);
         event.registerEntityRenderer(TCEntities.CRIMSON_ARCHER.get(), ctx -> new CrimsonCultistRenderer<>(ctx, HOST_CULTIST_SKIN,
                 CrimsonOverlayLayer.ARCHER, ThaumicConcilium.id("textures/entity/overlay/crimson_archer.png")));
         // 0.16.0: the Ranger and Archer take the host cultist skin by reference; their armour comes from data (crimson_outfits).

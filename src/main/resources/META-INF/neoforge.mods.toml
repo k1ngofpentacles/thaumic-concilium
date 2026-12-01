@@ -39,6 +39,15 @@ versionRange = "[1.1.1,1.2)"
 ordering = "AFTER"
 side = "BOTH"
 
+# S4: the Quicksilver Crucible page shows the elemental in an `entity:` construct cell, which only Castle Lib's hook can draw
+# (without it that cell crashes the host book). Data only; no compile dependency.
+[[dependencies.thaumicconcilium]]
+modId = "castlelib"
+type = "required"
+versionRange = "[0.1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[dependencies.thaumicconcilium]]
 modId = "curios"
 type = "required"

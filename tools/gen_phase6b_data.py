@@ -62,13 +62,14 @@ w(f'data/{NS}/recipe/crucible/coagulating_eye_drops.json', {
 
 # ---------------------------------------------------------------- research
 CAT = f'{NS}:concilium'
-def entry(name, col, row, icon, parents, notes, recipes=(), warp=0, meta=None, complexity=2, stages=2, autounlock=False):
+def entry(name, col, row, icon, parents, notes, recipes=(), warp=0, meta=None, complexity=2, stages=2, autounlock=False, constructs=None):
     st = []
     for i in range(stages):
         s = {'text': f'research.{NS}.{name}.stage_{i}'}
         if i == 0 and not autounlock:
             s['required_knowledge'] = [{'type': 'theory', 'category': CAT, 'amount': 1}]
         st.append(s)
+    for i, c in (constructs or {}).items(): st[i]['construct'] = c
     if warp: st[0]['warp'] = warp
     if recipes: st[-1]['recipes'] = list(recipes)
     obj = {'category': CAT, 'name': f'research.{NS}.{name}.title', 'parents': list(parents), 'column': col, 'row': row,
@@ -94,7 +95,10 @@ entry('xylography', -2, -3, f'{T}:wand', [CAT], [('instrumentum', 1), ('cognitio
 # QUICKSILVERCRUCIBLE (-14,3): hidden until the elemental is seen (scanned); completed by one dying in a crucible; 3 warp.
 entry('quicksilver_crucible', -14, 3, f'{NS}:quicksilver_reactor',
       [f'{T}:scanned/entity/{NS}/quicksilver_elemental'],
-      [('humanus', 10), ('permutatio', 10), ('metallum', 10), ('praecantatio', 10), ('forbiddenmagic:corpus', 10)], warp=3, meta=['hidden'])
+      [('humanus', 10), ('permutatio', 10), ('metallum', 10), ('praecantatio', 10), ('forbiddenmagic:corpus', 10)], warp=3, meta=['hidden'],
+      # S4 (Castle Lib creature cell): the original's picture page, the elemental above a crucible, after the first text page
+      constructs={0: {'x_size': 1, 'y_size': 2, 'z_size': 1,
+                      'cells': [f'entity:{NS}:quicksilver_elemental', 'thaumaturge:crucible']}})
 
 # ---------------------------------------------------------------- aspects (scanning)
 ea = r(f'data/{T}/data_maps/entity_type/entity_aspects.json')

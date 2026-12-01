@@ -57,4 +57,45 @@ public final class TCRenderTypes extends RenderType {
     public static RenderType ethereal(ResourceLocation texture) {
         return ETHEREAL_FN.apply(texture);
     }
+
+    // ---- S4: the Spree field ----
+    /** The original's noise map (Concilium 1.1.1, WTFPL/CC0). */
+    public static final ResourceLocation NOISE_TEXTURE = ResourceLocation.fromNamespaceAndPath("thaumicconcilium", "textures/misc/noise.png");
+
+    /** Set by {@code TCClient.shaders} when the core shader loads; null before that (the render type then draws nothing). */
+    public static net.minecraft.client.renderer.ShaderInstance distortionShader;
+
+    /**
+     * The noise texture, repeating on both axes (the original set GL_REPEAT), and the shader's {@code Time} uniform set to the
+     * camera entity's tick count (the original's int ticksExisted) each time the type is set up.
+     */
+    private static final class NoiseTextureShard extends RenderStateShard.TextureStateShard {
+        NoiseTextureShard() {
+            super(NOISE_TEXTURE, false, false);
+        }
+
+        @Override
+        public void setupRenderState() {
+            super.setupRenderState();
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            RenderSystem.activeTexture(33984);
+            RenderSystem.bindTexture(mc.getTextureManager().getTexture(NOISE_TEXTURE).getId());
+            RenderSystem.texParameter(3553, 10242, 10497);
+            RenderSystem.texParameter(3553, 10243, 10497);
+            if (distortionShader != null) {
+                net.minecraft.world.entity.Entity cam = mc.getCameraEntity();
+                distortionShader.safeGetUniform("Time").set((float) (cam == null ? 0 : cam.tickCount));
+            }
+        }
+    }
+
+    public static final RenderType DISTORTION = RenderType.create("tc_distortion", DefaultVertexFormat.POSITION_TEX,
+            VertexFormat.Mode.QUADS, 1536, false, true,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(() -> distortionShader))
+                    .setTextureState(new NoiseTextureShard())
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false));
 }
