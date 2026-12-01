@@ -10,6 +10,11 @@ package dev.movingcastle.thaumicconcilium.client;
  * are mirrored. Spec: {@code docs/consults/concilium-lq3-drum-pose-look.md}. PROVISIONAL(lq-3 tuning): every number is
  * computed from the model geometry, not seen; the render harness {@code "tables"} key can write {@link #ROWS} and
  * {@link #TUNING}.
+ *
+ * <p>r3 tuning (lq-3, grounded in {@code docs/scouting/real-world-hand-drums.md}): the stroke comes from the elbow and
+ * forearm with the hand raised well above the skin first (bodhran tipper, lunga stick), so HOVER lifts the hand to chin
+ * height (a 57 degree arc, from 22) where it shows from the front and from behind; the carrying forearm holds the drum
+ * between elbow and wrist (tabor), a little higher (HOLD -40) toward the striking hand.
  */
 public final class DrumBeat {
     /** The drum's beat length in ticks, and the tick of the beat on which the hand first lands on the skin. */
@@ -23,14 +28,14 @@ public final class DrumBeat {
 
     /** Rows of {xRot, yRot, zRot} in degrees: HOLD (left arm), HOVER, HIT on even beats, HIT on odd beats (right arm). */
     public static final float[][] ROWS = {
-            {-35.0F, 20.0F, 0.0F},
-            {-72.0F, -30.0F, 8.0F},
-            {-50.0F, -40.0F, 0.0F},
-            {-52.0F, -33.0F, 0.0F},
+            {-40.0F, 20.0F, 0.0F},
+            {-105.0F, -18.0F, 10.0F},
+            {-48.0F, -38.0F, 0.0F},
+            {-50.0F, -31.0F, 0.0F},
     };
 
     /** {hold arm's squeeze (xRot degrees at full squeeze), head nod (degrees at full squeeze), lift before the next drop (degrees)}. */
-    public static final float[] TUNING = {4.0F, 3.0F, 3.0F};
+    public static final float[] TUNING = {5.0F, 3.0F, 6.0F};
 
     /** The hit lasts from the contact tick to this tick; the lift off the skin ends at {@link #LIFT_END}. */
     private static final float HIT_END = 2.5F;
