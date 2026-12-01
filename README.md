@@ -2,16 +2,34 @@
 
 An unofficial port of Ilya3000's **Thaumic Concilium** (Forge 1.7.10, WTFPL) to **NeoForge 1.21.1**, rebuilt on
 **Thaumaturge** 1.1 instead of Thaumcraft 4. It also re-homes content from the mods Concilium leaned on
-(Forbidden Magic, Thaumic Horizons, Gadomancy and others); see `docs/PORT_STATUS.md`.
+(Forbidden Magic, Thaumic Horizons, Gadomancy and others). Version history and per-feature notes: `docs/PORT_STATUS.md`.
+
+## Download
+
+Take the newest build from this repository's **Releases** page. Builds marked **pre-release** have passed the automated
+tests but not yet the in-game test sweep. The `main` branch is development and may be ahead of any release.
 
 ## Requirements
 
-Thaumaturge 1.1.1+ (1.1.x), Curios 9.5+ and **Thaumaturge Tinker** 1.1.3+ (the 1.21.1 counterpart of Thaumic Tinkerer, which
-the original also required), **Forbidden Magic (Thaumaturge)**, Thaumic Horizons, **Gadomancy (Thaumaturge port)** (the aura cores and the sin pylon
-effects) and **Armor Series - Crimson Cult** 1.2.1+ (Enderghast; our crimson mobs wear its armour, with GeckoLib).
-Optional: **Thaumic Bases** 0.2.0+ (the casting-bracelet API: without it Concilium has **no bracelets**: no bracelet items, recipes
-or research, and no shield-focus research, which hangs on the bracelet entry), Thaumic Additions CE, Botania Revived,
-Neo Vitae, Just Another Witchery Remake.
+- Minecraft 1.21.1, NeoForge 21.1.265+.
+- **Thaumaturge** 1.1.1+ (1.1.x).
+- **Castle Lib** 0.2.0+ (<https://github.com/k1ngofpentacles/castle-lib>), a small shared library: it draws the research tab background, among other things.
+- **Curios** 9.5.1+.
+- **Thaumaturge Tinker** 1.1.3+, the 1.21.1 counterpart of Thaumic Tinkerer, which the original also required.
+- **Forbidden Magic (Thaumaturge)**: the sin aspects, shards and the crystalwell.
+- **Thaumic Horizons** 0.11.1+.
+- **Gadomancy (Thaumaturge port)** 0.4.0+: the aura cores and the sin pylon effects.
+- **Armor Series - Crimson Cult** 1.2.1+ (Enderghast, with GeckoLib): the crimson mobs wear its armour.
+
+Optional:
+- **Thaumic Bases**: the casting-bracelet API. Without it Concilium has **no bracelets**: no bracelet items, recipes or
+  research, and no shield-focus research, which hangs on the bracelet entry.
+- Thaumic Additions CE.
+- Botania Revived: the livingwood, dreamwood and terrasteel bracelets, and the mana reading on the Astral Monitor.
+- Neo Vitae: blood content.
+- Just Another Witchery Remake: the Crimson Spells, Chort, the Burning Site and the rest of the witchery hooks.
+- Sable: physics hooks for Bash.
+
 Thaumaturge assets are used with its author's permission (`PERMISSIONS.md`).
 
 ## Building
@@ -20,7 +38,12 @@ Thaumaturge assets are used with its author's permission (`PERMISSIONS.md`).
    (see `libs/README.md`). They are compile-only and must never be committed.
 2. Run `gradle build` (or open the folder in IntelliJ and run the `build` task). The jar lands in `build/libs/`.
 
-Requires Java 21. The Gradle setup matches Aspect Interpreter's (ModDevGradle 2.0.136, NeoForge 21.1.265).
+Requires Java 21. The build uses ModDevGradle 2.0.136 and NeoForge 21.1.265.
+
+## Tests
+
+The automated GameTest suite and its runner live in the
+[moving-castle-kit](https://github.com/k1ngofpentacles/moving-castle-kit) repository.
 
 ## How the port maps onto Thaumaturge
 
@@ -35,19 +58,24 @@ Requires Java 21. The Gradle setup matches Aspect Interpreter's (ModDevGradle 2.
 
 ## Content
 
-Foci (signal, impulse, positive burst, cooling, reflection, scribing, wrath attraction, taint animation, ethereal
-manipulator, spotlight, alchemist's spree, warp extraction, Vis Conductor), the Ring of Blustering Light, gear and
-baubles, casting bracelets, the Thaumaturges and other mobs, the rift workshop (spatial rifts, Hex of Predictability,
-Destabilized Crystal, Vis Condenser) and, new in 0.7.0: the Astral Monitor and Lithographer (with Xylography and Coagulating
-Eye Drops), the Quicksilver Elemental and Reactor, Thaumaturge's and the Warped Drum, and the **polished infusions**: twelve
-items (Cooling, Reflection, Scribing, Wrath Attraction, Taint Animation, Ethereal Manipulator, Spotlight and Warp Extraction
-foci, the Ring of Blustering Light, Dump Jackboots, Tight Belt, Burdening Amulet) only come out of an infusion if you draw
-the listed aspect from a Destabilized Crystal with the Vis Conductor as it completes. The list is a datapack registry
-(`data/<namespace>/thaumicconcilium/polishment/*.json`).
+- **Foci:** signal, impulse, positive burst, cooling, reflection, scribing, wrath attraction, taint animation, ethereal
+  manipulator, spotlight, alchemist's spree, warp extraction and Vis Conductor.
+- **Shield foci** cast from a worn bracelet with a thaumium shield raised: Riposte, Aegis and Bash.
+- **Gear:** the Ring of Blustering Light, gear and baubles, and the casting bracelets (with Thaumic Bases).
+- **Mobs:** the Thaumaturges (trading) and their mad kin; the crimson forces, with the Crimson Pontifex, the cult's tower,
+  the Crimson Dagger and the Offertory; the Vengeful Golem and the Valet seal.
+- **The rift workshop:** spatial rifts, Hex of Predictability, Destabilized Crystal, Vis Condenser. Also the Gem of Rifts
+  and Terra-cast Gem, interdimensional rifts into the Causal Bouillon, and the Brightest One.
+- **Machines:** the Astral Monitor and Lithographer (with Xylography and Coagulating Eye Drops), the Quicksilver
+  Elemental and Reactor, and Thaumaturge's and the Warped Drum.
+- **Polished infusions:** twelve items only come out of an infusion if you draw the listed aspect from a Destabilized
+  Crystal with the Vis Conductor as it completes. The list is a datapack registry
+  (`data/<namespace>/thaumicconcilium/polishment/*.json`).
+- **The Protobody:** it shatters into six Protolimbs in the void; absorbing all six teaches the Solid Void research.
+- **The witchery and Neo Vitae hooks:** with those mods installed.
 
-New in 0.17.0: the **Protobody** (infused from a Thaumic Horizons Corpse Effigy), which shatters into six **Protolimbs** when
-dropped far below the world floor; absorbing all six teaches the **Solid Void** research, and a wand raised in the void
-gathers the block (the end portal's starfield, drawn with the vanilla end portal render type).
+The Vessel, the Verdant Capital and the Concilium grove are parked: they are not in current builds and will return as a
+mod of their own (tag `park/vessel-0.25.0`).
 
 ## Licence
 
@@ -55,7 +83,3 @@ Port code: MIT. Original Concilium and Forbidden Magic material: WTFPL. Credits 
 
 The Aura Core (item, entity, wand event and art), adapted from Gadomancy under the LGPL, moved in 0.18.0 to the separate LGPL mod
 `gadomancy`, which this mod now requires; nothing LGPL remains here, so this mod is MIT only (with the WTFPL material credited above).
-
-## In-game testing
-
-The manual checks for this mod are the FTB Quests chapter **QA: Thaumic Concilium** (`qa_concilium`, spec `tools/qa-quests/specs/concilium.json` in the workspace); nothing is listed here.
