@@ -10,7 +10,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import dev.movingcastle.thaumicconcilium.spell.DrumSummons;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -65,10 +67,13 @@ public class ThaumaturgeDrum extends Item {
                 AABB box = user.getBoundingBox().inflate(64.0, 32.0, 64.0);
                 if (level.getEntitiesOfClass(WispEntity.class, box).size() < 16) {
                     WispEntity wisp = TTEntities.WISP.get().create(level);
-                    if (wisp != null) {
+                    // created before the mob pays, so a null entity costs nothing; tagged only once it is in the level
+                    if (wisp != null && payIfMob(user)) {
                         wisp.moveTo(user.getX(), user.getY(), user.getZ(), level.random.nextFloat(), level.random.nextFloat());
                         wisp.setAspect(PRIMALS.get(level.random.nextInt(PRIMALS.size())));
-                        level.addFreshEntity(wisp);
+                        if (level.addFreshEntity(wisp)) {
+                            adoptIfMob(user, wisp);
+                        }
                     }
                 }
             }
@@ -76,12 +81,25 @@ public class ThaumaturgeDrum extends Item {
             AABB box = user.getBoundingBox().inflate(32.0);
             if (level.getEntitiesOfClass(EntityMindSpider.class, box).size() < 16) {
                 EntityMindSpider spider = TTEntities.MIND_SPIDER.get().create(level);
-                if (spider != null) {
+                if (spider != null && payIfMob(user)) {
                     spider.setHarmless(true);
                     spider.moveTo(user.getX(), user.getY(), user.getZ(), level.random.nextFloat(), level.random.nextFloat());
-                    level.addFreshEntity(spider);
+                    if (level.addFreshEntity(spider)) {
+                        adoptIfMob(user, spider);
+                    }
                 }
             }
+        }
+    }
+
+    /** A player's drum is free; a mob pays one summon from its cast budget (casting mobs C3). */
+    private static boolean payIfMob(LivingEntity user) {
+        return user instanceof Player || DrumSummons.pay(user);
+    }
+
+    private static void adoptIfMob(LivingEntity user, Mob summon) {
+        if (!(user instanceof Player)) {
+            DrumSummons.adopt(user, summon);
         }
     }
 

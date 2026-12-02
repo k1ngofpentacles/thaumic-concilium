@@ -34,6 +34,7 @@ public final class ThaumicConcilium {
         dev.movingcastle.thaumicconcilium.lithograph.Lithograph.ATTACHMENTS.register(modBus);
         dev.movingcastle.thaumicconcilium.world.CrimsonState.ATTACHMENTS.register(modBus);
         dev.movingcastle.thaumicconcilium.world.BloodCeiling.ATTACHMENTS.register(modBus);
+        dev.movingcastle.thaumicconcilium.spell.DrumSummons.ATTACHMENTS.register(modBus);
         // B2: the seven bracelets register on Thaumic Bases' API (items into TCItems.ITEMS, rods into their own register).
         dev.movingcastle.thaumicconcilium.integration.ThaumicBasesCompat.construct(modBus);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) ->

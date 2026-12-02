@@ -66,6 +66,12 @@ public final class TCConfig {
                     "A drum held silent casts at the plain wand cost.")
             .defineInRange("drum.drumVisCostMultiplier", 1.5, 0.0, 10.0);
 
+    /** PROVISIONAL(c3-drum-summon-cost): five summons empty a default 50 vis budget. */
+    public static final ModConfigSpec.DoubleValue MOB_SUMMON_COST_VIS = B
+            .comment("A mob playing a drum pays this much vis from its casting budget for each wisp or mind spider it summons",
+                    "(nothing is summoned if it cannot pay, or has no budget). Players' drums stay free. Server-side.")
+            .defineInRange("drum.mobSummonCostVis", 10.0, 0.0, 100.0);
+
     public static final ModConfigSpec.IntValue RIPOSTE_PARRY_TICKS = B
             .comment("Riposte: an armed Riposte only fires on a hit blocked within this many ticks of raising the shield (the parry",
                     "window; a shield blocks from tick 5). Held longer, the shield just blocks and the charges stay. Server-side.")
