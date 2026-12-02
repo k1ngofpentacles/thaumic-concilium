@@ -35,7 +35,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * blocks, and the entry is dropped on logout, death and server stop. {@link GuardEvents} calls {@link #release} from the one
  * {@code LivingShieldBlockEvent} listener, after Aegis.
  * <p>
- * A hit releases one charge when the shield blocked it, within {@code riposte.parryTicks} of being raised (the parry), the
+ * A hit releases one charge when it is a perfect block (Castle Lib's window from the raise; USER card cw-1 A), the
  * attacker can be resolved (the direct attacker; a projectile's owner within {@code riposte.range}), and no charge was
  * already released in this raise. The continuation runs at power x1.5 on the attacker and the shield loses one extra
  * durability. Casting without a shield in the off hand is refused before any vis is paid.
@@ -170,7 +170,7 @@ public final class Riposte {
             return;
         }
         int raised = player.getTicksUsingItem();
-        // PROVISIONAL(cw-riposte-perfect): releases on Castle Lib's perfect block, not on riposte.parryTicks
+        // USER card cw-1 A: releases on Castle Lib's perfect block
         if (!player.isUsingItem() || !perfect) {
             return;
         }
@@ -195,7 +195,7 @@ public final class Riposte {
         SpellContinuation parried = new SpellContinuation(base.nodes(), base.state().multiply(SpellStats.POWER, PARRY_POWER),
                 base.caster(), base.castId());
         Vec3 direction = attacker.getBoundingBox().getCenter().subtract(player.getEyePosition());
-        // PROVISIONAL(cw-riposte-perfect): the price is taken from the shield itself; the perfect block sets event wear to 0
+        // USER card cw-1 A: the price is taken from the shield itself; the perfect block sets the event's wear to 0
         player.getUseItem().hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         GuardSync.released(player, Math.max(0, armed.charges), armed.expiresAt, direction);
         if (player instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark

@@ -72,12 +72,6 @@ public final class TCConfig {
                     "(nothing is summoned if it cannot pay, or has no budget). Players' drums stay free. Server-side.")
             .defineInRange("drum.mobSummonCostVis", 10.0, 0.0, 100.0);
 
-    public static final ModConfigSpec.IntValue RIPOSTE_PARRY_TICKS = B
-            .comment("UNUSED while PROVISIONAL(cw-riposte-perfect) stands: Riposte now releases on Castle Lib's perfect block (revert path).",
-                    "Riposte: an armed Riposte only fires on a hit blocked within this many ticks of raising the shield (the parry",
-                    "window; a shield blocks from tick 5). Held longer, the shield just blocks and the charges stay. Server-side.")
-            .defineInRange("riposte.parryTicks", 10, 5, 100);
-
     public static final ModConfigSpec.DoubleValue RIPOSTE_RANGE = B
             .comment("Riposte: how far away a projectile's shooter may be for the riposte to reach them, in blocks. Farther away, the",
                     "shield just blocks and the charges stay. Melee attackers are always reached. Server-side.")

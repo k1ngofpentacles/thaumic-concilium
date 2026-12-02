@@ -53,7 +53,8 @@ public final class GuardEvents {
         if (!aegis && !armed && !mob) {
             return;
         }
-        // PROVISIONAL(cw-riposte-perfect): read once, before Aegis's forced block spends the window
+        // USER card cw-1 A: Riposte releases on a perfect block. Read before Castle Lib (LOWEST) consumes the window; a block
+        // Aegis forces inside it is perfect too (USER card cw-2 B), so it releases and its double wear becomes 0.
         boolean perfect = dev.movingcastle.castlelib.combat.window.CombatWindows.isOpen(who,
                 dev.movingcastle.castlelib.combat.window.PerfectBlock.KIND);
         if (aegis) {
@@ -90,8 +91,7 @@ public final class GuardEvents {
         if (source.getEntity() != null || source.is(TTDamageTypeTags.WARDED_BY_SHIELDS)) {
             event.setBlocked(true);
             event.setShieldDamage(event.getBlockedDamage() * 2.0F);
-            // PROVISIONAL(cw-aegis-forced): a forced block is never perfect; spend the window so Castle Lib skips it
-            dev.movingcastle.castlelib.combat.window.CombatWindows.consume(who, dev.movingcastle.castlelib.combat.window.PerfectBlock.KIND);
+            // USER card cw-2 B: inside the perfect window Castle Lib then sets this wear to 0 (a timed forced block is free)
             GuardSync.aegisBlock(who, source.getSourcePosition());   // the client plays its sound with the flash (client/ShieldSounds)
         }
     }

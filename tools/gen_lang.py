@@ -247,7 +247,7 @@ SHIELD_RESEARCH = {
     "You carved the runes of a shield into a spell and made them answer for a while. With the shield raised, blows from the side "
     "and from behind count as blocked, and so does magic - the shield cares little where the harm comes from, only that you "
     "stand behind it.",
-    "Set on yourself, every blow it forces wears the shield twice over. Through an Aura it becomes cover instead: you cast it with "
+    "Set on yourself, every blow it forces wears the shield twice over, unless the shield rose just in time to meet it. Through an Aura it becomes cover instead: you cast it with "
     "the shield raised, and while you hold it up you take the hits meant for nearby players and for your own pets. Its strength "
     "lasts as long as the spell is set to last, and drains only while the shield is raised; lowered, it holds for five seconds, "
     "then returns at half the pace it drained. Spent, the cover ends and will not take again until it has returned, and in any "
@@ -281,7 +281,7 @@ L[f'spell.{NS}.bash.desc'] = ('With the shield raised, dashes about three blocks
                               'short cone from the middle of the dash as it ends, and casts the spell on each one. The shield stays down and loses 1 durability for each creature struck, and five '
                               'seconds pass before the next cast.')
 L[f'spell.{NS}.aegis.name'] = 'Aegis'
-L[f'spell.{NS}.aegis.desc'] = ('While their shield is raised, hits from any side and magic count as blocked, at double shield wear. Through an Aura, cast with your shield raised, it '
+L[f'spell.{NS}.aegis.desc'] = ('While their shield is raised, hits from any side and magic count as blocked, at double shield wear, or none if the shield was raised just in time. Through an Aura, cast with your shield raised, it '
                                     'covers nearby players and your pets while you hold the shield up; its strength drains while raised and returns at half pace from five seconds after you lower it.')
 L[f'message.{NS}.aegis_cover_needs_raised'] = "Raise your shield to cast Aegis's cover"
 L[f'message.{NS}.aegis_spent'] = 'Aegis is spent'
