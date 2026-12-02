@@ -45,6 +45,8 @@ A_PALADIN = {'head': f'{AS}:paladin_helm_helmet', 'chest': f'{AS}:crimson_knight
 TABLES = {
     'crimson_paladin': [('host', 25, GILDED), ('host', 25, PRAETOR),
                         ('armor_series', 20, A_PALADIN), ('armor_series', 15, A_KNIGHT), ('armor_series', 15, A_PRAETOR)],
+    'crimson_bulwark': [('host', 25, GILDED), ('host', 25, PRAETOR),   # C2: the same weighted list as the paladin
+                        ('armor_series', 20, A_PALADIN), ('armor_series', 15, A_KNIGHT), ('armor_series', 15, A_PRAETOR)],
     'crimson_archer': [('host', 50, CLERIC), ('armor_series', 50, A_CROSSBOW)],
     'crimson_ranger': [('host', 50, RANGER_H), ('armor_series', 25, A_RANGER), ('armor_series', 25, A_MADCAP)],
     'crimson_cultist': [('host', 25, CLERIC), ('host', 25, KNIGHT), ('armor_series', 25, A_ROBES), ('armor_series', 25, A_KNIGHT)],

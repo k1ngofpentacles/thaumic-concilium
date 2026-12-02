@@ -1,0 +1,33 @@
+{
+  "category": "thaumicconcilium:concilium",
+  "name": "research.thaumicconcilium.crimson_bulwark.title",
+  "parents": [
+    "thaumicconcilium:thaumaturges",
+    "thaumicconcilium:scanned/crimson_bulwark"
+  ],
+  "column": -7,
+  "row": 9,
+  "icons": [
+    "thaumicconcilium:crimson_bulwark_spawn_egg"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumicconcilium.crimson_bulwark.stage_0"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "autounlock"
+  ]
+}

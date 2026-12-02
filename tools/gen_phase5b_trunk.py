@@ -41,7 +41,7 @@ PLATING_COUNT = 9
 
 # ================================================================ entity tiers (user decision): data, so branches edit the tags
 STUN = [f'{T}:cultist_knight', f'{T}:cultist_cleric', f'{NS}:crimson_archer']                                 # full stun
-SLOW = [f'{NS}:crimson_paladin', f'{T}:cultist_ranger', f'{T}:cultist_ranger_captain', f'{NS}:crimson_ranger']  # Slowness
+SLOW = [f'{NS}:crimson_paladin', f'{NS}:crimson_bulwark',f'{T}:cultist_ranger', f'{T}:cultist_ranger_captain', f'{NS}:crimson_ranger']  # Slowness
 BOSSES = [f'{NS}:crimson_pontifex', f'{T}:cultist_leader']                                                     # nothing
 w(f'data/{NS}/tags/entity_type/dagger_stun.json', {'replace': False, 'values': STUN})
 w(f'data/{NS}/tags/entity_type/dagger_slow.json', {'replace': False, 'values': SLOW})

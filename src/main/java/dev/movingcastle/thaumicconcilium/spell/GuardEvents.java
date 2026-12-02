@@ -62,6 +62,20 @@ public final class GuardEvents {
         // casting mobs C1: every block a mob's raised focus shield lands, released or not, is the riposte chain's trigger
         if (mob && event.getBlocked() && ShieldFoci.holdsFocusShield(who)) {
             dev.movingcastle.thaumicconcilium.integration.castlelib.MobGuard.blockLanded((net.minecraft.world.entity.Mob) who);
+            // C2 part 3: a Bulwark that blocks a player's hit (a projectile's owner counts) teaches the hint entry
+            if (who instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark
+                    && event.getDamageSource().getEntity() instanceof ServerPlayer hitter) {
+                dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.teach(hitter);
+            }
+        }
+    }
+
+    /** C2 part 3: a player killed by a Bulwark learns the hint entry (the knowledge attachment is copyOnDeath, TTAttachments :48). */
+    @SubscribeEvent
+    public static void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && event.getSource().getEntity() instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark) {
+            dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.teach(player);
         }
     }
 

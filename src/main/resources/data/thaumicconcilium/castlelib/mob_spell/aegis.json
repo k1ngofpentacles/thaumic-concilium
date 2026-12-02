@@ -1,0 +1,16 @@
+{
+  "style": "instant",
+  "root": {
+    "part": "thaumaturge:origin",
+    "children": [
+      {
+        "part": "thaumaturge:self",
+        "children": [
+          {
+            "part": "thaumicconcilium:aegis"
+          }
+        ]
+      }
+    ]
+  }
+}

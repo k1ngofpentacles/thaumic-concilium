@@ -1,10 +1,16 @@
 package dev.movingcastle.thaumicconcilium.integration.castlelib;
 
+import com.leclowndu93150.thaumaturge.api.spell.Spell;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.movingcastle.castlelib.mobcast.CastBudget;
 import dev.movingcastle.castlelib.mobcast.CastMoveType;
+import dev.movingcastle.castlelib.mobcast.CastRegistries;
+import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import net.minecraft.resources.ResourceKey;
+import org.slf4j.LoggerFactory;
 import dev.movingcastle.castlelib.mobcast.MoveSpec;
 import dev.movingcastle.thaumicconcilium.registry.TCEffects;
 import dev.movingcastle.thaumicconcilium.spell.ShieldFoci;
@@ -18,11 +24,22 @@ import net.minecraft.world.entity.Mob;
  * {@code aegis} it also gets the Aegis effect for {@code ticks}.
  */
 public record GuardMove(int ticks, boolean aegis) implements MoveSpec {
-    /**
-     * PROVISIONAL(c1-aegis-cost): the host Aegis spell's cost in centivis. There is no Aegis focus preset in the generators
-     * (only the spell part, {@code vis 3.0}, so 300 centivis as a bare part), so the brief's rule applies: 0.
-     */
-    public static final int AEGIS_COST_CENTIVIS = 0;
+    /** The Aegis preset ({@code castlelib:mob_spell}, from gen_c2_bulwark.py): its spellCost at the kit's tier is the guard's price. */
+    public static final ResourceKey<Spell> AEGIS_PRESET = ResourceKey.create(CastRegistries.MOB_SPELL_KEY, ThaumicConcilium.id("aegis"));
+    private static boolean warnedMissing;
+
+    /** Centivis for the Aegis of a guard with {@code aegis}: 0 if the preset is missing (logged once). Computed per evaluated move only. */
+    static int aegisCost(Mob mob) {
+        Spell spell = MobSpells.resolve(mob, Either.left(AEGIS_PRESET));
+        if (spell == null) {
+            if (!warnedMissing) {
+                warnedMissing = true;
+                LoggerFactory.getLogger("thaumicconcilium").warn("Aegis preset {} is missing: the guard's Aegis costs nothing", AEGIS_PRESET.location());
+            }
+            return 0;
+        }
+        return Math.max(0, CastBudget.spellCost(spell, MobSpells.tierOf(mob), mob.level()));
+    }
 
     public static final MapCodec<GuardMove> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.INT.optionalFieldOf("ticks", 40).forGetter(GuardMove::ticks),
@@ -52,7 +69,7 @@ public record GuardMove(int ticks, boolean aegis) implements MoveSpec {
 
         @Override
         public int costCentivis(Mob mob, GuardMove spec) {
-            return spec.aegis() ? AEGIS_COST_CENTIVIS : 0;
+            return spec.aegis() ? aegisCost(mob) : 0;
         }
 
         @Override
@@ -62,7 +79,7 @@ public record GuardMove(int ticks, boolean aegis) implements MoveSpec {
             }
             int ticks = Math.max(1, spec.ticks());
             if (spec.aegis()) {
-                if (!budget.pay(AEGIS_COST_CENTIVIS)) {
+                if (!budget.pay(aegisCost(mob))) {
                     return;
                 }
                 mob.addEffect(new MobEffectInstance(TCEffects.AEGIS, ticks));

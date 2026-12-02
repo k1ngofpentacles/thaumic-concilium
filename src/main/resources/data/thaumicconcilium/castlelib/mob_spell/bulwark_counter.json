@@ -1,0 +1,27 @@
+{
+  "style": "instant",
+  "root": {
+    "part": "thaumaturge:origin",
+    "children": [
+      {
+        "part": "thaumicconcilium:riposte",
+        "children": [
+          {
+            "part": "thaumaturge:earth",
+            "settings": {
+              "power": 2
+            },
+            "children": [
+              {
+                "part": "thaumaturge:air",
+                "settings": {
+                  "power": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

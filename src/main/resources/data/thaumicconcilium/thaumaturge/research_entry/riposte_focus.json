@@ -10,7 +10,8 @@
   "parents": [
     "thaumicconcilium:casting_bracelets",
     "~thaumaturge:thaumium_shield",
-    "thaumaturge:focus_mine"
+    "thaumaturge:focus_mine",
+    "~thaumicconcilium:crimson_bulwark"
   ],
   "column": 4,
   "row": 1,

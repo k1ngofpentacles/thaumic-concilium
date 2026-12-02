@@ -37,7 +37,7 @@ public final class CrimsonReplacements {
         if (!shouldReplace(TCConfig.PALADIN_REPLACES_KNIGHT.get(), level.random)) {
             return;
         }
-        CrimsonPaladin paladin = TCEntities.CRIMSON_PALADIN.get().create(level);
+        CrimsonPaladin paladin = dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.paladinOrBulwark(level, level.random);
         if (paladin == null) {
             return;
         }

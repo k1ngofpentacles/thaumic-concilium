@@ -1,0 +1,54 @@
+{
+  "entities": "thaumicconcilium:crimson_bulwark",
+  "tier": "thaumaturge:focus_1",
+  "moves": [
+    {
+      "id": "guard",
+      "type": "thaumicconcilium:guard",
+      "ticks": 40,
+      "aegis": true,
+      "hand": "off",
+      "max_range": 4,
+      "cooldown": 60,
+      "preference": "ward",
+      "then": {
+        "move": "follow_up",
+        "trigger": "thaumicconcilium:block_landed",
+        "window": 20
+      }
+    },
+    {
+      "id": "riposte",
+      "type": "thaumicconcilium:riposte",
+      "preset": "thaumicconcilium:bulwark_counter",
+      "hand": "off",
+      "max_range": 6,
+      "cooldown": 100,
+      "preference": "ward"
+    },
+    {
+      "id": "ranged",
+      "type": "castlelib:cast",
+      "preset": "thaumicconcilium:bulwark_bolt",
+      "hand": "main",
+      "min_range": 6,
+      "max_range": 16,
+      "cooldown": 60,
+      "preference": "offense"
+    },
+    {
+      "id": "follow_up",
+      "type": "castlelib:cast",
+      "preset": "thaumicconcilium:bulwark_bolt",
+      "hand": "main",
+      "weight": 0,
+      "min_range": 0,
+      "max_range": 16,
+      "cooldown": 0
+    }
+  ],
+  "preference": {
+    "ward": 1.5,
+    "offense": 1.0
+  }
+}

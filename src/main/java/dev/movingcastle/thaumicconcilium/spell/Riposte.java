@@ -196,6 +196,10 @@ public final class Riposte {
         Vec3 direction = attacker.getBoundingBox().getCenter().subtract(player.getEyePosition());
         event.setShieldDamage(event.shieldDamage() + 1.0F);
         GuardSync.released(player, Math.max(0, armed.charges), armed.expiresAt, direction);
+        if (player instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark
+                && attacker instanceof net.minecraft.server.level.ServerPlayer riposted) {
+            dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.teach(riposted);   // C2 part 3: being riposted
+        }
         Spells.resume((net.minecraft.server.level.ServerLevel) player.level(), parried, List.of(SpellTarget.entity(attacker, direction)));
     }
 

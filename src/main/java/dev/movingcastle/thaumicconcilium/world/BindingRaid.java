@@ -50,7 +50,7 @@ public final class BindingRaid {
         if (portal == null) {
             return null;
         }
-        EntityCultist first = portal.spawnMinion(level, LesserCrimsonPortal.Minion.PALADIN);
+        EntityCultist first = portal.spawnMinion(level, LesserCrimsonPortal.Minion.PALADIN, true);
         if (!(first instanceof CrimsonPaladin champion)) {
             return null;
         }

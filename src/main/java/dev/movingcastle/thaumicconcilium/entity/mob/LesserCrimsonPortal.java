@@ -226,10 +226,16 @@ public class LesserCrimsonPortal extends Monster {
 
     /** Past stage 12 each arrival costs the portal 5 to 9 health. */
     public EntityCultist spawnMinion(ServerLevel server, Minion kind) {
+        return spawnMinion(server, kind, false);
+    }
+
+    /** {@code plainPaladin}: a PALADIN is never a Bulwark (the Binding raid's champion, the original's path). */
+    public EntityCultist spawnMinion(ServerLevel server, Minion kind, boolean plainPaladin) {
         EntityCultist minion = switch (kind) {
             case KNIGHT -> TTEntities.CULTIST_KNIGHT.get().create(server);
             case CLERIC -> TTEntities.CULTIST_CLERIC.get().create(server);
-            case PALADIN -> TCEntities.CRIMSON_PALADIN.get().create(server);
+            case PALADIN -> plainPaladin ? TCEntities.CRIMSON_PALADIN.get().create(server)
+                    : CrimsonBulwark.paladinOrBulwark(server, random);
             case ARCHER -> TCEntities.CRIMSON_ARCHER.get().create(server);
             case RANGER -> TCEntities.CRIMSON_RANGER.get().create(server);
         };

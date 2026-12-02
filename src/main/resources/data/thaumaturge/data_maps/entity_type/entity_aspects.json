@@ -216,6 +216,28 @@
         "amount": 80
       }
     ],
+    "thaumicconcilium:crimson_bulwark": [
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 5
+      }
+    ],
     "thaumicconcilium:chort": {
       "neoforge:conditions": [
         {

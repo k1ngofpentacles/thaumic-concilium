@@ -49,7 +49,7 @@ w(f'data/{NS}/tags/item/shield_foci_shields.json', {'replace': False, 'values': 
 # ---------------------------------------------------------------- research
 # Free cells beside the bracelet fan (casting_bracelets is at 5,1; scribing_focus at 3,2). Bash (later) takes 4,0.
 entry('riposte_focus', 4, 1, f'focus:{NS}:riposte',
-      [f'{NS}:casting_bracelets', f'~{T}:thaumium_shield', f'{T}:focus_mine'],
+      [f'{NS}:casting_bracelets', f'~{T}:thaumium_shield', f'{T}:focus_mine', f'~{NS}:crimson_bulwark'],
       [('aversio', 10), ('praemunio', 5), ('motus', 5)], complexity=2)
 entry('aegis_focus', 3, 1, f'focus:{NS}:aegis',
       [f'{NS}:riposte_focus', f'{T}:runic_shielding'],

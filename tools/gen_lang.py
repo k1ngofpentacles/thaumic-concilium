@@ -511,7 +511,16 @@ L[f'research.{NS}.primal_arrows.stage_1'] = join(
 for e, orig in (('crimson_paladin', 'CrimsonPaladin'), ('crimson_archer', 'CrimsonArcher'), ('crimson_ranger', 'CrimsonRanger')):
     L[f'entity.{NS}.{e}'] = o(f'entity.ThaumicConcilium.{orig}.name')
     L[f'item.{NS}.{e}_spawn_egg'] = o(f'entity.ThaumicConcilium.{orig}.name') + ' Spawn Egg'
-L[f'entity.{NS}.crimson_orb'] = o('entity.ThaumicConcilium.CrimsonOrbEntity.name')
+L[f'entity.{NS}.crimson_bulwark'] = 'Crimson Bulwark'
+L[f'item.{NS}.crimson_bulwark_spawn_egg'] = 'Crimson Bulwark Spawn Egg'
+L[f'research.{NS}.crimson_bulwark.title'] = 'Crimson Bulwark'
+L[f'research.{NS}.crimson_bulwark.stage_0'] = (
+    'Some of the crimson paladins carry a thaumic shield, and they use it well. When you close in, the paladin raises the '
+    'shield, and the shield then covers it from every side; walking round behind it gains you nothing. A blow that lands '
+    'on the raised shield is answered at once with a bolt that throws you back, and soon after a landed block it follows '
+    'with a bolt of fire. At a distance it casts fire instead. <BR>You have been shown that a shield can carry a focus. '
+    'The thing is not a trick of the crimson alone, and a shield of your own may be taught the same arts.')
+L[f'entity.{NS}.crimson_orb'] =o('entity.ThaumicConcilium.CrimsonOrbEntity.name')
 L[f'entity.{NS}.ethereal_shackles'] = 'Ethereal Shackles'
 
 # cycle 3: the portal and the Pontifex (the original's name is a format string "Pontifex %s the %d"; ours drops the champion modifier)
