@@ -1,0 +1,28 @@
+{
+  "entities": "thaumicconcilium:crimson_bard",
+  "tier": "thaumaturge:focus_1",
+  "moves": [
+    {
+      "id": "rally",
+      "type": "thaumicconcilium:drum",
+      "preset": "thaumicconcilium:bard_rally",
+      "beats": 4,
+      "max_range": 14,
+      "cooldown": 100,
+      "preference": "support"
+    },
+    {
+      "id": "dirge",
+      "type": "thaumicconcilium:drum",
+      "preset": "thaumicconcilium:bard_dirge",
+      "beats": 4,
+      "max_range": 10,
+      "cooldown": 100,
+      "preference": "control"
+    }
+  ],
+  "preference": {
+    "support": 1.0,
+    "control": 1.0
+  }
+}

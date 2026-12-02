@@ -81,6 +81,15 @@ public final class GuardEvents {
                 && event.getSource().getEntity() instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark) {
             dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.teach(player);
         }
+        // C3b part 3: a player killed by a bard (its drum strike), or a player who kills one, learns the bard's hint and the drum key
+        if (event.getEntity() instanceof ServerPlayer player
+                && event.getSource().getEntity() instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard) {
+            dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard.teach(player);
+        }
+        if (event.getEntity() instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard
+                && event.getSource().getEntity() instanceof ServerPlayer killer) {
+            dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard.teach(killer);
+        }
     }
 
     private static void force(LivingShieldBlockEvent event, LivingEntity who) {

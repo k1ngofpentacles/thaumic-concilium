@@ -96,7 +96,7 @@ public final class DrumSummons {
     }
 
     /** Whether {@code t} is on the summoner's side: itself, an ally, or a summon of it or of an ally. */
-    private static boolean friendly(Entity near, LivingEntity summoner, LivingEntity t) {
+    static boolean friendly(Entity near, LivingEntity summoner, LivingEntity t) {
         if (allied(summoner, t)) {
             return true;
         }

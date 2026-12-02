@@ -131,7 +131,7 @@ public class MadThaumaturge extends Monster {
     public net.minecraft.world.entity.Mob initiate(ServerLevel server) {
         net.minecraft.world.entity.Mob cultist = switch (this.random.nextInt(3)) {
             case 0 -> TTEntities.CULTIST_KNIGHT.get().create(server);
-            case 1 -> TTEntities.CULTIST_CLERIC.get().create(server);
+            case 1 -> CrimsonBard.clericOrBard(server, this.random);
             default -> CrimsonBulwark.paladinOrBulwark(server, this.random);
         };
         cultist.getPersistentData().putBoolean(LesserCrimsonPortal.NO_REPLACE, true);

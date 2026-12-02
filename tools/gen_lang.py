@@ -513,6 +513,8 @@ for e, orig in (('crimson_paladin', 'CrimsonPaladin'), ('crimson_archer', 'Crims
     L[f'item.{NS}.{e}_spawn_egg'] = o(f'entity.ThaumicConcilium.{orig}.name') + ' Spawn Egg'
 L[f'entity.{NS}.crimson_bulwark'] = 'Crimson Bulwark'
 L[f'item.{NS}.crimson_bulwark_spawn_egg'] = 'Crimson Bulwark Spawn Egg'
+L[f'entity.{NS}.crimson_bard'] = 'Crimson Bard'
+L[f'item.{NS}.crimson_bard_spawn_egg'] = 'Crimson Bard Spawn Egg'
 L[f'research.{NS}.crimson_bulwark.title'] = 'Crimson Bulwark'
 L[f'research.{NS}.crimson_bulwark.stage_0'] = (
     'Some of the crimson paladins carry a thaumic shield, and they use it well. When you close in, the paladin raises the '
@@ -520,6 +522,13 @@ L[f'research.{NS}.crimson_bulwark.stage_0'] = (
     'on the raised shield is answered at once with a bolt that throws you back, and soon after a landed block it follows '
     'with a bolt of fire. At a distance it casts fire instead. <BR>You have been shown that a shield can carry a focus. '
     'The thing is not a trick of the crimson alone, and a shield of your own may be taught the same arts.')
+L[f'research.{NS}.crimson_bard.title'] = 'Crimson Bard'
+L[f'research.{NS}.crimson_bard.stage_0'] = (
+    'Some of the crimson clerics have taken up a drum. The one that carries it keeps its distance and plays, and it will not '
+    'close with you. On each beat the crimson near it move faster and shrug off blows, while you are slowed, as though the '
+    'air had thickened about you. It strikes with the drum only when you corner it, and then but weakly. Silence the '
+    'drummer first, and the rest fight as they did before. <BR>You have been shown where the crimson learned the beat. They '
+    'play the drum; they did not invent it. The thaumaturge\'s drum is older than they, and its own research tells how it is made.')
 L[f'entity.{NS}.crimson_orb'] =o('entity.ThaumicConcilium.CrimsonOrbEntity.name')
 L[f'entity.{NS}.ethereal_shackles'] = 'Ethereal Shackles'
 

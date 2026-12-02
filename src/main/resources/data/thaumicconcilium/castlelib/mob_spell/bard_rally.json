@@ -1,0 +1,34 @@
+{
+  "style": "instant",
+  "root": {
+    "part": "thaumaturge:origin",
+    "children": [
+      {
+        "part": "thaumaturge:aura",
+        "settings": {
+          "radius": 4
+        },
+        "children": [
+          {
+            "part": "thaumaturge:imbue",
+            "aspect": "thaumaturge:motus",
+            "settings": {
+              "potency": 1,
+              "duration": 2
+            },
+            "children": [
+              {
+                "part": "thaumaturge:imbue",
+                "aspect": "thaumaturge:terra",
+                "settings": {
+                  "potency": 1,
+                  "duration": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

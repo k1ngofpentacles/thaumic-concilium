@@ -92,6 +92,8 @@ public final class TCClient {
         event.registerEntityRenderer(TCEntities.CRIMSON_PALADIN.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
         // look: Fable round C2 (after 2026-12-04)
         event.registerEntityRenderer(TCEntities.CRIMSON_BULWARK.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
+        // look: Fable round C3b (after 2026-12-04)
+        event.registerEntityRenderer(TCEntities.CRIMSON_BARD.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
         event.registerEntityRenderer(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.client.mob.SamuraiRenderer::new);
         event.registerEntityRenderer(TCEntities.DISSOLVED.get(), dev.movingcastle.thaumicconcilium.client.mob.DissolvedRenderer::new);
         event.registerEntityRenderer(TCEntities.UPCOMING_HOLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);

@@ -7,6 +7,7 @@ import dev.movingcastle.castlelib.mobcast.CastBudget;
 import dev.movingcastle.castlelib.mobcast.CastKits;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.item.ThaumaturgeDrum;
+import dev.movingcastle.thaumicconcilium.spell.BeatSides;
 import dev.movingcastle.thaumicconcilium.spell.DrumStance;
 import java.util.HashMap;
 import java.util.List;
@@ -134,7 +135,7 @@ public final class MobGuard {
             endDrum(mob);
             return;
         }
-        DrumStance.run(mob, () -> Spells.cast(mob, drum.focus, drum.spell, List.of(SpellTarget.origin(mob)), 1.0F));
+        BeatSides.run(mob, () -> DrumStance.run(mob, () -> Spells.cast(mob, drum.focus, drum.spell, List.of(SpellTarget.origin(mob)), 1.0F)));
         if (--drum.beatsLeft <= 0) {
             endDrum(mob);
         }

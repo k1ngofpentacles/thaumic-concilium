@@ -36,6 +36,9 @@ public final class TCEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark>> CRIMSON_BULWARK = ENTITY_TYPES.register("crimson_bulwark",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8).updateInterval(3).build("crimson_bulwark"));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard>> CRIMSON_BARD = ENTITY_TYPES.register("crimson_bard",
+            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8).updateInterval(3).build("crimson_bard"));
 
     /** Original: 1.0 x 1.8, tracked at 64 blocks (tracking range 4 chunks), update interval 3. */
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>> SAMURAI = ENTITY_TYPES.register("samurai",

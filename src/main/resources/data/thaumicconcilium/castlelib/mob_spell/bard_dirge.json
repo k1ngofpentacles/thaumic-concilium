@@ -1,0 +1,24 @@
+{
+  "style": "instant",
+  "root": {
+    "part": "thaumaturge:origin",
+    "children": [
+      {
+        "part": "thaumaturge:aura",
+        "settings": {
+          "radius": 4
+        },
+        "children": [
+          {
+            "part": "thaumaturge:burst",
+            "aspect": "thaumaturge:vinculum",
+            "settings": {
+              "power": 1,
+              "radius": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

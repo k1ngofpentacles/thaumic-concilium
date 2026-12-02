@@ -56,6 +56,10 @@ public final class TCConfig {
             .comment("Percent of Crimson Paladins that spawn as Crimson Bulwarks")
             .defineInRange("mobs.crimsonBulwarkShare", dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.SHARE_PERCENT_DEFAULT, 0, 100);
 
+    public static final ModConfigSpec.IntValue BARD_SHARE = B
+            .comment("Percent of crimson clerics (portal and Mad Thaumaturge) that spawn as Crimson Bards")
+            .defineInRange("mobs.crimsonBardShare", dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard.SHARE_PERCENT_DEFAULT, 0, 100);
+
     public static final ModConfigSpec.DoubleValue DRUM_RADIUS_MULTIPLIER = B
             .comment("Drum stance (casting bracelet in the main hand, a drum in the off hand): while the drum is being played (the use key",
                     "held) the area radius of the stance's cast is multiplied by this. Server-side. 1 turns the bonus off.")

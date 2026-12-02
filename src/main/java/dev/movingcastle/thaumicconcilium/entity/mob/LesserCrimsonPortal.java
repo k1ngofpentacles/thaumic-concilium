@@ -233,7 +233,7 @@ public class LesserCrimsonPortal extends Monster {
     public EntityCultist spawnMinion(ServerLevel server, Minion kind, boolean plainPaladin) {
         EntityCultist minion = switch (kind) {
             case KNIGHT -> TTEntities.CULTIST_KNIGHT.get().create(server);
-            case CLERIC -> TTEntities.CULTIST_CLERIC.get().create(server);
+            case CLERIC -> CrimsonBard.clericOrBard(server, random);
             case PALADIN -> plainPaladin ? TCEntities.CRIMSON_PALADIN.get().create(server)
                     : CrimsonBulwark.paladinOrBulwark(server, random);
             case ARCHER -> TCEntities.CRIMSON_ARCHER.get().create(server);
