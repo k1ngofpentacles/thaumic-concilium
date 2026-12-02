@@ -155,7 +155,7 @@ public final class Riposte {
     // ------------------------------------------------------------------------------ release
 
     /** Called for every shield-block event of an armed entity (the caller has already returned for everyone else). */
-    static void release(LivingShieldBlockEvent event, LivingEntity player) {
+    static void release(LivingShieldBlockEvent event, LivingEntity player, boolean perfect) {
         Armed armed = ARMED.get(player.getUUID());
         if (armed == null) {
             return;
@@ -170,7 +170,8 @@ public final class Riposte {
             return;
         }
         int raised = player.getTicksUsingItem();
-        if (!player.isUsingItem() || raised > TCConfig.RIPOSTE_PARRY_TICKS.get()) {
+        // PROVISIONAL(cw-riposte-perfect): releases on Castle Lib's perfect block, not on riposte.parryTicks
+        if (!player.isUsingItem() || !perfect) {
             return;
         }
         long raiseStart = now - raised;
@@ -194,7 +195,8 @@ public final class Riposte {
         SpellContinuation parried = new SpellContinuation(base.nodes(), base.state().multiply(SpellStats.POWER, PARRY_POWER),
                 base.caster(), base.castId());
         Vec3 direction = attacker.getBoundingBox().getCenter().subtract(player.getEyePosition());
-        event.setShieldDamage(event.shieldDamage() + 1.0F);
+        // PROVISIONAL(cw-riposte-perfect): the price is taken from the shield itself; the perfect block sets event wear to 0
+        player.getUseItem().hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         GuardSync.released(player, Math.max(0, armed.charges), armed.expiresAt, direction);
         if (player instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark
                 && attacker instanceof net.minecraft.server.level.ServerPlayer riposted) {

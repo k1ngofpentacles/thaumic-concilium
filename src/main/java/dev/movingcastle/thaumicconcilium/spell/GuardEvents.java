@@ -53,11 +53,14 @@ public final class GuardEvents {
         if (!aegis && !armed && !mob) {
             return;
         }
+        // PROVISIONAL(cw-riposte-perfect): read once, before Aegis's forced block spends the window
+        boolean perfect = dev.movingcastle.castlelib.combat.window.CombatWindows.isOpen(who,
+                dev.movingcastle.castlelib.combat.window.PerfectBlock.KIND);
         if (aegis) {
             force(event, who);
         }
         if (armed) {
-            Riposte.release(event, who);
+            Riposte.release(event, who, perfect);
         }
         // casting mobs C1: every block a mob's raised focus shield lands, released or not, is the riposte chain's trigger
         if (mob && event.getBlocked() && ShieldFoci.holdsFocusShield(who)) {
@@ -87,6 +90,8 @@ public final class GuardEvents {
         if (source.getEntity() != null || source.is(TTDamageTypeTags.WARDED_BY_SHIELDS)) {
             event.setBlocked(true);
             event.setShieldDamage(event.getBlockedDamage() * 2.0F);
+            // PROVISIONAL(cw-aegis-forced): a forced block is never perfect; spend the window so Castle Lib skips it
+            dev.movingcastle.castlelib.combat.window.CombatWindows.consume(who, dev.movingcastle.castlelib.combat.window.PerfectBlock.KIND);
             GuardSync.aegisBlock(who, source.getSourcePosition());   // the client plays its sound with the flash (client/ShieldSounds)
         }
     }

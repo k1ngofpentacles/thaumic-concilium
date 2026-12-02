@@ -73,7 +73,8 @@ public final class TCConfig {
             .defineInRange("drum.mobSummonCostVis", 10.0, 0.0, 100.0);
 
     public static final ModConfigSpec.IntValue RIPOSTE_PARRY_TICKS = B
-            .comment("Riposte: an armed Riposte only fires on a hit blocked within this many ticks of raising the shield (the parry",
+            .comment("UNUSED while PROVISIONAL(cw-riposte-perfect) stands: Riposte now releases on Castle Lib's perfect block (revert path).",
+                    "Riposte: an armed Riposte only fires on a hit blocked within this many ticks of raising the shield (the parry",
                     "window; a shield blocks from tick 5). Held longer, the shield just blocks and the charges stay. Server-side.")
             .defineInRange("riposte.parryTicks", 10, 5, 100);
 

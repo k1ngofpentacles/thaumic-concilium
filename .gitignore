@@ -10,3 +10,4 @@ libs/*.jar
 CLAUDE.md
 .claude/
 __pycache__/
+libs/old/
