@@ -93,7 +93,7 @@ SPRITES = {}
 # ready: bead bright pale
 g = hang(); bead(g, 6, 2); SPRITES['tally_knot'] = finish_bright(sprite(g, 'silverwood'))
 # resting: the same, the bead dull
-g = hang(); bead(g, 6, 2); SPRITES['tally_knot_resting'] = sprite(g, 'bead_spent')
+g = hang(); bead(g, 6, 2); SPRITES['tally_knot_resting'] = sprite(g, 'bead_spent').detail(7, 3, tone('bead_spent', 4))   # one dull glint: a bead, not a pebble
 # frayed: the thread parted on the right, loose fibres at the break, bead dull
 g = hang(); bead(g, 6, 2)
 for y in (7, 8, 9):
@@ -138,11 +138,23 @@ for name, sp in SPRITES.items():
 # ---------------------------------------------------------------- models
 CUE_MODELS = {  # property value -> model suffix (ascending: the last override whose threshold is reached wins)
     0.1: 'resting', 0.2: 'frayed', 0.5: 'lit', 0.6: 'gutter', 0.7: 'pull_left', 0.8: 'pull_right', 0.9: 'slack'}
+# How the knot is held (lq-247: with the stock flat-item hold only the bead was in the own view, a grey lump, and from
+# outside the loop lay flat across the fist). A person holds a loop of thread pinched at the bead and lets it hang:
+#   own view: the whole loop, small, low at the edge of the view, turned to face the eye, the bead on top;
+#   from outside: the bead at the fist, the loop hanging below it and facing ahead (in the hand's frame +y is ahead of
+#   the fist and +z is up the arm, so a quarter turn about x stands the sprite up).
+# The left hand mirrors the right. Every state's model carries the same hold, so a cue frame does not jump.
+HOLD = {
+    'firstperson_righthand': {'rotation': [0, -45, 6], 'translation': [0.5, 4.3, 0], 'scale': [0.32, 0.32, 0.32]},
+    'firstperson_lefthand': {'rotation': [0, -45, 6], 'translation': [0.5, 4.3, 0], 'scale': [0.32, 0.32, 0.32]},
+    'thirdperson_righthand': {'rotation': [90, 0, 0], 'translation': [0, 1.5, -2.6], 'scale': [0.45, 0.45, 0.45]},
+    'thirdperson_lefthand': {'rotation': [90, 0, 0], 'translation': [0, 1.5, -2.6], 'scale': [0.45, 0.45, 0.45]},
+}
 for name in SPRITES:
     if name == 'cut_thread':
         continue
     w(f'assets/{NS}/models/item/{name}.json' if name != 'tally_knot' else f'assets/{NS}/models/item/tally_knot.json',
-      {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{name}'},
+      {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{name}'}, 'display': HOLD,
        **({'overrides': [{'predicate': {f'{NS}:knot': v}, 'model': f'{NS}:item/tally_knot_{suffix}'}
                          for v, suffix in sorted(CUE_MODELS.items())]} if name == 'tally_knot' else {})})
 w(f'assets/{NS}/models/item/cut_thread.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/cut_thread'}})

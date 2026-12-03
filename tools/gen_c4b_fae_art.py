@@ -37,6 +37,8 @@ def grime(c, k):
 SKIN = [grime(c, 0.8) for c in MATERIALS['silverwood']]
 RAG = [grime(c, 0.7) for c in MATERIALS['burlap']]
 OAK = [grime(c, 0.85) for c in MATERIALS['hewn_oak']]
+REED = [grime(c, 0.95) for c in MATERIALS['parchment']]   # pale straw: the one pale warm thing on the fae
+HOLE = grime(MATERIALS['seasoned_timber'][0], 0.9)
 TIMBER = [grime(c, 0.9) for c in MATERIALS['seasoned_timber']]
 IRON = MATERIALS['wrought_iron']
 CHAR = MATERIALS['char']
@@ -108,20 +110,28 @@ def base():
     # shackle: ring and the trailing link (two links share it)
     box(px, 30, 10, 2, 1, 2, IRON, 2, 10)
     box(px, 30, 13, 1, 1, 2, IRON, 2, 11)
-    # reed pipe, two dark bands, a pale bead
-    box(px, 0, 22, 1, 1, 7, OAK, 3, 12)
-    box(px, 16, 22, 1, 1, 1, TIMBER, 1, 13, grain=0)
-    box(px, 20, 22, 1, 1, 1, BONE, 4, 14, grain=0)
+    # reed pipe: pale straw (the one pale warm thing on the fae, so it reads apart from the rag behind it), two dark bands, a bone bead
+    def pipe(face, a, j):
+        # three finger holes on the face turned out from the back (the unwrap's first strip) and on the one turned up
+        along = a if face in ('right', 'left') else j
+        return HOLE if face in ('right', 'top') and along in (2, 4, 6) else None
+    box(px, 0, 22, 1, 1, 9, REED, 3, 12, grain=0.08, fn=pipe)
+    box(px, 20, 22, 1, 1, 1, TIMBER, 1, 13, grain=0)
+    box(px, 24, 22, 1, 1, 1, BONE, 4, 14, grain=0)
     # bell chime: stem, crossbar, bell, three threads of unequal length
-    box(px, 24, 22, 1, 6, 1, TIMBER, 3, 15)
-    box(px, 28, 22, 7, 1, 1, OAK, 3, 16)
-    box(px, 44, 22, 1, 1, 1, BRASS, 3, 17, grain=0)
-    for k, (u, n) in enumerate(((48, 2), (52, 3), (56, 4))):
+    box(px, 28, 22, 1, 6, 1, TIMBER, 3, 15)
+    box(px, 32, 22, 7, 1, 1, OAK, 3, 16)
+    box(px, 48, 22, 1, 1, 1, BRASS, 3, 17, grain=0)
+    for k, (u, n) in enumerate(((52, 2), (56, 3), (60, 4))):
         box(px, u, 22, 1, n, 1, HEMP, 2, 18 + k, grain=0.1)
-    # jaw harp: iron fork (tine, bridge) and a brass tongue
-    box(px, 0, 30, 1, 1, 5, IRON, 3, 21)
-    box(px, 12, 30, 3, 1, 1, IRON, 3, 22)
-    box(px, 20, 30, 1, 1, 6, BRASS, 4, 23, grain=0)
+    # jaw harp (half-pixel boxes): thong, the iron bow (top, side, shoulder) and arm, the brass tongue and its trigger
+    box(px, 0, 34, 1, 1, 1, HEMP, 2, 21, grain=0)
+    box(px, 4, 34, 5, 1, 1, IRON, 4, 22, grain=0.1)
+    box(px, 16, 34, 1, 2, 1, IRON, 3, 23, grain=0)
+    box(px, 20, 34, 2, 1, 1, IRON, 3, 24, grain=0)
+    box(px, 26, 34, 1, 3, 1, IRON, 4, 25, grain=0.1)
+    box(px, 30, 34, 1, 7, 1, BRASS, 4, 26, grain=0)
+    box(px, 34, 34, 1, 1, 2, BRASS, 4, 27, grain=0)
     return px
 
 

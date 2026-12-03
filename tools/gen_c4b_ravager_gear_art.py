@@ -44,8 +44,10 @@ CIRON = pad(hexc(c) for c in ("#0c0c0c", "#1a1a1a", "#1e1e20", "#2a2a2e", "#4848
 
 # material: (ramp, base tone, grain)
 MAT = {
-    'RED2': (RED, 2, 0.10),
-    'RED1': (RED, 1, 0.10),
+    # The blanket's cloth (lq-247): both names sit on tone 3, so with the face shading the cloth runs #832027..#95272e and
+    # only a stray grain pixel reaches #4e281a. At tones 2 and 1 the flanks' far faces fell to the ramp's #150201: nearly black.
+    'RED2': (RED, 3, 0.10),
+    'RED1': (RED, 3, 0.10),
     'CGOLD2': (CGOLD, 2, 0.0),
     'CIRON3': (CIRON, 3, 0.08),
     'CIRON4': (CIRON, 4, 0.08),

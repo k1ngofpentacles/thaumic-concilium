@@ -24,6 +24,8 @@ public final class KnotCues {
     public static final long KEEP_TICKS = 40L;
     /** PROVISIONAL(c4c-knot-motes): the pale light of the fae palette (crystal_ordo's pale end). */
     public static final int LIGHT = 0xD9E6FF;
+    /** The motes' size (the host sparkle's scale) in the caller's own view and seen from outside. */
+    public static final float MOTE_FIRST = 0.15F, MOTE_THIRD = 0.35F;
     private static final int ANSWER_MOTES = 8;
     private static final int THIN_MOTES = 6;
 
@@ -73,26 +75,30 @@ public final class KnotCues {
         double yaw = Math.toRadians(firstPerson ? holder.getYRot() : holder.yBodyRot);
         double fx = -Math.sin(yaw), fz = Math.cos(yaw);        // facing
         double rx = -Math.cos(yaw), rz = -Math.sin(yaw);       // the holder's right
-        // first person: the hand in view, low in front of the eyes; otherwise the arm, at about chest height
-        double reach = firstPerson ? 0.6 : 0.45;
-        double side = firstPerson ? 0.4 : 0.35;
+        // first person: where the knot hangs in view, low at the right; otherwise below the fist, at the hip (the loop hangs there)
+        double reach = firstPerson ? 0.6 : 0.3;
+        double side = firstPerson ? 0.5 : 0.35;
         double x = holder.getX() + fx * reach + rx * side * s;
         double z = holder.getZ() + fz * reach + rz * side * s;
-        double y = firstPerson ? holder.getEyeY() - 0.4 : holder.getY() + holder.getBbHeight() * 0.6;
+        double y = firstPerson ? holder.getEyeY() - 0.4 : holder.getY() + holder.getBbHeight() * 0.4;
         var rng = level.random;
+        // The host's sparkle is drawn 0.2 blocks wide per unit of scale and doubles at mid life. In the own view the motes
+        // are 0.8 blocks from the eye, so a mote the size of the bead is scale 0.15; seen from outside, 0.35 (lq-247: at 1.0
+        // each was a puff as wide as the hand, and the rising ones crossed the upper half of the view).
+        float size = firstPerson ? MOTE_FIRST : MOTE_THIRD;
         if (cue == KnotCue.ANSWER) {
-            // light, rising out of the loop; friction 1 keeps the drift, gravity 0
+            // light, lifting out of the loop and slowing: it ends about a hand above the knot, at the edge of the view
             for (int i = 0; i < ANSWER_MOTES; i++) {
-                level.addParticle(new SparkleParticleOptions(LIGHT, 1.0F, i, 1.0F, 0.0F, 6, false),
-                        x + (rng.nextDouble() - 0.5) * 0.12, y + (rng.nextDouble() - 0.5) * 0.1, z + (rng.nextDouble() - 0.5) * 0.12,
-                        0.0, 0.025 + rng.nextDouble() * 0.015, 0.0);
+                level.addParticle(new SparkleParticleOptions(LIGHT, size, i, 0.9F, 0.0F, 5, false),
+                        x + (rng.nextDouble() - 0.5) * 0.1, y + (rng.nextDouble() - 0.5) * 0.08, z + (rng.nextDouble() - 0.5) * 0.1,
+                        0.0, 0.02 + rng.nextDouble() * 0.012, 0.0);
             }
         } else {
-            // light, falling: gentle gravity, and the particle's own fade ends it well before the ground (about 0.7 blocks of fall)
+            // light, falling: gentle gravity, and the particle's own fade ends it well before the ground
             for (int i = 0; i < THIN_MOTES; i++) {
-                level.addParticle(new SparkleParticleOptions(LIGHT, 1.0F, i, 1.0F, 0.03F, 5, false),
-                        x + (rng.nextDouble() - 0.5) * 0.12, y + (rng.nextDouble() - 0.5) * 0.1, z + (rng.nextDouble() - 0.5) * 0.12,
-                        0.0, -0.02, 0.0);
+                level.addParticle(new SparkleParticleOptions(LIGHT, size, i, 0.96F, 0.02F, 4, false),
+                        x + (rng.nextDouble() - 0.5) * 0.1, y + (rng.nextDouble() - 0.5) * 0.08, z + (rng.nextDouble() - 0.5) * 0.1,
+                        0.0, -0.01, 0.0);
             }
         }
     }

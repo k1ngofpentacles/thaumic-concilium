@@ -37,6 +37,8 @@ public final class GibbetCartModel {
     private final ModelPart pennant;
     private final ModelPart burst;
     private final ModelPart ruin;
+    private final ModelPart wheelL;
+    private final ModelPart wheelR;
 
     public GibbetCartModel(ModelPart root) {
         this.root = root;
@@ -57,6 +59,8 @@ public final class GibbetCartModel {
         this.pennant = root.getChild("pennant");
         this.burst = root.getChild("burst");
         this.ruin = root.getChild("ruin");
+        this.wheelL = root.getChild("wheel_l");
+        this.wheelR = root.getChild("wheel_r");
     }
 
     public static LayerDefinition createLayer() {
@@ -68,6 +72,24 @@ public final class GibbetCartModel {
      * swings the cage toward the back); the part's z angle is the sketch's negated.
      */
     public void pose(int state, float swayX, float swayZ) {
+        pose(state, swayX, swayZ, 0.0F, 0.0F, 0.0F);
+    }
+
+    /**
+     * As {@link #pose(int, float, float)}, with the wheels' turn and the bed's tilt. {@code rollLeft} and {@code rollRight} are radians
+     * rolled forward by the wheel on the cart's own left and right (looking along the pole). {@code pitch} is the radians the renderer
+     * has tipped the whole cart nose up about its axle: the cage hangs from a chain, so it is turned back by as much and stays plumb.
+     */
+    public void pose(int state, float swayX, float swayZ, float rollLeft, float rollRight, float pitch) {
+        pose0(state, swayX, swayZ);
+        // forward is the model's -z and up its -y, so a wheel whose top goes forward turns by a positive x angle; the part named
+        // wheel_r sits at the model's +x, which is the cart's own left (the renderer mirrors x)
+        wheelR.xRot = rollLeft;
+        wheelL.xRot = rollRight;
+        hang.xRot += pitch;
+    }
+
+    private void pose0(int state, float swayX, float swayZ) {
         boolean closed = state == 0;
         boolean opened = state == 1;
         boolean smashed = state >= 2;

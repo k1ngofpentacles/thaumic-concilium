@@ -2,6 +2,8 @@ package dev.movingcastle.thaumicconcilium.client.mob;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import dev.movingcastle.thaumicconcilium.client.FaeCageRenderer;
+import dev.movingcastle.thaumicconcilium.entity.FaeCage;
 import dev.movingcastle.thaumicconcilium.entity.mob.Fae;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -12,6 +14,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import org.joml.Vector3f;
 
 /**
  * The Small Folk (C4b look 1): {@link FaeModel} on {@code textures/entity/fae.png}. The chest slit is the fae's only state display:
@@ -25,6 +28,20 @@ public final class FaeRenderer extends MobRenderer<Fae, FaeModel> {
     public FaeRenderer(EntityRendererProvider.Context context) {
         super(context, new FaeModel(context.bakeLayer(TCModelLayers.FAE)), 0.3F);
         addLayer(new GlowLayer(this));
+    }
+
+    /** A caged fae is drawn where its cart's last draw put the cage (the cart eases steps and tips; see {@code FaeCageRenderer}). */
+    @Override
+    public void render(Fae fae, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+        Vector3f shift = fae.getVehicle() instanceof FaeCage cage ? FaeCageRenderer.riderShift(cage) : null;
+        if (shift == null) {
+            super.render(fae, yaw, partialTick, pose, buffers, light);
+            return;
+        }
+        pose.pushPose();
+        pose.translate(shift.x, shift.y, shift.z);
+        super.render(fae, yaw, partialTick, pose, buffers, light);
+        pose.popPose();
     }
 
     @Override

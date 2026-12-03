@@ -108,11 +108,20 @@ def add(parent, name, **kw):
 fixed = add(root, 'fixed')
 for x in (-18, 15):
     wheel = add(root, 'wheel_%s' % ('l' if x < 0 else 'r'), q=(x, 11, 0))
+    # A round plank wheel (lq-247). Eight planks, each as long as the wheel is wide and 2 R tan(pi/16) broad, turned in steps
+    # of 22.5 degrees: together they are a regular 16-sided disc whose corners stand only 2 percent proud of its flats.
+    # (Before: eight full SQUARES turned in steps of 11.25 degrees. A square's corners reach 1.41 R, so the rim had 32 teeth
+    # nearly 4 pixels deep and the wheel read as a gear.) Each plank is a hair thicker than the next one, so their faces
+    # never share a plane (no flicker) and the upright plank lies on top.
+    R = 9.2
+    BROAD = 2 * R * math.tan(math.pi / 16)
     for i in range(8):
-        add(wheel, 'slab%d' % i, q=(x, 11, 0), rot=(i * 11.25, 0, 0)).box((x, 1.8, -9.2), (3, 18.4, 18.4), 'TIMBER_D')
+        lift = 0.012 * (7 - i)
+        add(wheel, 'slab%d' % i, q=(x, 11, 0), rot=(i * 22.5, 0, 0)).box(
+            (x - lift, 11 - R, -BROAD / 2), (3 + 2 * lift, 2 * R, BROAD), 'TIMBER_D')
     for k, a in enumerate((0, 45)):
         add(wheel, 'strap%d' % k, q=(x, 11, 0), rot=(a * 2, 0, 0)).box((x - 0.3 if x < 0 else x + 2.8, 10, -8), (0.5, 2, 16), 'CIRON3')
-    fixed.box((x - 0.6 if x < 0 else x + 2.6, 8.5, -2.5), (1, 5, 5), 'CIRON4')
+    wheel.box((x - 0.6 if x < 0 else x + 2.6, 8.5, -2.5), (1, 5, 5), 'CIRON4')   # the hub cap: on the wheel, it turns with it
 fixed.box((-16, 10, -1), (32, 2, 2), 'CIRON3')
 fixed.box((-13, 13, -20), (26, 3, 40), 'TIMBER')
 for z in (-20.3, 19.3):

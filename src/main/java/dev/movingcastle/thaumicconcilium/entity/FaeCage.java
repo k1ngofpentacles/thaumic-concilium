@@ -345,10 +345,58 @@ public class FaeCage extends Entity {
 
     // ------------------------------------------------------------------------------------------------ tick and tow
 
+    // Client only: a plain Entity jumps to each position the server sends (every third tick), so the cart moved in bursts behind a
+    // ravager that glides. Glide to the sent position over the ticks until the next one, as vanilla's boat and minecart do (lq-247).
+    private int lerpSteps;
+    private double lerpX;
+    private double lerpY;
+    private double lerpZ;
+    private double lerpYRot;
+    private double lerpXRot;
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
+        lerpX = x;
+        lerpY = y;
+        lerpZ = z;
+        lerpYRot = yRot;
+        lerpXRot = xRot;
+        lerpSteps = steps;
+    }
+
+    @Override
+    public double lerpTargetX() {
+        return lerpSteps > 0 ? lerpX : getX();
+    }
+
+    @Override
+    public double lerpTargetY() {
+        return lerpSteps > 0 ? lerpY : getY();
+    }
+
+    @Override
+    public double lerpTargetZ() {
+        return lerpSteps > 0 ? lerpZ : getZ();
+    }
+
+    @Override
+    public float lerpTargetXRot() {
+        return lerpSteps > 0 ? (float) lerpXRot : getXRot();
+    }
+
+    @Override
+    public float lerpTargetYRot() {
+        return lerpSteps > 0 ? (float) lerpYRot : getYRot();
+    }
+
     @Override
     public void tick() {
         if (level().isClientSide) {
             super.tick();
+            if (lerpSteps > 0) {   // a parked cart: one compare
+                lerpPositionAndRotationStep(lerpSteps, lerpX, lerpY, lerpZ, lerpYRot, lerpXRot);
+                lerpSteps--;
+            }
             return;
         }
         boolean faeGone = hadFae && getPassengers().isEmpty();
