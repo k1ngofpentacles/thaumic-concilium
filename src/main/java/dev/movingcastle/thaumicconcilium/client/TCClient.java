@@ -125,7 +125,7 @@ public final class TCClient {
                     float left = Math.max(0.0F, max - (e.tickCount + pt));
                     return 0.2 + 0.6 * (left / max);
                 }, true));
-        event.registerEntityRenderer(TCEntities.FLURRY_SHOT.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(TCEntities.FLURRY_SHOT.get(), FlurryShotRenderer::new);
         event.registerEntityRenderer(TCEntities.WARP_CHARGE.get(), WarpChargeRenderer::new);
         event.registerEntityRenderer(TCEntities.THICK_TAINT_BOTTLE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(TCEntities.CLEAR_WATER_BOTTLE.get(), ThrownItemRenderer::new);

@@ -3,7 +3,10 @@ package dev.movingcastle.thaumicconcilium.entity;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.thaumicconcilium.registry.TCEntities;
+import dev.movingcastle.thaumicconcilium.spell.CoolingFx;
+import net.minecraft.sounds.SoundEvent;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -43,6 +46,8 @@ public class FlurryShot extends ThrowableItemProjectile {
     private float damage = -1.0F;
     /** Slowness strength applied on hit (Alchemist's Spree with primal essence); 0 for none. */
     private int frost;
+    /** Client only: where the wand tip was relative to the start position; not saved, not synced. */
+    private Vec3 tipOffset;
 
     public FlurryShot(EntityType<? extends FlurryShot> type, Level level) {
         super(type, level);
@@ -58,9 +63,40 @@ public class FlurryShot extends ThrowableItemProjectile {
         shot.payload = payload;
         shot.shoot(direction.x, direction.y, direction.z, speed, shard ? 1.0F : 1.0F);
         level.addFreshEntity(shot);
-        level.playSound(null, at.x, at.y, at.z, shard ? SoundEvents.GLASS_HIT : SoundEvents.ARROW_SHOOT,
+        level.playSound(null, at.x, at.y, at.z, throwSound(shard),
                 caster.getSoundSource(), shard ? 0.4F : 0.5F,
                 shard ? 1.0F + level.random.nextFloat() * 0.1F : 0.4F / (level.random.nextFloat() * 0.4F + 0.8F));
+    }
+
+    /** The sound of a throw: the host's copy of the original's {@code thaumcraft:ice} for a shard, a bow shot for a snowball. */
+    public static SoundEvent throwSound(boolean shard) {
+        return shard ? TTSounds.ICE.get() : SoundEvents.ARROW_SHOOT;
+    }
+
+    /** Client only in effect: where the wand tip was, relative to the shot's start (null: draw it where it is). */
+    public void setTipOffset(Vec3 offset) {
+        this.tipOffset = offset;
+    }
+
+    public Vec3 getTipOffset() {
+        return this.tipOffset;
+    }
+
+    /** The shift to draw this shot at, fading from the tip offset to nothing over three ticks; zero when no offset is set. */
+    public Vec3 drawOffset(float partialTick) {
+        return this.tipOffset == null ? Vec3.ZERO : this.tipOffset.scale(CoolingFx.tipOffsetScale(this.tickCount, partialTick));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.level().isClientSide && this.isShard()) {
+            Vec3 shift = this.drawOffset(1.0F);
+            Vec3 prev = new Vec3(this.xo, this.yo, this.zo);
+            Vec3 mid = prev.add(this.position()).scale(0.5);
+            this.level().addParticle(ParticleTypes.SNOWFLAKE, prev.x + shift.x, prev.y + shift.y, prev.z + shift.z, 0.0, 0.0, 0.0);
+            this.level().addParticle(ParticleTypes.SNOWFLAKE, mid.x + shift.x, mid.y + shift.y, mid.z + shift.z, 0.0, 0.0, 0.0);
+        }
     }
 
     /**
@@ -102,6 +138,14 @@ public class FlurryShot extends ThrowableItemProjectile {
             ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, this.getItem());
             for (int i = 0; i < 8; i++) {
                 this.level().addParticle(particle, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+            }
+            if (this.isShard()) {
+                for (int i = 0; i < CoolingFx.PUFF_COUNT; i++) {
+                    this.level().addParticle(ParticleTypes.SNOWFLAKE, this.getX(), this.getY(), this.getZ(),
+                            (this.random.nextDouble() - 0.5) * 2.0 * CoolingFx.PUFF_SPEED,
+                            (this.random.nextDouble() - 0.5) * 2.0 * CoolingFx.PUFF_SPEED,
+                            (this.random.nextDouble() - 0.5) * 2.0 * CoolingFx.PUFF_SPEED);
+                }
             }
         }
     }

@@ -207,6 +207,13 @@ Kept as the original (user, 2026-12-03, lq-183): a Destabilized Crystal takes ev
 (original `DestabilizedCrystalBlock.onBlockActivated`, lines 90-102, returns true for every item), so the Vis Conductor is
 started away from the cluster and bound from beyond block reach, up to ten blocks.
 
+Cooling frost from the wand (0.38.3, lq-198/lq-205; look card E-1 (a)): each shot is drawn from the wand's tip (Castle
+Lib's `CastTip`, 0.7.9.6+) and slides onto its real path within three ticks, in third and first person; the server path,
+count, speed and damage are unchanged. A frost shard plays Thaumaturge's ice sound again (the original's `thaumcraft:ice`,
+`CoolingFoci.java:80`; the port had a glass hit). Additions (deviations): a cold mist at the tip while spraying and for
+half a second after letting go, a vapour trail behind each shard, a frost puff where a shard lands. Client only; nothing
+runs while nobody casts (one empty-map check a tick). Not yet seen in game; the look goes to the user through the chief.
+
 ## Phase 6b: monitors and machines (0.7.0)
 
 | Area | Status | Notes |

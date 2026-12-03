@@ -39,13 +39,14 @@ versionRange = "[1.1.1,1.2)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Concilium compiles against Castle Lib: mob casting, and the Cooling frost from the wand tip (CastTip, needs 0.7.9.6).
 # S4: the Quicksilver Crucible page shows the elemental in an `entity:` construct cell, which only Castle Lib's hook can draw
-# (without it that cell crashes the host book). Data only; no compile dependency.
+# (without it that cell crashes the host book).
 # Castle Lib also draws the research tab background as one copy, from assets/thaumicconcilium/castlelib/research_backgrounds.json.
 [[dependencies.thaumicconcilium]]
 modId = "castlelib"
 type = "required"
-versionRange = "[0.6.0,)"
+versionRange = "[0.7.9.6,)"
 ordering = "AFTER"
 side = "BOTH"
 
