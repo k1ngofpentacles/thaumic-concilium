@@ -62,6 +62,11 @@ public final class TCDataComponents {
             COMPONENTS.registerComponentType("syringe", b -> b.persistent(dev.movingcastle.thaumicconcilium.item.DrainageSyringe.State.CODEC)
                     .networkSynchronized(dev.movingcastle.thaumicconcilium.item.DrainageSyringe.State.STREAM_CODEC));
 
+    /** C4c: a Tally Knot's (or Cut Thread's) owner, serial and clocks. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.movingcastle.thaumicconcilium.fae.TallyKnot.Knot>> KNOT =
+            COMPONENTS.registerComponentType("knot", b -> b.persistent(dev.movingcastle.thaumicconcilium.fae.TallyKnot.Knot.CODEC)
+                    .networkSynchronized(dev.movingcastle.thaumicconcilium.fae.TallyKnot.Knot.STREAM_CODEC));
+
     private TCDataComponents() {
     }
 }

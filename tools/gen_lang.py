@@ -56,6 +56,10 @@ for e, orig in [('compressed_blast',None),('positive_burst_orb','PositiveBurstOr
 for s in json.load(open(f'src/main/resources/assets/{NS}/sounds.json')):
     L[f'subtitles.{NS}.{s}'] = s.replace('_', ' ').replace('.', ' ').capitalize()
 L[f'subtitles.{NS}.bulwark_windup'] = 'Bulwark winds up'
+L[f'subtitles.{NS}.knot_answer'] = 'Tally Knot answers'
+L[f'subtitles.{NS}.knot_thin'] = 'Tally Knot gutters'
+L[f'subtitles.{NS}.knot_cult'] = 'Thread draws taut'
+L[f'subtitles.{NS}.knot_empty'] = 'Bead slides down a thread'
 
 # ---------------------------------------------------------------- phase 2
 def join(*parts): return '<BR><BR>'.join(x for x in parts if x)
@@ -536,10 +540,22 @@ L[f'item.{NS}.fae_spawn_egg'] = 'Small Folk Spawn Egg'
 L[f'entity.{NS}.fae_cage'] = 'Fae Cage'
 L[f'item.{NS}.fae_caravan_spawner'] = 'Fae Caravan'
 L[f'item.{NS}.fae_caravan_spawner.desc'] = 'Creative only'
+# C4c part 1: the Tally Knot and the Cut Thread (our own text)
+L[f'item.{NS}.tally_knot'] = 'Tally Knot'
+L[f'item.{NS}.cut_thread'] = 'Cut Thread'
+L[f'{NS}.tooltip.knot_owner'] = 'Tied for %s'
+L[f'{NS}.tooltip.knot_resting'] = 'Resting'
+L[f'{NS}.tooltip.knot_frayed'] = 'Frayed'
+L[f'{NS}.tooltip.cut_thread'] = 'A keepsake. It calls nothing.'
 L[f'research.{NS}.fae.title'] = 'Small Folk'
 L[f'research.{NS}.fae.stage_0'] = (
     'The crimson keep small folk in cages, and where the cult passes they carry them. Each is a living wellspring of vis: it '
-    'draws the aura in, spends it on small wards and bolts, and gives some of it back to the air about it.')
+    'draws the aura in, spends it on small wards and bolts, and gives some of it back to the air about it. <BR>A small one '
+    'freed while one of its captors still lives will stay with whoever freed it for a day, following and warding. At '
+    'the day\'s end, or when you send it away, it leaves and ties a Tally Knot for its friend. One that dies in that day leaves '
+    'only a cut thread. <BR>Raised, the knot calls one of the Small Folk for a short while, for a share of the land\'s vis '
+    'and a small sweet gift of food. It will not answer where the land is thin, where the cult is near, or when you have '
+    'nothing to give, and it rests between calls. A small one killed while called leaves the knot frayed for a day.')
 L[f'entity.{NS}.crimson_orb'] =o('entity.ThaumicConcilium.CrimsonOrbEntity.name')
 L[f'entity.{NS}.ethereal_shackles'] = 'Ethereal Shackles'
 

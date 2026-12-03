@@ -65,6 +65,23 @@ public final class TCConfig {
             .comment("Percent chance that a lesser crimson portal's wave also sends out a fae caravan (one per portal; never where the aura base is 0; at most one per 256 blocks)")
             .defineInRange("mobs.faeCaravanShare", 10, 0, 100);
 
+    /** PROVISIONAL(fae3-token-cost) */
+    public static final ModConfigSpec.IntValue KNOT_COST = B
+            .comment("Vis a Tally Knot call drains from the caller's chunk (also the least the chunk must hold).")
+            .defineInRange("fae.knotCallVisCost", 40, 0, 1000);
+    /** PROVISIONAL(fae3-token-cooldown) */
+    public static final ModConfigSpec.IntValue KNOT_COOLDOWN = B
+            .comment("Ticks a Tally Knot rests after a call (12000 = 10 minutes).")
+            .defineInRange("fae.knotRestTicks", 12000, 0, 1728000);
+    /** PROVISIONAL(fae3-token-length) */
+    public static final ModConfigSpec.IntValue KNOT_LENGTH = B
+            .comment("Ticks a called fae stays and helps (400 = 20 seconds).")
+            .defineInRange("fae.knotCallTicks", 400, 20, 24000);
+    /** PROVISIONAL(fae3-crimson-radius) */
+    public static final ModConfigSpec.IntValue KNOT_CRIMSON_RADIUS = B
+            .comment("A Tally Knot call is refused while a crimson cultist is within this many blocks.")
+            .defineInRange("fae.knotCrimsonRadius", 32, 1, 256);
+
     public static final ModConfigSpec.DoubleValue DRUM_RADIUS_MULTIPLIER = B
             .comment("Drum stance (casting bracelet in the main hand, a drum in the off hand): while the drum is being played (the use key",
                     "held) the area radius of the stance's cast is multiplied by this. Server-side. 1 turns the bonus off.")

@@ -110,6 +110,15 @@ public final class TCCommands {
                                                         .executes(TCCommands::crystal)))))
                         // Phase 6b: lithograph the player, watching themselves (the HUD without the bed operation).
                         .then(Commands.literal("lithograph").executes(TCCommands::lithograph))
+                        // C4c: the Tally Knot in a given state, and a fae companion for N seconds.
+                        .then(Commands.literal("knot")
+                                .then(Commands.argument("state", StringArgumentType.word())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("ready", "resting", "frayed", "dead", "cut"), b))
+                                        .executes(TCCommands::knot)))
+                        .then(Commands.literal("companion")
+                                .then(Commands.argument("seconds", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100000))
+                                        .executes(c -> companion(c.getSource().getPlayerOrException(),
+                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"), c.getSource()))))
                         // U-2 (render harness, QA): lithographed, slot 1 watching the Red-Powered Mind at pos, slot 2 yourself.
                         .then(Commands.literal("lithograph_mind")
                                 .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
@@ -316,6 +325,28 @@ public final class TCCommands {
     private static int guard(CommandContext<CommandSourceStack> ctx, String what, int n) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         dev.movingcastle.thaumicconcilium.spell.Riposte.qa(ctx.getSource().getPlayerOrException(), what, n);
         ctx.getSource().sendSuccess(() -> Component.literal("QA: guard " + what), false);
+        return 1;
+    }
+
+    private static int knot(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        String state = StringArgumentType.getString(ctx, "state");
+        if (!dev.movingcastle.thaumicconcilium.fae.FaeQa.knot(player, state)) {
+            ctx.getSource().sendFailure(Component.literal("QA: state must be ready, resting, frayed, dead or cut"));
+            return 0;
+        }
+        ctx.getSource().sendSuccess(() -> Component.literal("QA: gave a " + state + " knot"), false);
+        return 1;
+    }
+
+    /** {@code qa companion <seconds>}; public so a GameTest can call it. */
+    public static int companion(ServerPlayer player, int seconds, CommandSourceStack source) {
+        var fae = dev.movingcastle.thaumicconcilium.fae.FaeQa.companion(player, seconds);
+        if (fae == null) {
+            source.sendFailure(Component.literal("QA: could not spawn the companion"));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("QA: a companion for " + seconds + " seconds"), false);
         return 1;
     }
 

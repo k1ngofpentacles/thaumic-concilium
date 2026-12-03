@@ -467,7 +467,7 @@ public class FaeCage extends Entity {
         Fae.teach(sp);
         // its gift: one essentia crystal, as the death drop (PROVISIONAL(c4a-crystal): auram)
         spawnAtLocation(EssentiaCrystalFactory.of(level().registryAccess(), TTAspects.AURAM));
-        onFaeFreed(sp);
+        onFaeFreed(sp, fae);
         setOpenState(1);   // kept, open (C4b)
         fae.beFreed(sp, true, from);
         return InteractionResult.SUCCESS;
@@ -501,8 +501,14 @@ public class FaeCage extends Entity {
         raiseAlarm(attacker.getUUID());
     }
 
-    /** A player freed the fae. No state change: a free needs both Bulwarks dead, so the caravan is already in Rout or Guard (C4b). */
-    public void onFaeFreed(Player freer) {
+    /**
+     * A player freed the fae. No state change: a free needs both Bulwarks dead, so the caravan is already in Rout or Guard (C4b).
+     * A bold free (the ravager lived) goes on to the companion routing (C4c); it runs before {@code beFreed}, which picks the goal.
+     */
+    public void onFaeFreed(Player freer, Fae fae) {
+        if (fae.isBoldFree() && freer instanceof ServerPlayer sp) {
+            dev.movingcastle.thaumicconcilium.fae.FaeCompanion.onBoldFree(sp, fae);
+        }
     }
 
     /** One of the caravan's Bulwarks died: when none other of the caravan lives, ROUT, if the ravager lives. */

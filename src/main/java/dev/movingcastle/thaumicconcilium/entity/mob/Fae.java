@@ -107,6 +107,10 @@ public class Fae extends PathfinderMob {
      */
     @Override
     public void tick() {
+        if (discardOnLoad && !level().isClientSide) {
+            discard();
+            return;
+        }
         super.tick();
         if (!level().isClientSide && tickCount % 20 == 0 && !isLit() && !isCaged()) {
             refreshLit();
@@ -195,6 +199,86 @@ public class Fae extends PathfinderMob {
         tag.putBoolean("Freed", freed);
         tag.putBoolean("BoldFree", boldFree);
         tag.putBoolean("HelpOwed", helpOwed);
+        if (companionOf != null) {
+            tag.putUUID("CompanionOf", companionOf);
+        }
+        if (summoned) {
+            tag.putBoolean("Summoned", true);
+            tag.putInt("KnotSerial", knotSerial);
+            if (summonedBy != null) {
+                tag.putUUID("SummonedBy", summonedBy);
+            }
+        }
+    }
+
+    /** C4c part 3: a fae called with a Tally Knot (not persistent, no drops, no xp, no refund; discarded if found on load). */
+    private boolean summoned;
+    @org.jetbrains.annotations.Nullable
+    private java.util.UUID summonedBy;
+    private int knotSerial;
+    private boolean discardOnLoad;
+
+    public boolean isSummoned() {
+        return summoned;
+    }
+
+    @org.jetbrains.annotations.Nullable
+    public java.util.UUID getSummonedBy() {
+        return summonedBy;
+    }
+
+    public int getKnotSerial() {
+        return knotSerial;
+    }
+
+    /** Makes this fae a called one for {@code caller} (knot serial {@code serial}); it is uncaged and gets the call goal. */
+    public void beSummoned(ServerPlayer caller, int serial) {
+        summoned = true;
+        summonedBy = caller.getUUID();
+        knotSerial = serial;
+        refunded = true;   // a call always nets a loss of vis: no refund, ever
+        setCaged(false);
+        goalSelector.addGoal(0, new dev.movingcastle.thaumicconcilium.fae.SummonedGoal(this, caller.getUUID()));
+    }
+
+    @Override
+    protected int getBaseExperienceReward() {
+        return summoned ? 0 : super.getBaseExperienceReward();
+    }
+
+    /** C4c: the owner of this companion fae; null for every other fae. */
+    @org.jetbrains.annotations.Nullable
+    private java.util.UUID companionOf;
+
+    @org.jetbrains.annotations.Nullable
+    public java.util.UUID getCompanionOf() {
+        return companionOf;
+    }
+
+    /** Marks this fae as the companion of {@code owner}; call before {@link #beFreed} (which then adds the companion goal). */
+    public void setCompanionOf(@org.jetbrains.annotations.Nullable java.util.UUID owner) {
+        this.companionOf = owner;
+    }
+
+    /** Pays the unspent vis back to the chunk once (the day's end, a release). */
+    public void refundOnce() {
+        if (!level().isClientSide && !refunded) {
+            refunded = true;
+            FaeGiveBack.refund(this);
+        }
+    }
+
+    /** C4c: the owner uses the companion with an empty main hand while crouching: its day ends early (K2). */
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (companionOf != null && hand == net.minecraft.world.InteractionHand.MAIN_HAND && player.getUUID().equals(companionOf)
+                && player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
+            if (!level().isClientSide && player instanceof ServerPlayer sp) {
+                dev.movingcastle.thaumicconcilium.fae.FaeCompanion.end(sp, this, dev.movingcastle.thaumicconcilium.fae.FaeCompanion.Reason.RELEASE);
+            }
+            return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        return super.mobInteract(player, hand);
     }
 
     @Override
@@ -211,7 +295,18 @@ public class Fae extends PathfinderMob {
         freed = tag.getBoolean("Freed");
         boldFree = tag.getBoolean("BoldFree");
         helpOwed = tag.getBoolean("HelpOwed");
-        if (freed && !isCaged()) {
+        if (tag.getBoolean("Summoned")) {
+            // a called fae saved by a chunk save is never kept: discarded on its first tick
+            discardOnLoad = true;
+            return;
+        }
+        if (tag.hasUUID("CompanionOf")) {
+            companionOf = tag.getUUID("CompanionOf");
+        }
+        if (freed && !isCaged() && companionOf != null) {
+            helpOwed = false;
+            goalSelector.addGoal(0, new dev.movingcastle.thaumicconcilium.fae.CompanionGoal(this, companionOf));
+        } else if (freed && !isCaged()) {
             // Goals are not saved (triage c4a row 3): a fae saved while freed goes straight to its flight; the help's refund is paid
             // when the flight starts if the help had not finished.
             goalSelector.addGoal(0, new FreedGoal(this, helpOwed, position(), HELP_TICKS));
@@ -230,11 +325,15 @@ public class Fae extends PathfinderMob {
     public void beFreed(@org.jetbrains.annotations.Nullable Player freer, boolean help, Vec3 from) {
         setCaged(false);
         freed = true;
-        helpOwed = help;
+        helpOwed = help && companionOf == null;
         if (help && freer != null) {
             castMove("ward", freer);
         }
-        goalSelector.addGoal(0, new FreedGoal(this, help, from, 0));
+        if (companionOf != null) {
+            goalSelector.addGoal(0, new dev.movingcastle.thaumicconcilium.fae.CompanionGoal(this, companionOf));
+        } else {
+            goalSelector.addGoal(0, new FreedGoal(this, help, from, 0));
+        }
     }
 
     /** Help, then flee; after that it can no longer be used and the usual goals take over. */
@@ -355,9 +454,19 @@ public class Fae extends PathfinderMob {
     /** The unspent budget in vis goes back once, through the aura's capacity cap, and the budget is emptied. */
     @Override
     public void die(DamageSource source) {
+        if (summoned) {
+            if (!level().isClientSide) {
+                dev.movingcastle.thaumicconcilium.fae.KnotCall.onSummonedDied(this);
+            }
+            super.die(source);
+            return;
+        }
         if (!level().isClientSide && !refunded) {
             refunded = true;
             FaeGiveBack.refund(this);
+        }
+        if (!level().isClientSide && companionOf != null) {
+            dev.movingcastle.thaumicconcilium.fae.FaeCompanion.onCompanionDied(this);
         }
         super.die(source);
     }
@@ -366,6 +475,9 @@ public class Fae extends PathfinderMob {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
+        if (summoned) {
+            return;
+        }
         spawnAtLocation(EssentiaCrystalFactory.of(level.registryAccess(), TTAspects.AURAM));
     }
 

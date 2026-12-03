@@ -33,5 +33,6 @@ public final class TCNetwork {
         registrar.playToClient(AegisCoverPayload.TYPE, AegisCoverPayload.STREAM_CODEC, AegisCoverPayload::handle);
         registrar.playToClient(BloodBurstPayload.TYPE, BloodBurstPayload.STREAM_CODEC, BloodBurstPayload::handle);
         registrar.playToClient(TaintBurstPayload.TYPE, TaintBurstPayload.STREAM_CODEC, TaintBurstPayload::handle);
+        registrar.playToClient(KnotCuePayload.TYPE, KnotCuePayload.STREAM_CODEC, KnotCuePayload::handle);
     }
 }

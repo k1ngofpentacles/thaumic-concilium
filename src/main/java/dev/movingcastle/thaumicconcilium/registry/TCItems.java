@@ -86,6 +86,12 @@ public final class TCItems {
     public static final DeferredItem<Item> NETHER_MEMBRANE = ITEMS.register("nether_membrane",
             () -> new Item(new Item.Properties().fireResistant()));
 
+    // ---------------------------------------------------------------- C4c part 1
+    public static final DeferredItem<dev.movingcastle.thaumicconcilium.fae.TallyKnot> TALLY_KNOT = ITEMS.register("tally_knot",
+            () -> new dev.movingcastle.thaumicconcilium.fae.TallyKnot(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<dev.movingcastle.thaumicconcilium.fae.CutThread> CUT_THREAD = ITEMS.register("cut_thread",
+            () -> new dev.movingcastle.thaumicconcilium.fae.CutThread(new Item.Properties().stacksTo(1)));
+
     // ---------------------------------------------------------------- phase 6a
     /** Original: resource meta 2, shed by a Hex of Predictability while it works a transmutation. */
     public static final DeferredItem<Item> VOID_SLAG = ITEMS.register("void_slag", () -> new Item(new Item.Properties()));
