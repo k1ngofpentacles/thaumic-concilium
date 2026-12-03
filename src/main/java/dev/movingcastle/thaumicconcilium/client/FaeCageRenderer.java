@@ -44,9 +44,16 @@ public class FaeCageRenderer extends EntityRenderer<FaeCage> {
         pose.scale(1.0F, 0.4F, 1.0F);
         blocks.renderSingleBlock(FLOOR, pose, buffers, light, o);
         pose.popPose();
+        int open = cage.openState();   // 0 closed, 1 open (front wall left out), 2 broken (no bars; the floor stays)
+        if (open == 2) {
+            pose.popPose();
+            return;
+        }
         // walls: north and south panes run along x, west and east along z
         wall(pose, buffers, light, BARS_X, -0.5F, 0.1F, -1.0F);
-        wall(pose, buffers, light, BARS_X, -0.5F, 0.1F, 0.0F);
+        if (open == 0) {
+            wall(pose, buffers, light, BARS_X, -0.5F, 0.1F, 0.0F);
+        }
         wall(pose, buffers, light, BARS_Z, -1.0F, 0.1F, -0.5F);
         wall(pose, buffers, light, BARS_Z, 0.0F, 0.1F, -0.5F);
         // roof: a straight pane laid flat

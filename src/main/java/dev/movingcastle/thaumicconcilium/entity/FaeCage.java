@@ -13,6 +13,8 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -70,8 +72,152 @@ public class FaeCage extends Entity {
         super(type, level);
     }
 
+    /** 0 closed, 1 open (freed or the fae killed), 2 broken (smashed). Synced for the renderer. */
+    private static final EntityDataAccessor<Byte> OPEN_STATE = SynchedEntityData.defineId(FaeCage.class, EntityDataSerializers.BYTE);
+    /** PROVISIONAL(c4b-alarm): ticks an Alarm lasts after the last strike or escape. */
+    public static final int ALARM_TICKS = 200;
+
+    private CaptorState state = CaptorState.GUARD;
+    private long alarmUntil;
+    private UUID alarmQuarry;
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(OPEN_STATE, (byte) 0);
+    }
+
+    public int openState() {
+        return entityData.get(OPEN_STATE);
+    }
+
+    private void setOpenState(int v) {
+        entityData.set(OPEN_STATE, (byte) v);
+    }
+
+    public CaptorState state() {
+        return state;
+    }
+
+    /** Sets the captor state (events only, no polling). Leaving ALARM forgets its quarry. */
+    public void setState(CaptorState to) {
+        if (to != state) {
+            postA = null;   // Guard posts are fixed when a state begins (read lazily by the first escort that asks)
+            postB = null;
+        }
+        state = to;
+        if (to != CaptorState.ALARM) {
+            alarmUntil = 0L;
+            alarmQuarry = null;
+            hunter = null;
+        } else if (alarmUntil <= level().getGameTime()) {
+            alarmUntil = level().getGameTime() + ALARM_TICKS;   // a direct ALARM gets its full span (triage c4b row 2)
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ escorts (C4b part 2)
+
+    private static final double FLANK = 2.5;
+    private Vec3 postA;
+    private Vec3 postB;
+    private UUID hunter;
+
+    /** The cached "a player within 48" flag (refreshed at most every 20 ticks by the cage's own tick). */
+    public boolean playerNear() {
+        return playerNear;
+    }
+
+    private Vec3 flank(boolean a) {
+        double yaw = getYRot() * Mth.DEG_TO_RAD;
+        // guard A's side is +x when the cage faces +z (where spawnCaravan puts guard A); the cage faces its ravager, so A is on the
+        // side seen as "right" by someone looking along the tow from the ravager's far end (forward is (-sin, cos))
+        double rx = Math.cos(yaw);
+        double rz = Math.sin(yaw);
+        double s = a ? FLANK : -FLANK;   // guard A right, guard B left
+        return new Vec3(getX() + rx * s, getY(), getZ() + rz * s);
+    }
+
+    /** The post of one of this caravan's Bulwarks: the live flank point in MARCH, fixed points in every other state. */
+    public Vec3 post(Entity guard) {
+        boolean a = guard.getUUID().equals(guardA);
+        if (state == CaptorState.MARCH) {
+            return flank(a);
+        }
+        if (postA == null) {
+            postA = flank(true);
+            postB = flank(false);
+        }
+        Vec3 fixed = a ? postA : postB;
+        return new Vec3(fixed.x, getY(), fixed.z);   // fixed on the ground plane; the height follows the cage (it may still be settling)
+    }
+
+    /** The cause of the Alarm as a loaded entity, or null. */
+    public Entity quarryEntity() {
+        UUID q = alarmQuarry();
+        return q == null || level().isClientSide ? null : ((ServerLevel) level()).getEntity(q);
+    }
+
+    /** The Alarm's hunter: the living Bulwark nearer the quarry (chosen once, kept until it dies or the Alarm ends); null outside Alarm. */
+    public UUID hunter() {
+        if (state != CaptorState.ALARM) {
+            return null;
+        }
+        if (hunter != null && ((ServerLevel) level()).getEntity(hunter) instanceof LivingEntity h && h.isAlive()) {
+            return hunter;
+        }
+        hunter = null;
+        Entity q = quarryEntity();
+        if (q == null) {
+            return null;
+        }
+        double best = Double.MAX_VALUE;
+        for (UUID id : new UUID[]{guardA, guardB}) {
+            if (id != null && ((ServerLevel) level()).getEntity(id) instanceof LivingEntity g && g.isAlive()) {
+                double d = g.distanceToSqr(q);
+                if (d < best) {
+                    best = d;
+                    hunter = id;
+                }
+            }
+        }
+        return hunter;
+    }
+
+    /** The cause of the current Alarm: the striker's UUID (cage struck) or the fae's (smashed out); null outside Alarm. For part 2. */
+    public UUID alarmQuarry() {
+        return state == CaptorState.ALARM ? alarmQuarry : null;
+    }
+
+    public long alarmUntil() {
+        return alarmUntil;
+    }
+
+    /** Raises (or restarts) Alarm for {@code quarry} when at least one Bulwark of the caravan lives. */
+    private void raiseAlarm(UUID quarry) {
+        if (!anyGuardAlive(null)) {
+            return;
+        }
+        state = CaptorState.ALARM;
+        alarmUntil = level().getGameTime() + ALARM_TICKS;
+        alarmQuarry = quarry;
+        escorts();
+    }
+
+    /** Whether a Bulwark other than {@code except} is loaded and alive (an unloaded one does not count). */
+    private boolean anyGuardAlive(Entity except) {
+        for (UUID id : new UUID[]{guardA, guardB}) {
+            if (id != null && (except == null || !id.equals(except.getUUID()))
+                    && ((ServerLevel) level()).getEntity(id) instanceof LivingEntity g && g.isAlive()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The state or its quarry changed: the escort goals read the cage every tick, so only the hunter pick is dropped when it is gone. */
+    void escorts() {
+        if (hunter != null && !(((ServerLevel) level()).getEntity(hunter) instanceof LivingEntity h && h.isAlive())) {
+            hunter = null;
+        }
     }
 
     // ------------------------------------------------------------------------------------------------ caravan
@@ -88,10 +234,13 @@ public class FaeCage extends Entity {
         level.addFreshEntity(cage);
         cage.ravager = rav.getUUID();
         cage.lastRavager = rav.position();
+        rav.getPersistentData().putUUID(CaravanLoopGoal.TAG_CAGE, cage.getUUID());   // the loop goal and the gated targets find the cage by it
         CrimsonBulwark a = (CrimsonBulwark) place(level, TCEntities.CRIMSON_BULWARK.get().create(level), base.x + 2.5, base.y, base.z - 1.0);
         CrimsonBulwark b = (CrimsonBulwark) place(level, TCEntities.CRIMSON_BULWARK.get().create(level), base.x - 2.5, base.y, base.z - 1.0);
         a.addTag(GUARD_TAG_PREFIX + cage.getUUID());
         b.addTag(GUARD_TAG_PREFIX + cage.getUUID());
+        CaravanEscortGoal.attach(a);   // tagged after joining, so the join listener missed them (a reload re-adds on join)
+        CaravanEscortGoal.attach(b);
         cage.guardA = a.getUUID();
         cage.guardB = b.getUUID();
         Fae fae = TCEntities.FAE.get().create(level);
@@ -163,17 +312,25 @@ public class FaeCage extends Entity {
             super.tick();
             return;
         }
-        if (hadFae && getPassengers().isEmpty()) {
-            discard();   // the fae died or left, near a player or not (triage c4a row 10)
-            return;
+        boolean faeGone = hadFae && getPassengers().isEmpty();
+        if (faeGone && openState() == 0) {
+            setOpenState(1);   // the fae was killed or left without a free or a smash: the cage stands open
         }
         long now = level().getGameTime();
         if (now >= nextPlayerCheck) {
             playerNear = level().hasNearbyAlivePlayer(getX(), getY(), getZ(), ACTIVE_RANGE);
             nextPlayerCheck = now + 20;
+            if (faeGone && !ravagerAlive() && state != CaptorState.ALARM) {
+                discard();   // an empty cage whose ravager is dead (or unloaded) has no captors left to serve (C4b; review: not
+                             // while a charge in Alarm takes the ravager beyond tow range)
+                return;
+            }
         }
         if (!playerNear) {
             return;
+        }
+        if (state == CaptorState.ALARM && now >= alarmUntil) {
+            setState(CaptorState.GUARD);   // the one compare that ends an Alarm
         }
         super.tick();
         tow();
@@ -218,12 +375,14 @@ public class FaeCage extends Entity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (level().isClientSide || isRemoved() || !(source.getEntity() instanceof Player attacker)) {
+        if (level().isClientSide || isRemoved() || openState() != 0 || !(source.getEntity() instanceof Player attacker)) {
             return false;
         }
         Fae fae = fae();
         if (fae != null && hitsFaeThroughBars(source, fae)) {
-            return fae.hurt(source, amount);   // aimed at the fae: it can be hit through the bars (Kill)
+            boolean hit = fae.hurt(source, amount);   // aimed at the fae: it can be hit through the bars (Kill)
+            onStruck(attacker);   // still a strike on the cage for the captors (C4b review)
+            return hit;
         }
         health -= amount;
         if (health <= 0.0F) {
@@ -253,7 +412,7 @@ public class FaeCage extends Entity {
     /** Free: an empty hand on the cage with no living Bulwark of the caravan within 16 blocks. With guards near nothing happens. */
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (level().isClientSide || !(player instanceof ServerPlayer sp) || hand != InteractionHand.MAIN_HAND
+        if (level().isClientSide || openState() != 0 || !(player instanceof ServerPlayer sp) || hand != InteractionHand.MAIN_HAND
                 || !player.getItemInHand(hand).isEmpty() || guardsNear()) {
             return InteractionResult.PASS;
         }
@@ -269,7 +428,7 @@ public class FaeCage extends Entity {
         // its gift: one essentia crystal, as the death drop (PROVISIONAL(c4a-crystal): auram)
         spawnAtLocation(EssentiaCrystalFactory.of(level().registryAccess(), TTAspects.AURAM));
         onFaeFreed(sp);
-        discard();
+        setOpenState(1);   // kept, open (C4b)
         fae.beFreed(sp, true, from);
         return InteractionResult.SUCCESS;
     }
@@ -288,24 +447,34 @@ public class FaeCage extends Entity {
         ((ServerLevel) level()).sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), getX(), getY() + 0.7, getZ(),
                 16, 0.5, 0.5, 0.5, 0.1);
         spawnAtLocation(new ItemStack(Items.IRON_BARS, 2));
-        discard();
+        setOpenState(2);   // kept, broken (C4b); a broken cage takes no more hits, so the bars and particles come once
         if (fae != null) {
+            raiseAlarm(fae.getUUID());   // the fae escapes with guards alive: Alarm, its quarry is the fae
             fae.beFreed(null, false, from);
         }
     }
 
     // ------------------------------------------------------------------------------------------------ hooks for C4b (captor states)
 
-    /** The cage was struck by a player (C4b: Alarm). Empty for now. */
+    /** The cage was struck by a player: Alarm (restarted by every strike) when a Bulwark lives; the quarry is the striker. */
     public void onStruck(LivingEntity attacker) {
+        raiseAlarm(attacker.getUUID());
     }
 
-    /** A player freed the fae (C4b: Rout). Empty for now. */
+    /** A player freed the fae. No state change: a free needs both Bulwarks dead, so the caravan is already in Rout or Guard (C4b). */
     public void onFaeFreed(Player freer) {
     }
 
-    /** One of the caravan's Bulwarks died (C4b: Guard, Alarm). Empty for now. */
+    /** One of the caravan's Bulwarks died: when none other of the caravan lives, ROUT, if the ravager lives. */
     public void onGuardDied(Mob guard) {
+        if (anyGuardAlive(guard)) {
+            escorts();
+            return;
+        }
+        if (ravagerAlive()) {
+            setState(CaptorState.ROUT);
+        }
+        escorts();
     }
 
     @EventBusSubscriber(modid = ThaumicConcilium.MODID)
@@ -356,6 +525,14 @@ public class FaeCage extends Entity {
         guardA = tag.hasUUID("GuardA") ? tag.getUUID("GuardA") : null;
         guardB = tag.hasUUID("GuardB") ? tag.getUUID("GuardB") : null;
         hadFae = tag.getBoolean("HadFae");
+        setOpenState(tag.getByte("OpenState"));
+        try {
+            state = tag.contains("State") ? CaptorState.valueOf(tag.getString("State")) : CaptorState.GUARD;
+        } catch (IllegalArgumentException e) {
+            state = CaptorState.GUARD;
+        }
+        alarmUntil = tag.getLong("AlarmUntil");
+        alarmQuarry = tag.hasUUID("AlarmQuarry") ? tag.getUUID("AlarmQuarry") : null;
     }
 
     @Override
@@ -371,6 +548,12 @@ public class FaeCage extends Entity {
             tag.putUUID("GuardB", guardB);
         }
         tag.putBoolean("HadFae", hadFae);
+        tag.putByte("OpenState", (byte) openState());
+        tag.putString("State", state.name());
+        tag.putLong("AlarmUntil", alarmUntil);
+        if (alarmQuarry != null) {
+            tag.putUUID("AlarmQuarry", alarmQuarry);
+        }
     }
 
     /** PROVISIONAL(c4a-qa-item): the creative-only item (no recipe) that places a caravan, for tests and QA. */

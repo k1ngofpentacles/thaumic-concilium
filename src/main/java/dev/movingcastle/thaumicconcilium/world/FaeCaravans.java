@@ -65,6 +65,13 @@ public final class FaeCaravans {
             set(level).add(cage);
         } else if (event.getEntity() instanceof PathfinderMob mob && mob.getPersistentData().contains(CaravanLoopGoal.TAG_HOME)) {
             CaravanLoopGoal.attach(mob);
+        } else if (event.getEntity() instanceof dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark bulwark && !bulwark.getTags().isEmpty()) {
+            for (String tag : bulwark.getTags()) {
+                if (tag.startsWith(FaeCage.GUARD_TAG_PREFIX)) {
+                    dev.movingcastle.thaumicconcilium.entity.CaravanEscortGoal.attach(bulwark);   // goals are not saved
+                    break;
+                }
+            }
         }
     }
 

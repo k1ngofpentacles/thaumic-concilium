@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "running=false": {
       "model": "thaumicconcilium:block/arcane_levitator"
+    },
+    "running=true": {
+      "model": "thaumicconcilium:block/arcane_levitator_on"
     }
   }
 }

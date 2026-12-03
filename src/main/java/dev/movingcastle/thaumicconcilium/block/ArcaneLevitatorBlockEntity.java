@@ -85,6 +85,12 @@ public class ArcaneLevitatorBlockEntity extends BlockEntity {
         capped = stopped;
         off = nowOff;
         column = null;
+        // the lit look follows the column: the blockstate is written only when it differs, never per tick
+        BlockState current = level.getBlockState(worldPosition);
+        boolean running = !nowOff && h > 0;
+        if (current.is(TCBlocks.ARCANE_LEVITATOR.get()) && current.getValue(ArcaneLevitatorBlock.RUNNING) != running) {
+            level.setBlock(worldPosition, current.setValue(ArcaneLevitatorBlock.RUNNING, running), 3);
+        }
         if (changed) {
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);

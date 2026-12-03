@@ -645,11 +645,11 @@ L[f'research.{NS}.crimson_raid.stage_1'] = (
     "of yours may stand at a time. Without the robe the cast is spent and nothing opens.")
 
 # cycle 5: the Arcane Levitator (our own text; Thaumcraft 4's levitator is mechanics only)
-L[f'block.{NS}.arcane_levitator'] = 'Arcane Levitator'
+L[f'block.{NS}.arcane_levitator'] = 'Sanguine Levitator'
 L[f'block.{NS}.arcane_levitator.desc'] = 'Lifts what stands above it. Sneak to settle. Stack them for height; redstone switches it off'
-L[f'research.{NS}.arcane_levitator.title'] = 'Arcane Levitator'
+L[f'research.{NS}.arcane_levitator.title'] = 'Sanguine Levitator'
 L[f'research.{NS}.arcane_levitator.stage_0'] = join('Rising on a breath',
-    'A chamber of greatwood and brass that holds a pocket of bound air, fed from a nitor. Anything above it, a dropped item, a beast or yourself, is lifted up the column of air.')
+    'The cult does not trust its lifters to wood. This one is coursed black stone bound in Crimson Plating, with a nitor sealed beneath a gold-ringed iris. Bound air rises through the iris, and anything above it, a dropped item, a beast or yourself, is carried up the column. While it runs, the iris and the two small ports glow a deep ruby, and a thin red haze hangs in the column.')
 L[f'research.{NS}.arcane_levitator.stage_1'] = join(
     'The column is ten blocks tall and ends at the first solid block. Levitators set one above another add ten blocks for each lifter, up to eight lifters. Sneaking settles you gently. Redstone on the levitator, or on the block above it, switches it off.')
 

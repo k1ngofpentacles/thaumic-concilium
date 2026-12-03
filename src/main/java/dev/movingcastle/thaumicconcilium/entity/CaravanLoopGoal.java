@@ -22,6 +22,8 @@ public class CaravanLoopGoal extends Goal {
     public static final int REST_TICKS = 200;
     public static final int PLAYER_RANGE = 48;
     public static final String TAG_HOME = "thaumicconcilium_caravan_home";
+    /** The ravager's persistent-data key for its cage's UUID (set by {@code FaeCage.spawnCaravan}). */
+    public static final String TAG_CAGE = "thaumicconcilium_caravan_cage";
     private static final String TAG_ANGLE = "thaumicconcilium_caravan_angle";
     private static final int PRIORITY = 5;
 
@@ -53,6 +55,24 @@ public class CaravanLoopGoal extends Goal {
             }
         }
         mob.goalSelector.addGoal(PRIORITY, new CaravanLoopGoal(mob));
+        CaravanRoutGoal.attachTo(mob);   // the rout goal and the gated player target (C4b)
+    }
+
+    /** The ravager's cage, looked up by the UUID in its persistent data, or null (none stored, unloaded, gone). */
+    public static FaeCage cageOf(PathfinderMob mob) {
+        CompoundTag data = mob.getPersistentData();
+        if (!data.hasUUID(TAG_CAGE) || !(mob.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return null;
+        }
+        return level.getEntity(data.getUUID(TAG_CAGE)) instanceof FaeCage c && !c.isRemoved() ? c : null;
+    }
+
+    /** Sets the cage's state, only out of MARCH or GUARD (never out of ALARM or ROUT). */
+    private void flip(CaptorState to) {
+        FaeCage c = cageOf(mob);
+        if (c != null && (c.state() == CaptorState.MARCH || c.state() == CaptorState.GUARD)) {
+            c.setState(to);
+        }
     }
 
     public static boolean hasLoopGoal(PathfinderMob mob) {
@@ -106,6 +126,7 @@ public class CaravanLoopGoal extends Goal {
 
     @Override
     public void start() {
+        flip(CaptorState.MARCH);
         if (!mob.getNavigation().moveTo(target.getX() + 0.5, target.getY(), target.getZ() + 0.5, 1.0)) {
             finishLeg(false);   // no path: rest, then try again
         }
@@ -113,6 +134,7 @@ public class CaravanLoopGoal extends Goal {
 
     @Override
     public void stop() {
+        flip(CaptorState.GUARD);
         if (target != null && mob.getNavigation().isDone()) {
             finishLeg(mob.distanceToSqr(target.getX() + 0.5, target.getY(), target.getZ() + 0.5) < 16.0);
         }

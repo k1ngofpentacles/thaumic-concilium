@@ -2,10 +2,10 @@
   "category": "thaumicconcilium:concilium",
   "name": "research.thaumicconcilium.arcane_levitator.title",
   "parents": [
-    "thaumicconcilium:concilium"
+    "thaumicconcilium:crimson_initiation"
   ],
-  "column": -1,
-  "row": -2,
+  "column": -6,
+  "row": 13,
   "icons": [
     "thaumicconcilium:arcane_levitator"
   ],
@@ -41,8 +41,5 @@
       "amount": 1
     }
   ],
-  "complexity": 1,
-  "meta": [
-    "hidden"
-  ]
+  "complexity": 1
 }
