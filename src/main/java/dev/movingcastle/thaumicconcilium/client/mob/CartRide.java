@@ -22,6 +22,26 @@ public final class CartRide {
     /** A ravager further off than this is not pulling: the pole counts as level. */
     public static final float HITCH_RANGE = 4.5F;
 
+    /** The pole's hinge on the bed's front: ahead of the axle and above it (20 and 3 pixels), and the pole's length to the ring (18). */
+    public static final float HINGE_AHEAD = 20.0F / 16.0F;
+    public static final float HINGE_ABOVE_AXLE = 3.0F / 16.0F;
+    public static final float POLE_LENGTH = 18.0F / 16.0F;
+    /** The ring under the ravager's girth hangs this far behind the ravager's middle (2 pixels). */
+    public static final float RING_BEHIND = 2.0F / 16.0F;
+    /** The most the pole is turned at its hinge (radians) and the range it is stretched over to stay in the ring. */
+    public static final float POLE_MAX_TURN = 0.9F;
+    public static final float POLE_MIN_STRETCH = 0.75F;
+    public static final float POLE_MAX_STRETCH = 1.5F;
+    /** Going up a step, the drawn cart is on top after this many blocks forward. */
+    public static final float CLIMB_RUN = 0.4F;
+    /**
+     * How far ahead of its front a moving cart looks for a step (blocks): {@link #CLIMB_RUN} plus the bit the wheels' rims stand out
+     * past the cart's box, so the wheels are on top as their rims reach the step's face. The box is where the cart will be at the
+     * end of the tick and the cart is drawn up to a tick behind it, so the look is early by that much, never late. At 0.65 the cart
+     * hung a block up in the air a third of a block short of the step.
+     */
+    public static final float STEP_REACH = 0.48F;
+
     /** The drawn height closes this share of its gap per tick, never faster than {@link #STEP_MAX_SPEED} blocks a tick. */
     public static final float STEP_EASE = 0.35F;
     public static final float STEP_MAX_SPEED = 0.2F;
@@ -48,6 +68,39 @@ public final class CartRide {
         double step = gap * (1.0 - Math.pow(1.0 - STEP_EASE, dt));
         double most = STEP_MAX_SPEED * dt;
         return from + Math.max(-most, Math.min(most, step));
+    }
+
+    /**
+     * As {@link #ease}, for the height under the wheels. The game lifts the cart a whole block at the moment its front meets a step,
+     * half a block before the axle reaches it. Eased by time alone, a cart at a ravager's pace was a block further on before it was up,
+     * drawn inside the step (the user: "fix the cart dip"). So going up it also rises with the ground covered, {@code travelled}
+     * blocks since the last draw, whichever is faster: it is on top within {@link #CLIMB_RUN} blocks. The renderer passes the top of the
+     * step ahead as {@code to} before the game lifts the cart, so the climb is over when the wheels get there. Going down it only eases.
+     */
+    public static double ride(double from, double to, float dt, double travelled) {
+        double eased = ease(from, to, dt);
+        if (to <= from || to - from > SNAP_GAP) {
+            return eased;
+        }
+        return Math.min(to, Math.max(eased, from + travelled / CLIMB_RUN));
+    }
+
+    /**
+     * The pole, hinged on the bed's front and pinned through the ring under the ravager: {@code out[0]} is the radians it is turned up at
+     * the hinge against the bed, {@code out[1]} the stretch along its length that keeps its pin in the ring. {@code ringRise} is how much
+     * higher the ravager stands than the drawn wheels (blocks), {@code ringAhead} how far ahead of the axle the ring is, {@code bedPitch}
+     * the bed's drawn tilt. Level ground at tow distance gives 0 and 1.
+     */
+    public static void pole(double ringRise, double ringAhead, float bedPitch, float[] out) {
+        double cos = Math.cos(bedPitch);
+        double sin = Math.sin(bedPitch);
+        double hingeAhead = HINGE_AHEAD * cos - HINGE_ABOVE_AXLE * sin;
+        double hingeUp = HINGE_ABOVE_AXLE * cos + HINGE_AHEAD * sin;
+        double up = HINGE_ABOVE_AXLE + ringRise - hingeUp;
+        double ahead = Math.max(0.2, ringAhead - hingeAhead);
+        double turn = Math.atan2(up, ahead) - bedPitch;
+        out[0] = (float) Math.max(-POLE_MAX_TURN, Math.min(POLE_MAX_TURN, turn));
+        out[1] = (float) Math.max(POLE_MIN_STRETCH, Math.min(POLE_MAX_STRETCH, Math.sqrt(up * up + ahead * ahead) / POLE_LENGTH));
     }
 
     /** The bed's tilt in radians, nose up positive, from the heights of the pole's tip and of the ground under the wheels. */

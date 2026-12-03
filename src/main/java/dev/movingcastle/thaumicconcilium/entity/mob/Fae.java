@@ -426,7 +426,13 @@ public class Fae extends PathfinderMob {
         }
         for (KitMove move : kit.get().moves()) {
             if (move.id().equals(moveId)) {
-                return run(move.spec(), target);
+                boolean cast = run(move.spec(), target);
+                if (cast && "ward".equals(moveId) && target instanceof ServerPlayer warded) {
+                    // lq-247: the warded player's own view leaves the ward's swirls out (client/FaeWardView); one packet per cast
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(warded,
+                            dev.movingcastle.thaumicconcilium.network.FaeWardPayload.INSTANCE);
+                }
+                return cast;
             }
         }
         return false;

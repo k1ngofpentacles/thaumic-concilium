@@ -39,6 +39,7 @@ public final class GibbetCartModel {
     private final ModelPart ruin;
     private final ModelPart wheelL;
     private final ModelPart wheelR;
+    private final ModelPart pole;
 
     public GibbetCartModel(ModelPart root) {
         this.root = root;
@@ -61,6 +62,7 @@ public final class GibbetCartModel {
         this.ruin = root.getChild("ruin");
         this.wheelL = root.getChild("wheel_l");
         this.wheelR = root.getChild("wheel_r");
+        this.pole = root.getChild("pole");
     }
 
     public static LayerDefinition createLayer() {
@@ -87,6 +89,17 @@ public final class GibbetCartModel {
         wheelR.xRot = rollLeft;
         wheelL.xRot = rollRight;
         hang.xRot += pitch;
+        pole.xRot = 0.0F;
+        pole.zScale = 1.0F;
+    }
+
+    /**
+     * After {@code pose}: the pole turned up at its hinge by {@code turn} radians against the bed and stretched along its length, so its
+     * pin stays in the ring under the ravager ({@code CartRide.pole}). The pole runs along the model's -z, so up is a negative x angle.
+     */
+    public void hitch(float turn, float stretch) {
+        pole.xRot = -turn;
+        pole.zScale = stretch;
     }
 
     private void pose0(int state, float swayX, float swayZ) {

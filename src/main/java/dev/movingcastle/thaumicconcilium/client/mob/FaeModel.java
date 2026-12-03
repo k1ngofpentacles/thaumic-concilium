@@ -37,6 +37,8 @@ public final class FaeModel extends HierarchicalModel<Fae> {
     private final ModelPart pipe;
     private final ModelPart chime;
     private final ModelPart harp;
+    private final ModelPart pipeSling;
+    private final ModelPart harpThong;
 
     public FaeModel(ModelPart root) {
         super(RenderType::entityCutoutNoCull);
@@ -51,6 +53,8 @@ public final class FaeModel extends HierarchicalModel<Fae> {
         ModelPart body = root.getChild("body");
         this.pipe = body.getChild("pipe");
         this.harp = body.getChild("harp");
+        this.pipeSling = body.getChild("pipe_sling");
+        this.harpThong = body.getChild("harp_thong");
         this.chime = rightArm.getChild("chime");
     }
 
@@ -114,6 +118,15 @@ public final class FaeModel extends HierarchicalModel<Fae> {
                 .texOffs(30, 34).addBox(-0.5F, 2.0F, -0.5F, 1, 7, 1, new CubeDeformation(-0.05F, 0.0F, 0.1F))   // the tongue
                 .texOffs(34, 34).addBox(-0.5F, 9.0F, -1.5F, 1, 1, 2),          // its trigger, bent forward
                 PartPose.offsetAndRotation(1.9F, HARP_Y, -2.35F, -0.12F, -0.4F, -0.12F));
+        // What carries them (lq-247, the engineering rule: connections are visible and true). Both hang from the iron collar, so no
+        // cord crosses the chest slit. The pipe: two hemp cords down the back from the collar to the pipe. The harp: a hemp thong
+        // from the collar's front left corner down and forward to the harp's bow. Hemp by reference: the chime threads' texels.
+        body.addOrReplaceChild("pipe_sling", CubeListBuilder.create()
+                .texOffs(56, 22).addBox(-1.8F, 0.8F, 1.6F, 1, 3, 1, new CubeDeformation(-0.3F, 0.0F, -0.3F))
+                .texOffs(56, 22).addBox(0.8F, 0.8F, 1.6F, 1, 3, 1, new CubeDeformation(-0.3F, 0.0F, -0.3F)), PartPose.ZERO);
+        body.addOrReplaceChild("harp_thong", CubeListBuilder.create()
+                .texOffs(52, 22).addBox(-0.5F, -0.25F, -0.5F, 1, 2, 1, new CubeDeformation(-0.3F, -0.2F, -0.3F)),
+                PartPose.offsetAndRotation(1.9F, 0.9F, -1.6F, -0.56F, 0.0F, 0.0F));
         // bell chime: a stem 6 long up from the hand, a crossbar 7 wide, three brass bells on threads of unequal length
         rightArm.addOrReplaceChild("chime", CubeListBuilder.create()
                 .texOffs(28, 22).addBox(-0.5F, -6.0F, -0.5F, 1, 6, 1)
@@ -147,6 +160,8 @@ public final class FaeModel extends HierarchicalModel<Fae> {
         chime.visible = instrument == Fae.INSTRUMENT_CHIME;
         harp.visible = instrument == Fae.INSTRUMENT_HARP;
         harp.xScale = harp.yScale = harp.zScale = HARP_SCALE;
+        pipeSling.visible = pipe.visible;
+        harpThong.visible = harp.visible;
         // the chime hand holds it upright a little forward and swings less
         rightArm.xRot = chime.visible ? -0.45F + swing * -0.2F : -swing * 0.8F;
         boolean caged = fae.isCaged();

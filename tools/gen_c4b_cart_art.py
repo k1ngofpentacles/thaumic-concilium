@@ -126,7 +126,13 @@ fixed.box((-16, 10, -1), (32, 2, 2), 'CIRON3')
 fixed.box((-13, 13, -20), (26, 3, 40), 'TIMBER')
 for z in (-20.3, 19.3):
     fixed.box((-13.4, 12.6, z), (26.8, 3.8, 1), 'CIRON3')
-fixed.box((-1, 13, 20), (2, 2, 24), 'TIMBER_D')                       # the pole, to the ravager's traces
+fixed.box((-1.75, 12.5, 19.6), (3.5, 3, 1.4), 'CIRON4')                # the pole's hinge on the bed's front band
+# The pole (lq-247, the user: "make sure the cart's handles read as attached to the ravager"): hinged at the bed's front, 18 pixels to
+# the iron ring that hangs from the ravager's girth strap (gen_c4b_ravager_gear_art.py; the ring is 38 pixels ahead of the axle when
+# the cart is 2.5 blocks behind), with an iron pin through the ring. The renderer turns and stretches it to the ring (CartRide.pole).
+pole = add(root, 'pole', q=(0, 14, 20))
+pole.box((-1, 13, 20), (2, 2, 18), 'TIMBER_D')
+pole.box((-0.75, 12.85, 37.0), (1.5, 1.5, 2.5), 'CIRON4')
 for (x, z, w, d, hgt), m in zip(((-11, 9, 7, 8, 6), (4, 10, 6, 6, 5), (-10, -19, 6, 5, 4)), ('RAG_D', 'OAK', 'RAG')):
     fixed.box((x, 16, z), (w, hgt, d), m)                            # two sacks and a crate (the first thing to drop)
 

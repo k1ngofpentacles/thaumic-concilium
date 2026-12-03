@@ -17,8 +17,12 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3f;
 
 /**
@@ -31,7 +35,10 @@ import org.joml.Vector3f;
  * <p>The ride, client only as well (lq-247, {@link CartRide}): the wheels turn by the distance the cart has gone, the outer one further
  * in a turn; the drawn height is eased after a step up or down, which the game takes in one tick; and the bed tips about the axle while
  * the ravager that carries the pole stands higher or lower than the wheels. The caged fae is moved along ({@link #riderShift}).
- * Nothing is synced, nothing ticks: the figures live in a weak map and are only touched when the cart is drawn.
+ * Going up a step the cart rises before it gets there: once a client tick a moving, drawn cart looks {@link CartRide#STEP_REACH}
+ * ahead for a step the game is about to lift it onto, and climbs with the ground it covers, so no wheel is drawn inside the step.
+ * The pole is hinged on the bed and turned to the iron ring under the ravager's girth strap, so the two stay joined when their
+ * heights differ. Nothing is synced, nothing ticks: the figures live in a weak map and are only touched when the cart is drawn.
  */
 public class FaeCageRenderer extends EntityRenderer<FaeCage> {
     private static final ResourceLocation TEXTURE = ThaumicConcilium.id("textures/entity/gibbet_cart.png");
@@ -68,6 +75,10 @@ public class FaeCageRenderer extends EntityRenderer<FaeCage> {
         float pitch = state >= 2 ? 0.0F : s.pitch;   // a smashed cart lies where it fell: its wreck is not tipped
         s.shift(yaw, pitch);
         model.pose(state, s.ax, s.az, s.rollLeft, s.rollRight, pitch);
+        if (s.hitched && state < 2) {
+            CartRide.pole(s.ringRise, s.ringAhead, pitch, s.pole);
+            model.hitch(s.pole[0], s.pole[1]);
+        }
         pose.pushPose();
         pose.translate(0.0F, s.lift, 0.0F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
@@ -115,11 +126,22 @@ public class FaeCageRenderer extends EntityRenderer<FaeCage> {
         float az;
         float rollLeft;
         float rollRight;
-        /** Blocks the cart is drawn above where it stands (below zero while it is still riding up a step). */
+        /** Blocks the cart is drawn above where it stands: above zero just before a step up and while it settles after a step down. */
         float lift;
         /** Radians, nose up. */
         float pitch;
         final Vector3f shift = new Vector3f();
+        /** The ravager is close enough to carry the pole; then how far ahead of the axle its ring is and how much higher than the drawn wheels. */
+        boolean hitched;
+        double ringAhead;
+        double ringRise;
+        final float[] pole = new float[2];
+        /** The way it last went (unit, world x and z) and when; the client tick of the last look ahead and the step top it found. */
+        private double wayX;
+        private double wayZ;
+        private float movedAt = Float.NEGATIVE_INFINITY;
+        private long lookedAt = Long.MIN_VALUE;
+        private double stepTop = Double.NaN;
 
         /** The chain's top swings back about the axle when the nose goes up; the cage under it hangs plumb. */
         void shift(float yaw, float drawnPitch) {
@@ -129,15 +151,50 @@ public class FaeCageRenderer extends EntityRenderer<FaeCage> {
         }
 
         /** The height the pole's tip is carried at: the ravager's while it is close enough to pull, else the cart's own. */
-        private static double poleTip(FaeCage cage, float partialTick, double x, double y, double z) {
+        private double poleTip(FaeCage cage, float partialTick, double x, double y, double z) {
             int id = cage.ravagerId();
             Entity r = id >= 0 ? cage.level().getEntity(id) : null;
-            if (r == null) {
+            hitched = false;
+            if (r == null || !r.isAlive()) {
                 return y;
             }
             double dx = Mth.lerp(partialTick, r.xo, r.getX()) - x;
             double dz = Mth.lerp(partialTick, r.zo, r.getZ()) - z;
-            return dx * dx + dz * dz <= CartRide.HITCH_RANGE * CartRide.HITCH_RANGE ? Mth.lerp(partialTick, r.yo, r.getY()) : y;
+            if (dx * dx + dz * dz > CartRide.HITCH_RANGE * CartRide.HITCH_RANGE) {
+                return y;
+            }
+            hitched = true;
+            ringAhead = Math.sqrt(dx * dx + dz * dz) - CartRide.RING_BEHIND;
+            return Mth.lerp(partialTick, r.yo, r.getY());
+        }
+
+        /**
+         * The height the wheels are heading for: the cart's own, or the top of a step it is about to be lifted onto. The game lifts
+         * the cart only when its front meets the step; drawn from then on, the wheels were inside the step's corner on the way up
+         * (the user: "fix the cart dip"). Looked up once a client tick, and only while the cart has moved in the last few ticks.
+         */
+        private double groundAhead(FaeCage cage, double y, float now) {
+            if (now - movedAt > 4.0F) {
+                stepTop = Double.NaN;
+                return y;
+            }
+            Level level = cage.level();
+            long tick = level.getGameTime();
+            if (tick != lookedAt) {
+                lookedAt = tick;
+                stepTop = Double.NaN;
+                AABB box = cage.getBoundingBox();
+                AABB ahead = box.move(wayX * CartRide.STEP_REACH, 0.01, wayZ * CartRide.STEP_REACH);
+                double top = Double.NEGATIVE_INFINITY;
+                for (VoxelShape shape : level.getBlockCollisions(cage, ahead)) {
+                    top = Math.max(top, shape.max(Direction.Axis.Y));
+                }
+                double rise = top - box.minY;
+                if (rise > 0.01 && rise <= cage.maxUpStep() + 0.01 && level.noCollision(cage, ahead.move(0.0, rise, 0.0))) {
+                    stepTop = top;
+                }
+            }
+            return Double.isNaN(stepTop) ? y : Math.max(y, stepTop);
         }
 
         void update(FaeCage cage, float yaw, float partialTick) {
@@ -171,7 +228,13 @@ public class FaeCageRenderer extends EntityRenderer<FaeCage> {
                 float turn = Mth.wrapDegrees(yaw - lastYaw);
                 rollLeft = (rollLeft + CartRide.roll(vz * dt, turn, true)) % Mth.TWO_PI;
                 rollRight = (rollRight + CartRide.roll(vz * dt, turn, false)) % Mth.TWO_PI;
-                axleY = CartRide.ease(axleY, y, dt);
+                double travelled = Math.sqrt((x - lastX) * (x - lastX) + (z - lastZ) * (z - lastZ));
+                if (travelled > 1.0E-4) {
+                    wayX = (x - lastX) / travelled;
+                    wayZ = (z - lastZ) / travelled;
+                    movedAt = now;
+                }
+                axleY = CartRide.ride(axleY, groundAhead(cage, y, now), dt, travelled);
                 tipY = CartRide.ease(tipY, tip, dt);
             } else {
                 axleY = y;
@@ -182,6 +245,7 @@ public class FaeCageRenderer extends EntityRenderer<FaeCage> {
             lastYaw = yaw;
             lastTime = now;
             lift = (float) (axleY - y);
+            ringRise = tip - axleY;
             pitch = CartRide.pitch(tipY, axleY);
             float speed = Mth.sqrt(vx * vx + vz * vz);
             float tx = Mth.clamp(vz * SWAY_DEG_PER_SPEED, -SWAY_MAX_DEG, SWAY_MAX_DEG);

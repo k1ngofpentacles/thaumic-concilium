@@ -10,7 +10,8 @@ Writes, from the one box list below:
 The ravager's own model and texture stay vanilla. Coordinates are vanilla's model space (x, y DOWN from the 24 line, z with the ravager's
 rear at +z); the body is x +-7, y -12..8, z -8..8 (torso) and x +-6, y -10..8, z 8..21 (rump); the neck pivots at (0, -7, 5.5).
 Cult cloth red and dull gold from the Concilium palette (docs/concepts/fae/round2/NOTES.md); wrought iron from the art kit.
-The trace chains (second in the drop order) are not built: the cart's pole ends under the ravager's belly, 1 pixel under the body between
+The cart is joined to the ravager by a girth strap with an iron ring under the belly (lq-247); the cart's pole is pinned through it.
+The trace chains from the collar (second in the drop order) are not built: the cart's pole ends under the ravager's belly, 1 pixel under the body between
 its front legs (the cart sits 2.5 blocks behind the ravager's origin, its pole 44 pixels forward of the cart), so a chain from the collar's
 side cannot reach it without passing through a front leg or the flank. No pixel is taken from any other mod.
 """
@@ -51,6 +52,7 @@ MAT = {
     'CGOLD2': (CGOLD, 2, 0.0),
     'CIRON3': (CIRON, 3, 0.08),
     'CIRON4': (CIRON, 4, 0.08),
+    'STRAP': (MATERIALS['leather'], 2, 0.10),
 }
 SHADE = {'top': 1, 'front': 0, 'right': 0, 'left': -1, 'back': -1, 'bottom': -2}
 
@@ -68,6 +70,19 @@ BOXES = [
     ('blanket', (5.95, -2.7, 8.0), (1.0, 1.2, 13.8), 'CGOLD2'),
     ('blanket', (-6.95, -2.7, 8.0), (1.0, 1.2, 13.8), 'CGOLD2'),
     ('blanket', (-7.85, -13.0, -6.4), (15.7, 1.1, 0.9), 'CGOLD2'),
+    # the girth strap (lq-247, the user: the cart must read as attached): dark leather round the chest just behind the front legs, over the
+    # blanket and under the belly, a gold buckle on each flank below the hem, and under the belly an iron ring the cart's pole is pinned
+    # through (the ring's hole is 12.5 to 14.7 pixels above the ground, 2.3 behind the ravager's middle: the pole's height and reach)
+    ('blanket', (-8.3, -13.5, 1.0), (16.6, 0.6, 2.6), 'STRAP'),
+    ('blanket', (7.9, -13.5, 1.0), (0.6, 22.0, 2.6), 'STRAP'),
+    ('blanket', (-8.5, -13.5, 1.0), (0.6, 22.0, 2.6), 'STRAP'),
+    ('blanket', (-8.5, 8.0, 1.0), (17.0, 0.6, 2.6), 'STRAP'),
+    ('blanket', (8.4, 1.0, 1.3), (0.5, 2.5, 2.0), 'CGOLD2'),
+    ('blanket', (-8.9, 1.0, 1.3), (0.5, 2.5, 2.0), 'CGOLD2'),
+    ('blanket', (-2.0, 8.6, 1.8), (4.0, 0.7, 1.0), 'CIRON4'),
+    ('blanket', (-2.0, 9.3, 1.8), (0.9, 2.2, 1.0), 'CIRON4'),
+    ('blanket', (1.1, 9.3, 1.8), (0.9, 2.2, 1.0), 'CIRON4'),
+    ('blanket', (-2.0, 11.5, 1.8), (4.0, 0.7, 1.0), 'CIRON4'),
     # the collar: an iron ring at the neck's base, behind the head (neck-local: world z -9..-6, y -12.8..8.8), with a stud each side
     ('collar', (-7.8, -5.8, -14.5), (15.6, 1.0, 3.0), 'CIRON3'),
     ('collar', (-7.8, 14.8, -14.5), (15.6, 1.0, 3.0), 'CIRON3'),
