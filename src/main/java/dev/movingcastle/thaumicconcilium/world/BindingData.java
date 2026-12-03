@@ -1,5 +1,6 @@
 package dev.movingcastle.thaumicconcilium.world;
 
+import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -85,8 +86,13 @@ public final class BindingData extends SavedData {
             return t;
         }
 
+        /** Null when the record has no {@code Pos} (lq-142 rider: such a record is skipped, not loaded at 0,0,0). */
         static Session load(CompoundTag t) {
-            BlockPos pos = NbtUtils.readBlockPos(t, "Pos").orElse(BlockPos.ZERO);
+            BlockPos pos = NbtUtils.readBlockPos(t, "Pos").orElse(null);
+            if (pos == null) {
+                ThaumicConcilium.LOG.warn("Skipping a binding session record without a Pos");
+                return null;
+            }
             Session s = new Session(pos, t.getUUID("Player"), t.getLong("Started"));
             s.elapsed = t.getInt("Elapsed");
             s.demands = t.getInt("Demands");
@@ -115,8 +121,14 @@ public final class BindingData extends SavedData {
             return t;
         }
 
+        /** Null when the record has no {@code Pos} (lq-142 rider). */
         static Raid load(CompoundTag t) {
-            return new Raid(t.getUUID("Binder"), t.getUUID("Champion"), NbtUtils.readBlockPos(t, "Pos").orElse(BlockPos.ZERO));
+            BlockPos pos = NbtUtils.readBlockPos(t, "Pos").orElse(null);
+            if (pos == null) {
+                ThaumicConcilium.LOG.warn("Skipping a binding raid record without a Pos");
+                return null;
+            }
+            return new Raid(t.getUUID("Binder"), t.getUUID("Champion"), pos);
         }
     }
 
@@ -128,18 +140,42 @@ public final class BindingData extends SavedData {
     }
 
     private static BindingData load(CompoundTag tag, HolderLookup.Provider registries) {
+        return loadTag(tag);
+    }
+
+    /** Package-visible load path (the factory's, and the tests'). */
+    static BindingData loadTag(CompoundTag tag) {
         BindingData data = new BindingData();
         ListTag list = tag.getList("Sessions", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             Session s = Session.load(list.getCompound(i));
-            data.sessions.put(s.matrix, s);
+            if (s != null) {
+                data.sessions.put(s.matrix, s);
+            }
         }
         ListTag raids = tag.getList("Raids", Tag.TAG_COMPOUND);
         for (int i = 0; i < raids.size(); i++) {
             Raid r = Raid.load(raids.getCompound(i));
-            data.raids.put(r.champion(), r);
+            if (r != null) {
+                data.raids.put(r.champion(), r);
+            }
         }
         return data;
+    }
+
+    /** TEST HOOK: loads a saved tag and returns the number of sessions and raids kept. */
+    public static int[] countsAfterLoad(CompoundTag tag) {
+        BindingData d = loadTag(tag);
+        return new int[] {d.sessions.size(), d.raids.size()};
+    }
+
+    /** TEST HOOK: a session record with the given matrix position (or none, when null) for the load test. */
+    public static CompoundTag testSessionRecord(BlockPos matrix, UUID player) {
+        CompoundTag t = new Session(matrix == null ? BlockPos.ZERO : matrix, player, 0L).save();
+        if (matrix == null) {
+            t.remove("Pos");
+        }
+        return t;
     }
 
     @Override

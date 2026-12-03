@@ -9,7 +9,11 @@ import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -99,6 +103,40 @@ public final class FocusPresets {
     private static SpellNode thaumaturge(String part, Map<String, Integer> settings, SpellNode... children) {
         return new SpellNode(ResourceKey.create(SpellPart.REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath("thaumaturge", part)),
                 Optional.<ResourceKey<IAspect>>empty(), new LinkedHashMap<>(settings), List.of(children));
+    }
+
+    /** Lang key of the custom name every preset focus carries. */
+    public static final String PRESET_NAME_KEY = ThaumicConcilium.MODID + ".focus.preset";
+
+    /** True for the focus item carrying the "Pre-inscribed: %s" custom name (Java presets and recipe outputs alike). */
+    public static boolean isPreset(ItemStack stack) {
+        if (stack.isEmpty() || stack.getItem() != TTItems.FOCUS_1.get()) {
+            return false;
+        }
+        Component name = stack.get(DataComponents.CUSTOM_NAME);
+        return name != null && name.getContents() instanceof TranslatableContents tc && PRESET_NAME_KEY.equals(tc.getKey());
+    }
+
+    /** Distinct research entries of the spell's parts in tree order; origin, ungated parts, negated gates and unknown parts skipped. */
+    public static List<ResourceLocation> requiredResearch(Spell spell, HolderLookup.Provider registries) {
+        List<ResourceLocation> out = new ArrayList<>();
+        if (spell == null) {
+            return out;
+        }
+        for (SpellNode node : spell.nodes()) {
+            if (node.part().equals(Spell.ORIGIN)) {
+                continue;
+            }
+            Optional<SpellPart> part = Spells.part(registries, node.part());
+            if (part.isEmpty() || part.get().research().isEmpty()) {
+                continue;
+            }
+            ResearchGate gate = part.get().research().get();
+            if (!gate.negate() && !out.contains(gate.entry())) {
+                out.add(gate.entry());
+            }
+        }
+        return out;
     }
 
     static ResourceLocation partId(String part) {

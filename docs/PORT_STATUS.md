@@ -197,6 +197,16 @@ floating, flowers blooming, natural spawns near structures, wanderers, and the b
 QA commands: `/thaumicconcilium qa hex <pos> full|chained|lesser`, `qa rift <pos> <size>`, `qa crystal <pos> <aspect> <amount>`.
 QA chapter: **QA: Thaumic Concilium** (`qa_concilium`). Deviations: the fidelity review, "Phase 6a".
 
+Restored to the original (0.38.2):
+- The Vis Conductor's look (wisp pull, release target) ignores a creature behind a wall, as `EntityUtils.getPointedEntity` does.
+- Binding reaches ten blocks, as `BlockUtils.getTargetBlock` does (keeping the bond stays at eight).
+- The drum's research text gives the bass beat as two and a half times a second, as played.
+- The Ethereal Manipulator's range payload now checks that the player channels a spell holding that part.
+
+Kept as the original (user, 2026-12-03, lq-183): a Destabilized Crystal takes every right-click in reach, whatever is held
+(original `DestabilizedCrystalBlock.onBlockActivated`, lines 90-102, returns true for every item), so the Vis Conductor is
+started away from the cluster and bound from beyond block reach, up to ten blocks.
+
 ## Phase 6b: monitors and machines (0.7.0)
 
 | Area | Status | Notes |

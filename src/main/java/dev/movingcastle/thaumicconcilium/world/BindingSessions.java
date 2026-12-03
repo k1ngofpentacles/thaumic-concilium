@@ -291,19 +291,47 @@ public final class BindingSessions {
             ServerLevel level = server.getLevel(at.dimension());
             ServerPlayer player = findPlayer(server, pending.player());
             boolean done = true;
-            if (level != null && player != null && level.isLoaded(at.pos())) {
-                if (level.getBlockEntity(at.pos()) instanceof BlockEntityInfusionMatrix m && m.isCrafting()) {
+            if (level != null && player != null) {
+                // lq-135 (user card D-2): an unloaded chunk no longer drops the pending binding; the TTL counts down regardless.
+                boolean crafting = level.isLoaded(at.pos())
+                        && level.getBlockEntity(at.pos()) instanceof BlockEntityInfusionMatrix m && m.isCrafting();
+                if (crafting) {
                     if (data(level).get(at.pos()) == null) {
                         open(level, at.pos(), player);
                     }
                 } else {
-                    done = ++pending.age()[0] > PENDING_TTL;
+                    done = pendingExpired(++pending.age()[0]);
                 }
             }
             if (done) {
                 PENDING.remove(at);
             }
         }
+    }
+
+    /** True once a pending binding that is not crafting has waited past {@link #PENDING_TTL} ticks. */
+    static boolean pendingExpired(int age) {
+        return age > PENDING_TTL;
+    }
+
+    /** TEST HOOK: queues a pending binding as {@code tryOpen} would. */
+    public static void queuePending(GlobalPos at, UUID player) {
+        PENDING.put(at, new Pending(player, new int[1]));
+    }
+
+    /** TEST HOOK: whether a pending binding is queued at {@code at}. */
+    public static boolean isPending(GlobalPos at) {
+        return PENDING.containsKey(at);
+    }
+
+    /** TEST HOOK: the TTL in ticks. */
+    public static int pendingTtl() {
+        return PENDING_TTL;
+    }
+
+    /** TEST HOOK: removes the pending binding at {@code at} (tests run side by side, so never clear the whole queue). */
+    public static void removePending(GlobalPos at) {
+        PENDING.remove(at);
     }
 
     private static void tickSession(MinecraftServer server, ServerLevel level, BindingData data, Session s) {

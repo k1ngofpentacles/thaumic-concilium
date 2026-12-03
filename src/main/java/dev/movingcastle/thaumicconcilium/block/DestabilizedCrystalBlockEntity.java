@@ -89,7 +89,14 @@ public class DestabilizedCrystalBlockEntity extends BlockEntity {
         return true;
     }
 
-    private void sync() {
+    /** Lowers the charge (not below 0) and marks the block changed; no block update (the client reads only the aspect's colour). */
+    public void drain(int amount) {
+        this.capacity = Math.max(0, this.capacity - amount);
+        this.setChanged();
+    }
+
+    /** Saves and sends the block update to tracking clients. */
+    public void sync() {
         this.setChanged();
         if (this.level != null) {
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);

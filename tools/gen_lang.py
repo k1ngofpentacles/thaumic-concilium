@@ -113,7 +113,7 @@ values2 = {
 for path, vals in values2.items():
     for v, txt in vals.items(): L[f'spell.{NS}.value.{path}.{v}'] = txt
 L[f'item.{NS}.ring_of_blustering_light'] = o('item.RingOfBlusteringLight.name')
-L[f'item.{NS}.ring_of_blustering_light.desc'] = 'Lets you command the Spotlight, Alchemist\'s Spree and Warp Extraction.'
+L[f'item.{NS}.ring_of_blustering_light.desc'] = 'Worn in a ring slot, it lets you command the Spotlight, Alchemist\'s Spree and Warp Extraction.'
 L[f'item.{NS}.primordial_life'] = o('item.PrimordialLife.name')
 L[f'item.{NS}.primordial_life.desc'] = o('tc.tooltip.life.0') + ' ' + o('tc.tooltip.life.1')
 L[f'entity.{NS}.concentrated_warp_charge'] = 'Concentrated Warp Charge'
@@ -294,6 +294,7 @@ for part in ('riposte', 'aegis'):
 L[f'effect.{NS}.aegis'] = 'Aegis'
 
 L[f'{NS}.focus.preset'] = 'Pre-inscribed: %s'
+L[f'{NS}.focus.requires'] = 'Requires research: %s'
 
 # ---------------------------------------------------------------- phase 4
 for i in range(4):
@@ -389,7 +390,7 @@ L[f'{NS}.tooltip.polishment'] = o('tc.tooltip.polishment')
 L[f'{NS}.tooltip.creative'] = o('tc.tooltip.creative').replace('§6', '')
 P6B = {
  'thaumdrum': (o('tc.research_name.THAUMDRUM'), o('tc.research_text.THAUMDRUM'), o('entry.thaumdrum.first'),
-    "Hold the use key to play it: a bass beat every second of a second and a half, and every one and a half seconds a wisp "
+    "Hold the use key to play it: a bass beat two and a half times a second, and every one and a half seconds a wisp "
     "of a random primal aspect answers the call, until sixteen roam within sixty-four blocks. They are not grateful."),
  'warpdrum': (o('tc.research_name.WARPDRUM'), o('tc.research_text.WARPDRUM'), o('entry.warpdrum.first'),
     "Throw a Thaumaturge's Drum onto a Hex of Predictability whose rift holds 128 sensus, 128 perditio, 64 cognitio, 64 bestia "

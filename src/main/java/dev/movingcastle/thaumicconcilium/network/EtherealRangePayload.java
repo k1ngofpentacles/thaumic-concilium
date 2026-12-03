@@ -1,6 +1,8 @@
 package dev.movingcastle.thaumicconcilium.network;
 
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import dev.movingcastle.thaumicconcilium.spell.ChannelEvents;
+import dev.movingcastle.thaumicconcilium.spell.SpellTrees;
 import dev.movingcastle.thaumicconcilium.spell.effect.EtherealManipulatorEffect;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -22,9 +24,17 @@ public record EtherealRangePayload(int steps) implements CustomPacketPayload {
 
     public static void handle(EtherealRangePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer player && player.isUsingItem()) {
-                EtherealManipulatorEffect.adjustRange(player, Math.max(-8, Math.min(8, payload.steps())));
+            if (context.player() instanceof ServerPlayer player) {
+                apply(player, payload.steps());
             }
         });
+    }
+
+    /** Acts only while the player channels a spell holding the Ethereal Manipulator part (the test the client sends on). */
+    public static void apply(ServerPlayer player, int steps) {
+        if (player.isUsingItem() && SpellTrees.contains(ChannelEvents.channelledSpell(player.getUseItem()),
+                SpellTrees.part("ethereal_manipulator"))) {
+            EtherealManipulatorEffect.adjustRange(player, Math.max(-8, Math.min(8, steps)));
+        }
     }
 }

@@ -129,24 +129,22 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
         LAST.put(id, now);
         Bound bound = BOUND.get(id);
         if (bound == null) {
-            BlockHitResult hit = level.clip(new ClipContext(player.getEyePosition(), player.getEyePosition().add(player.getLookAngle().scale(5.0)),
-                    ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
-            if (hit.getType() == HitResult.Type.BLOCK && level.getBlockEntity(hit.getBlockPos()) instanceof DestabilizedCrystalBlockEntity crystal
-                    && crystal.aspect() != null && crystal.capacity() > 0) {
-                bind(id, hit.getBlockPos(), crystal.aspect(), crystal.capacity(), potency, upgrade);
-            }
+            tryBind(level, player, potency, upgrade);
             return;
         }
         if (player.distanceToSqr(Vec3.atCenterOf(bound.pos())) > 64.0
                 || !(level.getBlockEntity(bound.pos()) instanceof DestabilizedCrystalBlockEntity crystal)
                 || !bound.aspect().equals(crystal.aspect())) {
             BOUND.remove(id);
+            if (level.getBlockEntity(bound.pos()) instanceof DestabilizedCrystalBlockEntity still) {
+                still.sync(); // the binding ends with the cluster still there: one update with its charge
+            }
             player.stopUsingItem();
             return;
         }
-        // Original: every 3 ticks, 1 + potency of the cluster's charge.
+        // Original: every 3 ticks, 1 + potency of the cluster's charge. drain marks the block changed without a block update.
         int steps = (int) Math.max(1, (now - last) / 3);
-        crystal.setCapacity(crystal.capacity() - steps * (1 + potency));
+        crystal.drain(steps * (1 + potency));
         if (now % 10 == 0) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.JACOBS.get(), SoundSource.PLAYERS, 0.5F,
                     1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.2F);
@@ -154,7 +152,18 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
         arc(level, Vec3.atCenterOf(bound.pos()), player.getEyePosition().subtract(0.0, 0.4, 0.0), crystal.color());
     }
 
-    private static void pullWisp(ServerLevel level, ServerPlayer player, int potency, int extend) {
+    /** The bind step of a channel's first tick: the cluster the player looks at, within the original's reach. */
+    public static void tryBind(ServerLevel level, ServerPlayer player, int potency, int upgrade) {
+        // Original BlockUtils.getTargetBlock reach: 10 blocks (the keep-bound check stays at 8).
+        BlockHitResult hit = level.clip(new ClipContext(player.getEyePosition(), player.getEyePosition().add(player.getLookAngle().scale(10.0)),
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        if (hit.getType() == HitResult.Type.BLOCK && level.getBlockEntity(hit.getBlockPos()) instanceof DestabilizedCrystalBlockEntity crystal
+                && crystal.aspect() != null && crystal.capacity() > 0) {
+            bind(player.getUUID(), hit.getBlockPos(), crystal.aspect(), crystal.capacity(), potency, upgrade);
+        }
+    }
+
+    public static void pullWisp(ServerLevel level, ServerPlayer player, int potency, int extend) {
         Entity pointed = pointed(level, player, 32.0, 2.0, e -> e instanceof WispEntity);
         if (!(pointed instanceof WispEntity wisp)) {
             return;
@@ -214,6 +223,7 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
                     griefing ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
             return;
         }
+        crystal.sync(); // the binding ends with the cluster still there: one update with its charge
         if (bound.upgrade() != DEMATERIALIZATION) {
             return;
         }
@@ -243,8 +253,11 @@ public final class VisConductorEffect extends AbstractEffectBehavior {
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(range));
         AABB box = player.getBoundingBox().expandTowards(player.getLookAngle().scale(range)).inflate(width);
+        // Original EntityUtils.getPointedEntity: a candidate counts only when no block lies between the caster's eye and its eye point.
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, player, eye, end, box,
-                e -> e != player && filter.test(e) && !e.isSpectator(), (float) width);
+                e -> e != player && filter.test(e) && !e.isSpectator()
+                        && level.clip(new ClipContext(eye, e.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                                .getType() == HitResult.Type.MISS, (float) width);
         return hit == null ? null : hit.getEntity();
     }
 

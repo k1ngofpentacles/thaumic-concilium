@@ -96,6 +96,12 @@ public class ShardPowder extends Entity {
         builder.define(KIND, 0);
     }
 
+    /** The original's canTriggerWalking() is false: a mote plays no step sounds and raises no movement events. */
+    @Override
+    protected Entity.MovementEmission getMovementEmission() {
+        return Entity.MovementEmission.NONE;
+    }
+
     @Nullable
     private LivingEntity caster() {
         if (this.casterId != null && this.level() instanceof ServerLevel server && server.getEntity(this.casterId) instanceof LivingEntity living) {
