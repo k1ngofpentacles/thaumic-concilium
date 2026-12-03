@@ -55,6 +55,7 @@ for e, orig in [('compressed_blast',None),('positive_burst_orb','PositiveBurstOr
 # sounds
 for s in json.load(open(f'src/main/resources/assets/{NS}/sounds.json')):
     L[f'subtitles.{NS}.{s}'] = s.replace('_', ' ').replace('.', ' ').capitalize()
+L[f'subtitles.{NS}.bulwark_windup'] = 'Bulwark winds up'
 
 # ---------------------------------------------------------------- phase 2
 def join(*parts): return '<BR><BR>'.join(x for x in parts if x)

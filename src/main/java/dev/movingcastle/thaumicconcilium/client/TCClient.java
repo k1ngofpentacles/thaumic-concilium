@@ -75,6 +75,10 @@ public final class TCClient {
                 renderer.addLayer(new GuardFx.Layer(renderer));   // the armed Riposte on the off-hand shield
             }
         }
+        // C4b look 4: the cult's gear on a caravan's ravager (drawn only for the ids the caravan cages sync)
+        if (event.getRenderer(net.minecraft.world.entity.EntityType.RAVAGER) instanceof net.minecraft.client.renderer.entity.RavagerRenderer rr) {
+            rr.addLayer(new CaravanRavagerGearLayer(rr, event.getEntityModels()));
+        }
     }
 
     private static final net.minecraft.resources.ResourceLocation HOST_CULTIST_SKIN =
@@ -205,6 +209,9 @@ public final class TCClient {
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TCModelLayers.THAUMATURGE, TCModelLayers::biped);
+        event.registerLayerDefinition(TCModelLayers.FAE, dev.movingcastle.thaumicconcilium.client.mob.FaeModel::createLayer);
+        event.registerLayerDefinition(TCModelLayers.GIBBET_CART, dev.movingcastle.thaumicconcilium.client.mob.GibbetCartModel::createLayer);
+        event.registerLayerDefinition(TCModelLayers.RAVAGER_GEAR, dev.movingcastle.thaumicconcilium.client.mob.RavagerGear::createLayer);
         event.registerLayerDefinition(dev.movingcastle.thaumicconcilium.client.mob.GolemBydloModel.LAYER, dev.movingcastle.thaumicconcilium.client.mob.GolemBydloModel::create);
         event.registerLayerDefinition(RedPoweredMindModel.LAYER, RedPoweredMindModel::create);
         event.registerLayerDefinition(PontifexRobeModel.LAYER, PontifexRobeModelData::create);

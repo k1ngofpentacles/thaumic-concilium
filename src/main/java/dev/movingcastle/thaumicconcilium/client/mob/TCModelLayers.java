@@ -22,6 +22,10 @@ public final class TCModelLayers {
     public static final ModelLayerLocation VENGEFUL_GOLEM = new ModelLayerLocation(ThaumicConcilium.id("vengeful_golem"), "main");
     public static final ModelLayerLocation VENGEFUL_DECORATION = new ModelLayerLocation(ThaumicConcilium.id("vengeful_golem"), "decoration");
 
+    public static final ModelLayerLocation FAE = new ModelLayerLocation(ThaumicConcilium.id("fae"), "main");
+    public static final ModelLayerLocation GIBBET_CART = new ModelLayerLocation(ThaumicConcilium.id("gibbet_cart"), "main");
+    public static final ModelLayerLocation RAVAGER_GEAR = new ModelLayerLocation(ThaumicConcilium.id("ravager_gear"), "main");
+
     public static final ModelLayerLocation CHORT = new ModelLayerLocation(ThaumicConcilium.id("chort"), "main");
     public static final ModelLayerLocation BURNED_WITCH = new ModelLayerLocation(ThaumicConcilium.id("burned_witch"), "main");
     public static final ModelLayerLocation SLOPPY_ALCHEMIST =new ModelLayerLocation(ThaumicConcilium.id("sloppy_alchemist"), "main");

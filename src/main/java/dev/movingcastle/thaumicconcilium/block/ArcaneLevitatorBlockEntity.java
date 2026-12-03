@@ -4,7 +4,6 @@ import dev.movingcastle.thaumicconcilium.registry.TCBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
 /**
  * The Arcane Levitator's state (Thaumcraft 4's lifter, mechanics only). The column height is computed on the server only when something
@@ -36,7 +34,6 @@ public class ArcaneLevitatorBlockEntity extends BlockEntity {
     public static final double LIFT_STEP = 0.1;
     public static final double LIFT_MAX = 0.35;
     public static final double SNEAK_DAMP = 0.9;
-    private static final DustParticleOptions AIR = new DustParticleOptions(new Vector3f(0.85F, 0.95F, 1.0F), 0.8F);
 
     private int height;
     private boolean off;
@@ -118,10 +115,7 @@ public class ArcaneLevitatorBlockEntity extends BlockEntity {
             return;
         }
         List<Entity> riders = level.getEntitiesOfClass(Entity.class, be.column(), e -> liftable(e, client));
-        if (client && (level.getGameTime() + pos.asLong()) % 4 == 0 && level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 16.0, false) != null) {
-            level.addParticle(AIR, pos.getX() + 0.2 + level.random.nextDouble() * 0.6, pos.getY() + 1.05,
-                    pos.getZ() + 0.2 + level.random.nextDouble() * 0.6, 0.0, 0.12, 0.0);
-        }
+        // no pale air puff while running (USER 2026-12-03): the block's red glow and haze alone show it running
         if (riders.isEmpty()) {
             return;
         }

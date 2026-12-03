@@ -14,6 +14,9 @@ import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.spell.FaeGiveBack;
 import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,7 +55,18 @@ public class Fae extends PathfinderMob {
     /** How far a fleeing fae runs from the cage, in blocks. */
     private static final double FLEE_BLOCKS = 30.0;
 
-    private boolean caged;
+    /** Instruments, one per fae, picked once at spawn (render-only; the held look is client/mob/FaeModel). */
+    public static final byte INSTRUMENT_PIPE = 0;
+    public static final byte INSTRUMENT_CHIME = 1;
+    public static final byte INSTRUMENT_HARP = 2;
+    private static final int INSTRUMENTS = 3;
+
+    /** True while the budget can pay one move: the chest slit's light. Written only when it changes. */
+    private static final EntityDataAccessor<Boolean> LIT = SynchedEntityData.defineId(Fae.class, EntityDataSerializers.BOOLEAN);
+    /** Mirrors {@link #setCaged}: the shackle is drawn only when not caged. */
+    private static final EntityDataAccessor<Boolean> CAGED = SynchedEntityData.defineId(Fae.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Byte> INSTRUMENT = SynchedEntityData.defineId(Fae.class, EntityDataSerializers.BYTE);
+
     private boolean refunded;
     /** Freed from a cage (or smashed out of it): no longer persistent, so it may despawn far away later. */
     private boolean freed;
@@ -61,6 +75,69 @@ public class Fae extends PathfinderMob {
 
     public Fae(EntityType<? extends Fae> type, Level level) {
         super(type, level);
+        if (!level.isClientSide) {
+            entityData.set(INSTRUMENT, (byte) random.nextInt(INSTRUMENTS));
+        }
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(LIT, true);
+        builder.define(CAGED, false);
+        builder.define(INSTRUMENT, INSTRUMENT_PIPE);
+    }
+
+    public boolean isLit() {
+        return entityData.get(LIT);
+    }
+
+    public byte getInstrument() {
+        return entityData.get(INSTRUMENT);
+    }
+
+    public void setInstrument(byte instrument) {
+        entityData.set(INSTRUMENT, (byte) Math.floorMod(instrument, INSTRUMENTS));
+    }
+
+    /**
+     * Lit while the budget can pay the cheapest move of the kit. Written only on a change. Castle Lib's refill has no hook for us, so a
+     * spent, uncaged fae re-checks every 20 ticks; a lit or caged fae does nothing here. The flag is saved, so a loaded fae needs no
+     * first-tick check (that check read the budget and wrote Castle Lib's budget attachment on an idle fae: look part 2 tests).
+     */
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide && tickCount % 20 == 0 && !isLit() && !isCaged()) {
+            refreshLit();
+        }
+    }
+
+    private void refreshLit() {
+        boolean can = canPayAMove();
+        if (isLit() != can) {
+            entityData.set(LIT, can);
+        }
+    }
+
+    private boolean canPayAMove() {
+        Optional<CastingKit> kit = CastKits.kitFor(this);
+        if (kit.isEmpty()) {
+            return false;
+        }
+        for (KitMove move : kit.get().moves()) {
+            if (payable(move.spec())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @SuppressWarnings("unchecked")
+    private <S extends MoveSpec> boolean payable(S spec) {
+        CastMoveType<S> type = (CastMoveType<S>) spec.type();
+        int cost = type.costCentivis(this, spec);
+        return cost >= 0 && CastBudget.of(this).canPay(cost);
     }
 
     /** 8 health, speed 0.3, the rest vanilla defaults. */
@@ -80,12 +157,14 @@ public class Fae extends PathfinderMob {
 
     /** A caged fae has no AI at all; the flag is saved. */
     public void setCaged(boolean caged) {
-        this.caged = caged;
+        if (entityData.get(CAGED) != caged) {
+            entityData.set(CAGED, caged);
+        }
         setNoAi(caged);
     }
 
     public boolean isCaged() {
-        return caged;
+        return entityData.get(CAGED);
     }
 
     public boolean isFreed() {
@@ -109,7 +188,9 @@ public class Fae extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("Caged", caged);
+        tag.putBoolean("Caged", isCaged());
+        tag.putByte("Instrument", getInstrument());
+        tag.putBoolean("Lit", isLit());
         tag.putBoolean("Refunded", refunded);
         tag.putBoolean("Freed", freed);
         tag.putBoolean("BoldFree", boldFree);
@@ -120,11 +201,17 @@ public class Fae extends PathfinderMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setCaged(tag.getBoolean("Caged"));
+        if (tag.contains("Instrument")) {
+            setInstrument(tag.getByte("Instrument"));
+        }
+        if (tag.contains("Lit")) {
+            entityData.set(LIT, tag.getBoolean("Lit"));
+        }
         refunded = tag.getBoolean("Refunded");
         freed = tag.getBoolean("Freed");
         boldFree = tag.getBoolean("BoldFree");
         helpOwed = tag.getBoolean("HelpOwed");
-        if (freed && !caged) {
+        if (freed && !isCaged()) {
             // Goals are not saved (triage c4a row 3): a fae saved while freed goes straight to its flight; the help's refund is paid
             // when the flight starts if the help had not finished.
             goalSelector.addGoal(0, new FreedGoal(this, helpOwed, position(), HELP_TICKS));
@@ -261,6 +348,7 @@ public class Fae extends PathfinderMob {
         type.run(this, spec, target, budget);
         int spent = before - budget.stored();
         FaeGiveBack.afterCast(this, spent / 100.0F);
+        refreshLit();
         return true;
     }
 

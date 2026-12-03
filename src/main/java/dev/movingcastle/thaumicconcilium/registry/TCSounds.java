@@ -35,6 +35,8 @@ public final class TCSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SHACKLES_THROW = register("shackles_throw");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREATH = register("breath");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> BULWARK_WINDUP = register("bulwark_windup");
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ThaumicConcilium.id(name)));
     }

@@ -4,6 +4,9 @@ import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.thaumicconcilium.TCConfig;
 import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import dev.movingcastle.thaumicconcilium.registry.TCEntities;
@@ -35,8 +38,53 @@ public class CrimsonBulwark extends CrimsonPaladin {
     /** The hint entry; the shield research hangs on it as a hidden parent, and a parent needs it completed, not only learned. */
     public static final ResourceLocation HINT_ENTRY = ThaumicConcilium.id("crimson_bulwark");
 
+    public static final byte LUNGE_NONE = 0;
+    public static final byte LUNGE_WINDUP = 1;
+    public static final byte LUNGE_LEAP = 2;
+    public static final byte LUNGE_RECOVERY = 3;
+
+    private static final EntityDataAccessor<Byte> LUNGE_PHASE = SynchedEntityData.defineId(CrimsonBulwark.class, EntityDataSerializers.BYTE);
+    /** Game time this side saw the phase last change (set where it is written on the server, in the sync callback on the client); not synced. */
+    private long lungePhaseSince;
+
     public CrimsonBulwark(EntityType<? extends CrimsonBulwark> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(LUNGE_PHASE, LUNGE_NONE);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (LUNGE_PHASE.equals(key)) {
+            lungePhaseSince = level().getGameTime();
+        }
+    }
+
+    /** Server: set the lunge phase (0 none, 1 wind-up, 2 leap, 3 recovery); written only when it changes. */
+    public void setLungePhase(byte phase) {
+        if (entityData.get(LUNGE_PHASE) != phase) {
+            entityData.set(LUNGE_PHASE, phase);
+            lungePhaseSince = level().getGameTime();
+        }
+    }
+
+    /**
+     * The lunge phase, 0 none, 1 wind-up (15 ticks), 2 leap, 3 recovery (30 ticks).
+     * Read by the Bulwark's pose layer, to come (docs/concepts/fae/round2/NOTES.md, "The Bulwark's lunge, A": the wind-up crouch with
+     * shield thrown back and sword raised, the leap stretch, the kneeling recovery), which lq-214 builds on Castle Lib's smooth-joint rig.
+     */
+    public byte getLungePhase() {
+        return entityData.get(LUNGE_PHASE);
+    }
+
+    /** Game time at which the current phase began, as seen by this side (time in phase = gameTime - this). */
+    public long getLungePhaseSince() {
+        return lungePhaseSince;
     }
 
     /** The player met a Bulwark's guard: completes the encounter key and the hint entry, with the heartbeat the first time. */

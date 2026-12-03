@@ -1,7 +1,10 @@
 package dev.movingcastle.thaumicconcilium.entity;
 
+import dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark;
 import dev.movingcastle.thaumicconcilium.entity.mob.Fae;
+import dev.movingcastle.thaumicconcilium.registry.TCSounds;
 import java.util.EnumSet;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -48,14 +51,22 @@ public class EscortLungeGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP, Flag.LOOK));
     }
 
-    /** The look hook: the windup begins (the telegraph: {@code docs/consults/concilium-c4b-captor-look.md}). Bare for now. */
+    /** The look hook: the windup begins (the telegraph: {@code docs/consults/concilium-c4b-captor-look.md}). Sets the synced phase and plays the wind-up sound. */
     public static void onWindup(PathfinderMob bulwark, LivingEntity fae) {
-        // look work: see docs/consults/concilium-c4b-captor-look.md
+        setPhase(bulwark, CrimsonBulwark.LUNGE_WINDUP);
+        bulwark.level().playSound(null, bulwark.getX(), bulwark.getY(), bulwark.getZ(), TCSounds.BULWARK_WINDUP.get(),
+                SoundSource.HOSTILE, 1.0F, 1.0F);
     }
 
-    /** The look hook: the leap begins. Bare for now (see {@link #onWindup}). */
+    /** The look hook: the leap begins. Sets the synced phase. */
     public static void onLeap(PathfinderMob bulwark, LivingEntity fae) {
-        // look work: see docs/consults/concilium-c4b-captor-look.md
+        setPhase(bulwark, CrimsonBulwark.LUNGE_LEAP);
+    }
+
+    private static void setPhase(PathfinderMob mob, byte phase) {
+        if (mob instanceof CrimsonBulwark b) {
+            b.setLungePhase(phase);
+        }
     }
 
     /** Called by the escort goal outside Alarm: the next Alarm may lunge again. */
@@ -118,6 +129,7 @@ public class EscortLungeGoal extends Goal {
             finished = true;   // a lunge that began is spent, however it ended
         }
         phase = Phase.APPROACH;
+        setPhase(mob, CrimsonBulwark.LUNGE_NONE);
     }
 
     @Override
@@ -171,6 +183,7 @@ public class EscortLungeGoal extends Goal {
                 }
                 if (hit || ticks >= LEAP_MAX_TICKS || (ticks > 2 && mob.onGround())) {
                     phase = Phase.RECOVER;
+                    setPhase(mob, CrimsonBulwark.LUNGE_RECOVERY);
                     ticks = 0;
                     finished = true;
                 }

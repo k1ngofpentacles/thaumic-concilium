@@ -81,9 +81,47 @@ public class FaeCage extends Entity {
     private long alarmUntil;
     private UUID alarmQuarry;
 
+    /** The entity id of this caravan's ravager, -1 when none (C4b look 4: the client cannot read entity tags). Written on change only. */
+    private static final EntityDataAccessor<Integer> RAVAGER_ID = SynchedEntityData.defineId(FaeCage.class, EntityDataSerializers.INT);
+    /** Client only: the id this cage last put in {@link CaravanRavagers}. */
+    private int clientRavagerId = -1;
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(OPEN_STATE, (byte) 0);
+        builder.define(RAVAGER_ID, -1);
+    }
+
+    public int ravagerId() {
+        return entityData.get(RAVAGER_ID);
+    }
+
+    /** Writes the ravager's id (its live entity, else -1) when it differs from the synced one. */
+    private void syncRavager() {
+        int want = ravagerEntity() instanceof Entity r && r.isAlive() ? r.getId() : -1;
+        if (entityData.get(RAVAGER_ID) != want) {
+            entityData.set(RAVAGER_ID, want);
+        }
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (RAVAGER_ID.equals(key) && level().isClientSide) {
+            int now = entityData.get(RAVAGER_ID);
+            CaravanRavagers.replace(level(), clientRavagerId, now);
+            clientRavagerId = now;
+        }
+    }
+
+    /** The client level drops this cage (unload, out of range, killed): its ravager leaves the set. {@code remove()} is not called there. */
+    @Override
+    public void onClientRemoval() {
+        super.onClientRemoval();
+        if (clientRavagerId >= 0) {
+            CaravanRavagers.replace(level(), clientRavagerId, -1);
+            clientRavagerId = -1;
+        }
     }
 
     public int openState() {
@@ -234,6 +272,7 @@ public class FaeCage extends Entity {
         level.addFreshEntity(cage);
         cage.ravager = rav.getUUID();
         cage.lastRavager = rav.position();
+        cage.syncRavager();
         rav.getPersistentData().putUUID(CaravanLoopGoal.TAG_CAGE, cage.getUUID());   // the loop goal and the gated targets find the cage by it
         CrimsonBulwark a = (CrimsonBulwark) place(level, TCEntities.CRIMSON_BULWARK.get().create(level), base.x + 2.5, base.y, base.z - 1.0);
         CrimsonBulwark b = (CrimsonBulwark) place(level, TCEntities.CRIMSON_BULWARK.get().create(level), base.x - 2.5, base.y, base.z - 1.0);
@@ -320,6 +359,7 @@ public class FaeCage extends Entity {
         if (now >= nextPlayerCheck) {
             playerNear = level().hasNearbyAlivePlayer(getX(), getY(), getZ(), ACTIVE_RANGE);
             nextPlayerCheck = now + 20;
+            syncRavager();   // a reloaded or discarded ravager: found or lost within a second (written on change only)
             if (faeGone && !ravagerAlive() && state != CaptorState.ALARM) {
                 discard();   // an empty cage whose ravager is dead (or unloaded) has no captors left to serve (C4b; review: not
                              // while a charge in Alarm takes the ravager beyond tow range)
@@ -516,6 +556,28 @@ public class FaeCage extends Entity {
     @Override
     public boolean isPushable() {
         return false;
+    }
+
+    /**
+     * A freed fae drops to the ground one block out on its freer's side (the nearest player within 8; behind the cart, away
+     * from the ravager, when none), not onto the top of the tall cage box (the gibbet cart's box, look part 2). On the freer's
+     * side its first ward does not fly into its own cage.
+     */
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Player p = level().getNearestPlayer(this, 8.0);
+        double dx;
+        double dz;
+        if (p != null && p.distanceToSqr(getX(), p.getY(), getZ()) > 1.0E-4) {
+            dx = p.getX() - getX();
+            dz = p.getZ() - getZ();
+        } else {
+            float yaw = getYRot() * Mth.DEG_TO_RAD;
+            dx = Mth.sin(yaw);
+            dz = -Mth.cos(yaw);
+        }
+        double len = Math.sqrt(dx * dx + dz * dz);
+        return new Vec3(getX() + dx / len, getY(), getZ() + dz / len);
     }
 
     @Override

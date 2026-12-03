@@ -48,7 +48,7 @@ public final class TCEntities {
     /** C4a part 2: the fae cage cart (a non-living entity; one caged fae as its passenger). */
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.FaeCage>> FAE_CAGE = ENTITY_TYPES.register("fae_cage",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.FaeCage>of(dev.movingcastle.thaumicconcilium.entity.FaeCage::new, MobCategory.MISC)
-                    .sized(1.4F, 1.4F).passengerAttachments(0.15F).clientTrackingRange(8).updateInterval(3).build("fae_cage"));
+                    .sized(1.0F, 2.8F).passengerAttachments(1.625F).clientTrackingRange(8).updateInterval(3).build("fae_cage"));
 
     /** Original: 1.0 x 1.8, tracked at 64 blocks (tracking range 4 chunks), update interval 3. */
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>> SAMURAI = ENTITY_TYPES.register("samurai",

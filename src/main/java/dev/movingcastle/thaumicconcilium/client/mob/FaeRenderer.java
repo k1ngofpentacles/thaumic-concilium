@@ -1,32 +1,30 @@
 package dev.movingcastle.thaumicconcilium.client.mob;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
 import dev.movingcastle.thaumicconcilium.entity.mob.Fae;
-import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Stand-in look, PROVISIONAL(c4a-look): vanilla's vex model layer and vex texture by reference, scaled up to the fae's 0.5 x 0.9 box.
- * The look round (instruments, cage) replaces it. No new texture.
+ * The Small Folk (C4b look 1): {@link FaeModel} on {@code textures/entity/fae.png}. The chest slit is the fae's only state display:
+ * while it is lit, a second pass draws {@code fae_glow.png} (only the slit, {@code #d9e6ff}) with {@link RenderType#eyes}, which
+ * ignores world light, so the slit does not darken at night; spent, the pass is skipped and the base texture's {@code #59607a} slit shows.
  */
-public final class FaeRenderer extends MobRenderer<Fae, FaeRenderer.FaeModel> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.withDefaultNamespace("textures/entity/illager/vex.png");
-    /** The fae's height over the vex's (0.9 / 0.8). */
-    private static final float SCALE = 1.125F;
+public final class FaeRenderer extends MobRenderer<Fae, FaeModel> {
+    private static final ResourceLocation TEXTURE = ThaumicConcilium.id("textures/entity/fae.png");
+    private static final ResourceLocation GLOW = ThaumicConcilium.id("textures/entity/fae_glow.png");
 
     public FaeRenderer(EntityRendererProvider.Context context) {
-        super(context, new FaeModel(context.bakeLayer(ModelLayers.VEX)), 0.3F);
-    }
-
-    @Override
-    protected void scale(Fae fae, PoseStack pose, float partialTick) {
-        pose.scale(SCALE, SCALE, SCALE);
+        super(context, new FaeModel(context.bakeLayer(TCModelLayers.FAE)), 0.3F);
+        addLayer(new GlowLayer(this));
     }
 
     @Override
@@ -34,30 +32,20 @@ public final class FaeRenderer extends MobRenderer<Fae, FaeRenderer.FaeModel> {
         return TEXTURE;
     }
 
-    /** The vex model's parts (the vex model class is typed to the Vex entity): head turn and a wing beat. */
-    public static final class FaeModel extends HierarchicalModel<Fae> {
-        private final ModelPart root;
-
-        public FaeModel(ModelPart root) {
-            super(RenderType::entityTranslucent);
-            this.root = root;
+    /** The light: the slit, full bright, only while the fae can pay a move. */
+    private static final class GlowLayer extends RenderLayer<Fae, FaeModel> {
+        GlowLayer(RenderLayerParent<Fae, FaeModel> parent) {
+            super(parent);
         }
 
         @Override
-        public ModelPart root() {
-            return root;
-        }
-
-        @Override
-        public void setupAnim(Fae fae, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-            root().getAllParts().forEach(ModelPart::resetPose);
-            getAnyDescendantWithName("head").ifPresent(h -> {
-                h.yRot = netHeadYaw * ((float) Math.PI / 180F);
-                h.xRot = headPitch * ((float) Math.PI / 180F);
-            });
-            float beat = (float) Math.cos(ageInTicks * 45.836624F * ((float) Math.PI / 180F)) * (float) Math.PI * 0.05F;
-            getAnyDescendantWithName("right_wing").ifPresent(w -> w.yRot = 0.4F + beat);
-            getAnyDescendantWithName("left_wing").ifPresent(w -> w.yRot = -0.4F - beat);
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, Fae fae, float limbSwing, float limbSwingAmount,
+                float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (!fae.isLit() || fae.isInvisible()) {
+                return;
+            }
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(GLOW)), LightTexture.FULL_BRIGHT,
+                    OverlayTexture.NO_OVERLAY, -1);
         }
     }
 }

@@ -230,6 +230,17 @@
       }
     ]
   },
+  "bulwark_windup": {
+    "subtitle": "subtitles.thaumicconcilium.bulwark_windup",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_iron",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
   "breath": {
     "subtitle": "subtitles.thaumicconcilium.breath",
     "sounds": [
