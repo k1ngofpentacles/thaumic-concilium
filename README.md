@@ -78,8 +78,21 @@ These are unfinished and may change or move to **Interstice**, a separate conten
 - The Neo Vitae hooks (blood content and bracelet recharge).
 - The sin pylon aura effects.
 
+Interstice is not public yet; it ships in a later release. Without it, Concilium runs on its own.
+
+## Looks still owed
+
+The mechanics work; these visual pieces are still being made:
+
+- The drum, dagger and casting poses are being rebuilt on Castle Lib's new smooth joints.
+- Cast effects: ripples off the Thaumaturge Drum on each beat, motes drifting into the Gem of Rifts, the Terra-cast Gem's
+  absorb bolt and stream as in the original.
+- The Vis Conductor's drain line, and the Ethereal Shackles seen from outside (only the chained player sees them now).
+- The Bottle of Clear Water icon, redrawn to read as a flask you throw.
+
 ## Download
 
+The current pre-release is [0.43.0](https://github.com/k1ngofpentacles/thaumic-concilium/releases/tag/v0.43.0).
 Take the newest build from this repository's **Releases** page. Builds marked **pre-release** have passed the automated
 tests but not yet the in-game test sweep. The `main` branch is development and may be ahead of any release.
 
