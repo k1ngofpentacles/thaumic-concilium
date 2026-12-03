@@ -10,8 +10,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Draws a Cooling shot. A shot that started at the wand tip is shifted back toward the tip while it is young and
- * is drawn from its first tick, so it is seen leaving the wand in both views; any other shot draws as a vanilla thrown item.
+ * Draws a Cooling shot. A shot that started at the wand tip is shifted back toward the tip until it has flown a
+ * short way, and is drawn from its first tick, so it is seen leaving the wand in both views; any other shot draws as a vanilla thrown item.
  */
 public class FlurryShotRenderer extends ThrownItemRenderer<FlurryShot> {
     private final EntityRendererProvider.Context context;

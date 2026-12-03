@@ -5,8 +5,10 @@ package dev.movingcastle.thaumicconcilium.spell;
  * the dedicated test server can load and check it.
  */
 public final class CoolingFx {
-    /** Ticks a shard takes to slide from the wand tip to its true position. */
-    public static final int TIP_FADE_TICKS = 3;
+    /** Blocks a shot flies before it is drawn at its true position instead of at the wand tip (one tick at the default speed). */
+    public static final double TIP_FADE_DISTANCE = 1.5;
+    /** Safety: a shot that never moves stops being shifted toward the tip after this many ticks (half a second). */
+    public static final int TIP_HOLD_TICKS = 10;
     /** A spray stays alive this many ticks after the last shard. */
     public static final int SPRAY_TICKS = 20;
     /** The wisp after letting go lasts this many ticks (half a second). */
@@ -32,18 +34,16 @@ public final class CoolingFx {
     }
 
     /**
-     * How much of the tip offset still applies to a shot: 1 at age 0 (partial 0), falling linearly to 0 at
-     * {@link #TIP_FADE_TICKS} ticks, 0 after.
+     * How much of the tip offset still applies to a shot: 1 while it has not moved from where it joined the client
+     * level, falling linearly to 0 once it has flown {@link #TIP_FADE_DISTANCE} blocks. A shot older than
+     * {@link #TIP_HOLD_TICKS} ticks is not shifted at all.
      */
-    public static float tipOffsetScale(int age, float partialTick) {
-        float t = age + partialTick;
-        if (t <= 0.0F) {
-            return 1.0F;
-        }
-        if (t >= TIP_FADE_TICKS) {
+    public static float tipOffsetScale(double travelled, int age) {
+        if (age >= TIP_HOLD_TICKS) {
             return 0.0F;
         }
-        return 1.0F - t / TIP_FADE_TICKS;
+        double s = 1.0 - travelled / TIP_FADE_DISTANCE;
+        return (float) Math.max(0.0, Math.min(1.0, s));
     }
 
     /**

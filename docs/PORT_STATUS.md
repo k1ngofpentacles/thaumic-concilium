@@ -212,7 +212,7 @@ Lib's `CastTip`, 0.7.9.6+) and slides onto its real path within three ticks, in 
 count, speed and damage are unchanged. A frost shard plays Thaumaturge's ice sound again (the original's `thaumcraft:ice`,
 `CoolingFoci.java:80`; the port had a glass hit). Additions (deviations): a cold mist at the tip while spraying and for
 half a second after letting go, a vapour trail behind each shard, a frost puff where a shard lands. Client only; nothing
-runs while nobody casts (one empty-map check a tick). Not yet seen in game; the look goes to the user through the chief.
+runs while nobody casts (one empty-map check a tick). 0.38.4: the slide onto the real path now follows the distance the shot has flown (one tick's flight at the default speed), not a three-tick clock, so the snowball no longer drops back in front of the face. Not yet seen in game; the look goes to the user through the chief.
 
 ## Phase 6b: monitors and machines (0.7.0)
 

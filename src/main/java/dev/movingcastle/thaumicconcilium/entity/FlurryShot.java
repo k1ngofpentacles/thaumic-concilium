@@ -48,6 +48,8 @@ public class FlurryShot extends ThrowableItemProjectile {
     private int frost;
     /** Client only: where the wand tip was relative to the start position; not saved, not synced. */
     private Vec3 tipOffset;
+    /** Client only: where the shot was when the offset was set; the offset fades with the distance flown from here. */
+    private Vec3 tipStart;
 
     public FlurryShot(EntityType<? extends FlurryShot> type, Level level) {
         super(type, level);
@@ -76,15 +78,23 @@ public class FlurryShot extends ThrowableItemProjectile {
     /** Client only in effect: where the wand tip was, relative to the shot's start (null: draw it where it is). */
     public void setTipOffset(Vec3 offset) {
         this.tipOffset = offset;
+        this.tipStart = offset == null ? null : this.position();
     }
 
     public Vec3 getTipOffset() {
         return this.tipOffset;
     }
 
-    /** The shift to draw this shot at, fading from the tip offset to nothing over three ticks; zero when no offset is set. */
+    /**
+     * The shift to draw this shot at: the tip offset, fading to nothing as the shot flies away from where it joined
+     * the client level (see {@link CoolingFx#tipOffsetScale}); zero when no offset is set.
+     */
     public Vec3 drawOffset(float partialTick) {
-        return this.tipOffset == null ? Vec3.ZERO : this.tipOffset.scale(CoolingFx.tipOffsetScale(this.tickCount, partialTick));
+        if (this.tipOffset == null || this.tipStart == null) {
+            return Vec3.ZERO;
+        }
+        double travelled = this.getPosition(partialTick).distanceTo(this.tipStart);
+        return this.tipOffset.scale(CoolingFx.tipOffsetScale(travelled, this.tickCount));
     }
 
     @Override
