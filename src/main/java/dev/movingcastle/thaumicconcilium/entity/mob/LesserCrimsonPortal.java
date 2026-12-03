@@ -4,8 +4,15 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityCultist;
 import com.leclowndu93150.thaumaturge.content.entity.portal.CultistPortals;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import dev.movingcastle.thaumicconcilium.TCConfig;
+import dev.movingcastle.thaumicconcilium.entity.FaeCage;
 import dev.movingcastle.thaumicconcilium.registry.TCEntities;
+import dev.movingcastle.thaumicconcilium.world.FaeCaravans;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -41,6 +48,8 @@ public class LesserCrimsonPortal extends Monster {
     private int stage;
     private int counter = FIRST_COUNTER;
     private boolean boss;
+    /** Saved: this portal has already sent out a fae caravan (one per portal). */
+    private boolean sentCaravan;
     /** Client: ticks of the pulse flash left. */
     public int pulse;
 
@@ -204,6 +213,7 @@ public class LesserCrimsonPortal extends Monster {
         if (spawnsMinions(stage)) {
             server.broadcastEntityEvent(this, PULSE_EVENT);
             spawnMinion(server, minionFor(random.nextInt(5)));
+            maybeSendCaravan(server);
         } else if (boss) {
             spawnBoss(server);
         }
@@ -212,6 +222,44 @@ public class LesserCrimsonPortal extends Monster {
             counter = next;
         }
         stage++;
+    }
+
+    /**
+     * C4a part 3: a config share of waves also sends out one fae caravan per portal (the flag is set only when one was sent),
+     * never where the aura base is 0, never within 256 blocks of a loaded caravan, on loaded ground 6 to 10 blocks away.
+     */
+    private void maybeSendCaravan(ServerLevel server) {
+        if (sentCaravan || random.nextInt(100) >= TCConfig.FAE_CARAVAN_SHARE.get()
+                || AuraHelper.getAuraBase(server, blockPosition()) <= 0 || FaeCaravans.anyWithin(server, blockPosition(), 256.0)) {
+            return;
+        }
+        for (int i = 0; i < 8; i++) {
+            double a = random.nextDouble() * Math.PI * 2.0;
+            double d = 6.0 + random.nextDouble() * 4.0;
+            int x = Mth.floor(getX() + Math.cos(a) * d);
+            int z = Mth.floor(getZ() + Math.sin(a) * d);
+            if (!server.isLoaded(new BlockPos(x, blockPosition().getY(), z))) {
+                continue;
+            }
+            int y = server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            BlockPos spot = new BlockPos(x, y, z);
+            if (Math.abs(y - getY()) > 12 || !server.getBlockState(spot).getCollisionShape(server, spot).isEmpty()
+                    || !server.getBlockState(spot.above()).getCollisionShape(server, spot.above()).isEmpty()
+                    || !server.getFluidState(spot.below()).isEmpty() || !server.getFluidState(spot).isEmpty()) {
+                continue;
+            }
+            FaeCage.spawnCaravan(server, spot);
+            sentCaravan = true;
+            return;
+        }
+    }
+
+    public boolean sentCaravan() {
+        return sentCaravan;
+    }
+
+    public void setSentCaravan(boolean sent) {
+        this.sentCaravan = sent;
     }
 
     /** Players within three blocks take 8 (original: every tick; here every four, inside the hurt cooldown anyway). */
@@ -346,6 +394,7 @@ public class LesserCrimsonPortal extends Monster {
         tag.putInt("Stage", stage);
         tag.putInt("Counter", counter);
         tag.putBoolean("Boss", boss);
+        tag.putBoolean("SentCaravan", sentCaravan);
         if (owner != null) {
             tag.putUUID("RaidOwner", owner);
             tag.putInt("RaidLife", lifetime);
@@ -358,6 +407,7 @@ public class LesserCrimsonPortal extends Monster {
         stage = tag.getInt("Stage");
         counter = tag.contains("Counter") ? tag.getInt("Counter") : FIRST_COUNTER;
         boss = tag.getBoolean("Boss");
+        sentCaravan = tag.getBoolean("SentCaravan");
         owner = tag.hasUUID("RaidOwner") ? tag.getUUID("RaidOwner") : null;
         lifetime = tag.getInt("RaidLife");
     }

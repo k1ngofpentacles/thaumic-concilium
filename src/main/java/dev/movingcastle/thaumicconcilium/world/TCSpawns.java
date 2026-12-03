@@ -59,6 +59,7 @@ public final class TCSpawns {
         event.put(TCEntities.CRIMSON_PALADIN.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonPaladin.createAttributes().build());
         event.put(TCEntities.CRIMSON_BULWARK.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBulwark.createAttributes().build());
         event.put(TCEntities.CRIMSON_BARD.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard.createAttributes().build());
+        event.put(TCEntities.FAE.get(), dev.movingcastle.thaumicconcilium.entity.mob.Fae.createAttributes().build());
         event.put(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.entity.mob.Samurai.createAttributes().build());
         event.put(TCEntities.DISSOLVED.get(), dev.movingcastle.thaumicconcilium.entity.mob.Dissolved.createAttributes().build());
         event.put(TCEntities.CRIMSON_ARCHER.get(), dev.movingcastle.thaumicconcilium.entity.mob.CrimsonArcher.createAttributes().build());

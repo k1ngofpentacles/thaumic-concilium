@@ -530,6 +530,15 @@ L[f'research.{NS}.crimson_bard.stage_0'] = (
     'air had thickened about you. It strikes with the drum only when you corner it, and then but weakly. Silence the '
     'drummer first, and the rest fight as they did before. <BR>You have been shown where the crimson learned the beat. They '
     'play the drum; they did not invent it. The thaumaturge\'s drum is older than they, and its own research tells how it is made.')
+L[f'entity.{NS}.fae'] = 'Small Folk'
+L[f'item.{NS}.fae_spawn_egg'] = 'Small Folk Spawn Egg'
+L[f'entity.{NS}.fae_cage'] = 'Fae Cage'
+L[f'item.{NS}.fae_caravan_spawner'] = 'Fae Caravan'
+L[f'item.{NS}.fae_caravan_spawner.desc'] = 'Creative only'
+L[f'research.{NS}.fae.title'] = 'Small Folk'
+L[f'research.{NS}.fae.stage_0'] = (
+    'The crimson keep small folk in cages, and where the cult passes they carry them. Each is a living wellspring of vis: it '
+    'draws the aura in, spends it on small wards and bolts, and gives some of it back to the air about it.')
 L[f'entity.{NS}.crimson_orb'] =o('entity.ThaumicConcilium.CrimsonOrbEntity.name')
 L[f'entity.{NS}.ethereal_shackles'] = 'Ethereal Shackles'
 

@@ -260,6 +260,20 @@
         "amount": 5
       }
     ],
+    "thaumicconcilium:fae": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 5
+      }
+    ],
     "thaumicconcilium:chort": {
       "neoforge:conditions": [
         {

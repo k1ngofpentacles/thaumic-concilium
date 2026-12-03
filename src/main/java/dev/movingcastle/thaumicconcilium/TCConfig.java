@@ -60,6 +60,11 @@ public final class TCConfig {
             .comment("Percent of crimson clerics (portal and Mad Thaumaturge) that spawn as Crimson Bards")
             .defineInRange("mobs.crimsonBardShare", dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard.SHARE_PERCENT_DEFAULT, 0, 100);
 
+    /** PROVISIONAL(c4a-caravan-share) */
+    public static final ModConfigSpec.IntValue FAE_CARAVAN_SHARE = B
+            .comment("Percent chance that a lesser crimson portal's wave also sends out a fae caravan (one per portal; never where the aura base is 0; at most one per 256 blocks)")
+            .defineInRange("mobs.faeCaravanShare", 10, 0, 100);
+
     public static final ModConfigSpec.DoubleValue DRUM_RADIUS_MULTIPLIER = B
             .comment("Drum stance (casting bracelet in the main hand, a drum in the off hand): while the drum is being played (the use key",
                     "held) the area radius of the stance's cast is multiplied by this. Server-side. 1 turns the bonus off.")
