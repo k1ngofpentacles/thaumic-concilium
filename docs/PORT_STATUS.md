@@ -804,3 +804,14 @@ Needs in-game testing: nothing new beyond the bracelets QA checks (they now use 
 - Quicksilver Crucible picture page: built (S4 bump), stage 0 construct with a Castle Lib creature cell (`entity:` above `thaumaturge:crucible`); castlelib required (>= 0.1.1).
 
 Needs in-game testing: QA check `polished_infusion` (book pages); arcs and bursts by look.
+
+## Fae caravan looks (0.42.1, look round lq-247)
+
+- Fae instruments: pale pipe across the back on two hemp cords, brass chime in the hand, iron jaw harp at the hip on a thong; cords hang from the iron collar (`client/mob/FaeModel`, `tools/gen_c4b_fae_art.py`).
+- Tally Knot: hangs as a loop in the hand in both views; answer motes bead sized (`client/KnotCues`, `tools/gen_c4c_knot.py`).
+- Ravager gear: crimson blanket, a leather girth strap with gold buckles and an iron ring under the belly (`tools/gen_c4b_ravager_gear_art.py`).
+- Gibbet cart, client only (`client/mob/CartRide`, `client/FaeCageRenderer`): round plank wheels that turn by distance over radius (outer wheel further in a turn); the bed tips about the axle while the ravager stands higher or lower; the cage hangs plumb; the pole is hinged on the bed and turned and stretched to the ring. Going up a step a moving, drawn cart looks 0.48 blocks ahead once a client tick and rises before the game lifts it, so it is never drawn inside the step. `entity/FaeCage` glides to its sent position on the client (`lerpTo`), as a boat does.
+- A called fae's ward (the host's terra Imbue, vanilla Resistance): its swirls are not drawn in the warded player's own first-person view. One packet to that player at the cast (`network/FaeWardPayload`), `client/FaeWardView`, client mixin `mixin/OwnWardSwirlMixin` on `LivingEntity.tickEffects` (`require = 0`). Everyone else, and third person, still see them.
+- Scenes: `conc_lq247.json`, `conc_lq247_ride.json`, `conc_lq247_r3.json` (render harness).
+
+Needs in-game testing: by look only (the ride over real terrain, the ward seen by a second player). The user passed the looks from harness shots and clips (2026-12-03); caravans are to be routed along slopes and half steps (lane queue), since a full step lifts the cart through the air for a moment.
