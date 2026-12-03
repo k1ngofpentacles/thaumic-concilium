@@ -53,6 +53,7 @@ import org.joml.Vector3f;
  * command mode, when the area hasn't chosen a victim, sends the tainted at the nearest hostile creature near the caster,
  * and the creatures animate mode raises pick their own targets instead of the one the caster looks at.
  */
+@net.neoforged.fml.common.EventBusSubscriber(modid = dev.movingcastle.thaumicconcilium.ThaumicConcilium.MODID)
 public final class TaintAnimationEffect extends AbstractEffectBehavior {
     public static final MapCodec<TaintAnimationEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.floatRange(1.0F, 64.0F).optionalFieldOf("command_range", 16.0F).forGetter(TaintAnimationEffect::commandRange),
@@ -65,6 +66,18 @@ public final class TaintAnimationEffect extends AbstractEffectBehavior {
     private final int maxStrength;
     private static final int PERIOD = 10;
     private static final java.util.Map<java.util.UUID, Long> LAST = new java.util.HashMap<>();
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void loggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!LAST.isEmpty()) {
+            LAST.remove(event.getEntity().getUUID());
+        }
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void serverStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        LAST.clear();
+    }
 
     public TaintAnimationEffect(float commandRange, int maxStrength) {
         this.commandRange = commandRange;

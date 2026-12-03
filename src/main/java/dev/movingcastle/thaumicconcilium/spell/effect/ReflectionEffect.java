@@ -40,12 +40,25 @@ import net.minecraft.sounds.SoundSource;
  * vis at all, but Thaumaturge refuses a cast that costs nothing, so the part costs the minimum.
  * Applies to the player it lands on; cast through Self (or straight off the origin) it is the caster.
  */
+@net.neoforged.fml.common.EventBusSubscriber(modid = dev.movingcastle.thaumicconcilium.ThaumicConcilium.MODID)
 public final class ReflectionEffect extends AbstractEffectBehavior {
     public static final MapCodec<ReflectionEffect> CODEC = MapCodec.unit(ReflectionEffect::new);
     private static final int XP_PER_TICK = 10;
     private static final int OBLIVION_PERIOD = 5;
     /** Per player: game time of the last pulse, and ticks counted towards the next Oblivion attempt. */
     private static final Map<UUID, long[]> TICKS = new HashMap<>();
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void loggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!TICKS.isEmpty()) {
+            TICKS.remove(event.getEntity().getUUID());
+        }
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void serverStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        TICKS.clear();
+    }
 
     @Override
     public SpellBehaviorType<?> type() {

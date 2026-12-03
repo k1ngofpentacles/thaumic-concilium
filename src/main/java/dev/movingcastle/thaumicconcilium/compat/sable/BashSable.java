@@ -7,12 +7,18 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
+import dev.movingcastle.thaumicconcilium.ThaumicConcilium;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Sable and Sable Trees contact for the Bash dash (S5b-3). This class holds no Sable type: the Sable calls sit in
  * {@link SableBash} and {@link TreesBash}, which are loaded only behind {@code ModList.isLoaded}.
  */
+@EventBusSubscriber(modid = ThaumicConcilium.MODID)
 public final class BashSable {
     /**
      * Impulse given to a sublevel the dash runs into, in Sable's impulse unit (mass units times blocks per second, read from
@@ -36,6 +42,18 @@ public final class BashSable {
     }
 
     private BashSable() {
+    }
+
+    @SubscribeEvent
+    public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!STATE.isEmpty()) {
+            STATE.remove(event.getEntity().getUUID());
+        }
+    }
+
+    @SubscribeEvent
+    public static void serverStopped(ServerStoppedEvent event) {
+        STATE.clear();
     }
 
     private static void probe() {

@@ -1,14 +1,20 @@
 package dev.movingcastle.thaumicconcilium.entity.mob;
 
 import java.util.EnumSet;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.item.BowItem;
 
 /**
  * The attack AI of the Crimson Archer and Ranger (original: CrimsonArcherAttackAI / CrimsonRangerAttackAI). Shoots when the target
  * has been in sight, is within range and the cooldown is up; strafes (flipping direction every 40 ticks) while inside 85% of the
  * range, and walks toward the target otherwise. Always in ranged mode: no melee.
+ *
+ * <p>A mob with a bow in its main hand draws it as a skeleton does (lq-192, USER 2026-12-03; the original drew nothing): it
+ * uses the bow while the goal runs, so the bow's own pull frames play over the cooldown, and lets go on the shot. The arms come up in {@code CrimsonCultistRenderer}'s bow-aim pose while the mob is aggressive. The shot cadence is the
+ * original's (one per {@code cooldownMax} ticks); the draw only fills it.
  */
 public final class StrafeShootGoal extends Goal {
     public interface Shooter {
@@ -49,6 +55,14 @@ public final class StrafeShootGoal extends Goal {
         mob.setAggressive(false);
         seeTime = 0;
         mob.getNavigation().stop();
+        if (bowHand() != null) {
+            mob.stopUsingItem();
+        }
+    }
+
+    /** The hand that draws a bow: the main hand when it holds one, else null (the Ranger, which sprays from an empty hand). */
+    private InteractionHand bowHand() {
+        return mob.getMainHandItem().getItem() instanceof BowItem ? InteractionHand.MAIN_HAND : null;
     }
 
     @Override
@@ -79,9 +93,18 @@ public final class StrafeShootGoal extends Goal {
         }
         mob.lookAt(target, 30.0F, 30.0F);
         mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        InteractionHand bow = bowHand();
+        if (bow != null && !mob.isUsingItem()) {
+            // the draw: from the goal's start and again after each release, so it always spans the cooldown and every shot,
+            // the first too, leaves a full draw; held while the target is out of sight, as a skeleton holds it
+            mob.startUsingItem(bow);
+        }
         if (seeTime > 0 && dist <= rangeSqr && cooldown >= cooldownMax) {
             shooter.shoot(target);
             cooldown = 0;
+            if (bow != null) {
+                mob.stopUsingItem();   // the release; the next tick draws again
+            }
         }
     }
 }

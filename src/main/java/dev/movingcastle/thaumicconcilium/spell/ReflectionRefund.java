@@ -32,6 +32,19 @@ import net.neoforged.fml.common.EventBusSubscriber;
 public final class ReflectionRefund {
     private static final Map<UUID, Pending> PENDING = new java.util.HashMap<>();
 
+    /** The player is gone: drop the entry without refunding or charging. */
+    @SubscribeEvent
+    public static void loggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!PENDING.isEmpty()) {
+            PENDING.remove(event.getEntity().getUUID());
+        }
+    }
+
+    @SubscribeEvent
+    public static void serverStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        PENDING.clear();
+    }
+
     private record Pending(ItemStack caster, WandVis before, float share) {
     }
 
