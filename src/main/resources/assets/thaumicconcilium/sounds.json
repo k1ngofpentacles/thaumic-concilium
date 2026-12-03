@@ -249,41 +249,5 @@
         "stream": false
       }
     ]
-  },
-  "knot_answer": {
-    "subtitle": "subtitles.thaumicconcilium.knot_answer",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:knot_answer",
-        "stream": false
-      }
-    ]
-  },
-  "knot_thin": {
-    "subtitle": "subtitles.thaumicconcilium.knot_thin",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:knot_thin",
-        "stream": false
-      }
-    ]
-  },
-  "knot_cult": {
-    "subtitle": "subtitles.thaumicconcilium.knot_cult",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:knot_cult",
-        "stream": false
-      }
-    ]
-  },
-  "knot_empty": {
-    "subtitle": "subtitles.thaumicconcilium.knot_empty",
-    "sounds": [
-      {
-        "name": "thaumicconcilium:knot_empty",
-        "stream": false
-      }
-    ]
   }
 }

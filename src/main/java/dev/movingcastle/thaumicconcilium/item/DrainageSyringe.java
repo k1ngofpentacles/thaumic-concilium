@@ -6,7 +6,7 @@ import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.movingcastle.thaumicconcilium.integration.botania.BotaniaMana;
+import dev.movingcastle.castlelib.shared.botania.BotaniaMana;
 import dev.movingcastle.thaumicconcilium.integration.neovitae.NeoVitaeBlood;
 import dev.movingcastle.thaumicconcilium.registry.TCDataComponents;
 import dev.movingcastle.thaumicconcilium.registry.TCSounds;

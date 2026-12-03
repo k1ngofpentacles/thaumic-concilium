@@ -56,10 +56,6 @@ for e, orig in [('compressed_blast',None),('positive_burst_orb','PositiveBurstOr
 for s in json.load(open(f'src/main/resources/assets/{NS}/sounds.json')):
     L[f'subtitles.{NS}.{s}'] = s.replace('_', ' ').replace('.', ' ').capitalize()
 L[f'subtitles.{NS}.bulwark_windup'] = 'Bulwark winds up'
-L[f'subtitles.{NS}.knot_answer'] = 'Tally Knot answers'
-L[f'subtitles.{NS}.knot_thin'] = 'Tally Knot gutters'
-L[f'subtitles.{NS}.knot_cult'] = 'Thread draws taut'
-L[f'subtitles.{NS}.knot_empty'] = 'Bead slides down a thread'
 
 # ---------------------------------------------------------------- phase 2
 def join(*parts): return '<BR><BR>'.join(x for x in parts if x)
@@ -535,27 +531,6 @@ L[f'research.{NS}.crimson_bard.stage_0'] = (
     'air had thickened about you. It strikes with the drum only when you corner it, and then but weakly. Silence the '
     'drummer first, and the rest fight as they did before. <BR>You have been shown where the crimson learned the beat. They '
     'play the drum; they did not invent it. The thaumaturge\'s drum is older than they, and its own research tells how it is made.')
-L[f'entity.{NS}.fae'] = 'Small Folk'
-L[f'item.{NS}.fae_spawn_egg'] = 'Small Folk Spawn Egg'
-L[f'entity.{NS}.fae_cage'] = 'Fae Cage'
-L[f'item.{NS}.fae_caravan_spawner'] = 'Fae Caravan'
-L[f'item.{NS}.fae_caravan_spawner.desc'] = 'Creative only'
-# C4c part 1: the Tally Knot and the Cut Thread (our own text)
-L[f'item.{NS}.tally_knot'] = 'Tally Knot'
-L[f'item.{NS}.cut_thread'] = 'Cut Thread'
-L[f'{NS}.tooltip.knot_owner'] = 'Tied for %s'
-L[f'{NS}.tooltip.knot_resting'] = 'Resting'
-L[f'{NS}.tooltip.knot_frayed'] = 'Frayed'
-L[f'{NS}.tooltip.cut_thread'] = 'A keepsake. It calls nothing.'
-L[f'research.{NS}.fae.title'] = 'Small Folk'
-L[f'research.{NS}.fae.stage_0'] = (
-    'The crimson keep small folk in cages, and where the cult passes they carry them. Each is a living wellspring of vis: it '
-    'draws the aura in, spends it on small wards and bolts, and gives some of it back to the air about it. <BR>A small one '
-    'freed while one of its captors still lives will stay with whoever freed it for a day, following and warding. At '
-    'the day\'s end, or when you send it away, it leaves and ties a Tally Knot for its friend. One that dies in that day leaves '
-    'only a cut thread. <BR>Raised, the knot calls one of the Small Folk for a short while, for a share of the land\'s vis '
-    'and a small sweet gift of food. It will not answer where the land is thin, where the cult is near, or when you have '
-    'nothing to give, and it rests between calls. A small one killed while called leaves the knot frayed for a day.')
 L[f'entity.{NS}.crimson_orb'] =o('entity.ThaumicConcilium.CrimsonOrbEntity.name')
 L[f'entity.{NS}.ethereal_shackles'] = 'Ethereal Shackles'
 
@@ -627,10 +602,6 @@ L[f'item.{NS}.crimson_dagger'] = 'Crimson Dagger'
 L[f'item.{NS}.crimson_blood'] = 'Crimson Blood'
 L[f'item.{NS}.crimson_plating'] = 'Crimson Plating'
 L[f'item.{NS}.primordial_mote'] = 'Primordial Mote'
-L[f'{NS}.tooltip.crimson_dagger'] = ('Hold right-click to raise it. Raised, with Death Gaze, it stills the lesser cultists you look at. '
-                                     'Then stab: the wound bleeds. With Neo Vitae, sneak and right-click to cut your own hand for an Ara Vitae.')
-L[f'message.{NS}.dagger_no_vitae'] = 'The dagger has nothing to bleed into'
-L[f'message.{NS}.dagger_no_altar'] = 'No Ara Vitae within reach'
 L[f'death.attack.{NS}.binding'] = '%1$s was drunk dry by the chain'
 L[f'message.{NS}.binding_demand'] = 'The chain wants %s'
 L[f'message.{NS}.binding_fed'] = 'The chain is fed'
@@ -643,8 +614,6 @@ L[f'message.{NS}.binding_snap.other'] = 'The chain snaps. The rite finishes, and
 L[f'message.{NS}.binding_yank'] = 'The chain tightens'
 L[f'message.{NS}.raid_champion'] = 'Raid Champion'
 L[f'message.{NS}.raid_champion_took'] = 'The Raid Champion takes the dagger from %s'
-L[f'effect.{NS}.bleed'] = 'Bleed'
-L[f'effect.{NS}.stunned'] = 'Stunned'
 L[f'research.{NS}.crimson_initiation.stage_0'] = join(L[f'research.{NS}.crimson_initiation.stage_0'],
     "The Cult's own dagger is infused at the center of the Crimson Rites, with a brain, two tallow, a phial, a bone and a void sword in the ring. "
     "When it, or the bleeding it leaves, kills one of the Cult, a drop of Crimson Blood falls, and that blood is what the Cult's plating "

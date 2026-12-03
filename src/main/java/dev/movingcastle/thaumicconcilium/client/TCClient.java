@@ -75,10 +75,6 @@ public final class TCClient {
                 renderer.addLayer(new GuardFx.Layer(renderer));   // the armed Riposte on the off-hand shield
             }
         }
-        // C4b look 4: the cult's gear on a caravan's ravager (drawn only for the ids the caravan cages sync)
-        if (event.getRenderer(net.minecraft.world.entity.EntityType.RAVAGER) instanceof net.minecraft.client.renderer.entity.RavagerRenderer rr) {
-            rr.addLayer(new CaravanRavagerGearLayer(rr, event.getEntityModels()));
-        }
     }
 
     private static final net.minecraft.resources.ResourceLocation HOST_CULTIST_SKIN =
@@ -98,8 +94,6 @@ public final class TCClient {
         event.registerEntityRenderer(TCEntities.CRIMSON_BULWARK.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
         // look: Fable round C3b (after 2026-12-04)
         event.registerEntityRenderer(TCEntities.CRIMSON_BARD.get(), ctx -> new CrimsonCultistRenderer<>(ctx, ThaumicConcilium.id("textures/entity/crimson_paladin.png")));
-        event.registerEntityRenderer(TCEntities.FAE.get(), dev.movingcastle.thaumicconcilium.client.mob.FaeRenderer::new);
-        event.registerEntityRenderer(TCEntities.FAE_CAGE.get(), dev.movingcastle.thaumicconcilium.client.FaeCageRenderer::new);
         event.registerEntityRenderer(TCEntities.SAMURAI.get(), dev.movingcastle.thaumicconcilium.client.mob.SamuraiRenderer::new);
         event.registerEntityRenderer(TCEntities.DISSOLVED.get(), dev.movingcastle.thaumicconcilium.client.mob.DissolvedRenderer::new);
         event.registerEntityRenderer(TCEntities.UPCOMING_HOLE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
@@ -209,9 +203,6 @@ public final class TCClient {
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(TCModelLayers.THAUMATURGE, TCModelLayers::biped);
-        event.registerLayerDefinition(TCModelLayers.FAE, dev.movingcastle.thaumicconcilium.client.mob.FaeModel::createLayer);
-        event.registerLayerDefinition(TCModelLayers.GIBBET_CART, dev.movingcastle.thaumicconcilium.client.mob.GibbetCartModel::createLayer);
-        event.registerLayerDefinition(TCModelLayers.RAVAGER_GEAR, dev.movingcastle.thaumicconcilium.client.mob.RavagerGear::createLayer);
         event.registerLayerDefinition(dev.movingcastle.thaumicconcilium.client.mob.GolemBydloModel.LAYER, dev.movingcastle.thaumicconcilium.client.mob.GolemBydloModel::create);
         event.registerLayerDefinition(RedPoweredMindModel.LAYER, RedPoweredMindModel::create);
         event.registerLayerDefinition(PontifexRobeModel.LAYER, PontifexRobeModelData::create);

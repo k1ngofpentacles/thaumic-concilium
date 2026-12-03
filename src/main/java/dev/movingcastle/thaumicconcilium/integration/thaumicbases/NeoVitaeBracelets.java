@@ -2,7 +2,7 @@ package dev.movingcastle.thaumicconcilium.integration.thaumicbases;
 
 import dev.movingcastle.thaumicbases.api.bracelet.BraceletApi;
 import dev.visfox.forbiddenreforged.integration.neovitae.BloodRods;
-import dev.visfox.forbiddenreforged.integration.neovitae.NvLp;
+import dev.movingcastle.castlelib.shared.neovitae.NvLp;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 

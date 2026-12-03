@@ -43,10 +43,8 @@ PLATING_COUNT = 9
 STUN = [f'{T}:cultist_knight', f'{T}:cultist_cleric', f'{NS}:crimson_archer', f'{NS}:crimson_bard']                               # full stun
 SLOW = [f'{NS}:crimson_paladin', f'{NS}:crimson_bulwark',f'{T}:cultist_ranger', f'{T}:cultist_ranger_captain', f'{NS}:crimson_ranger']  # Slowness
 BOSSES = [f'{NS}:crimson_pontifex', f'{T}:cultist_leader']                                                     # nothing
-w(f'data/{NS}/tags/entity_type/dagger_stun.json', {'replace': False, 'values': STUN})
-w(f'data/{NS}/tags/entity_type/dagger_slow.json', {'replace': False, 'values': SLOW})
 w(f'data/{NS}/tags/entity_type/crimson_cultists.json',
-  {'replace': False, 'values': [f'#{NS}:dagger_stun', f'#{NS}:dagger_slow'] + BOSSES})
+  {'replace': False, 'values': STUN + SLOW + BOSSES})   # was #dagger_stun + #dagger_slow (tags moved to Interstice, split 2026-12-03)
 
 # ================================================================ recipes
 infusion('crimson_dagger', 'crimson_initiation', DAGGER_ESSENTIA, it(DAGGER_CENTRE), [it(i) for i in DAGGER_RING], 15, 'crimson_dagger',
@@ -141,21 +139,6 @@ _save(f'assets/{NS}/textures/item/crimson_dagger.png', 16, _px)
 # Crimson Blood and Primordial Mote icons: drawn with the art kit in gen_art_redraw.py (art pass 2026-11-27).
 # Crimson Plating is the host iron plate, referenced and tinted (gen_art_redraw.py, TCClient.itemColors).
 
-# Mob effect icons (18 x 18): Bleed is a red drop, Stunned a violet ring with a bar.
-_px = _canvas(18)
-for _y in range(18):
-    for _x in range(18):
-        _dx, _dy = _x - 8.5, _y - 10.0
-        if _dx * _dx + _dy * _dy <= 20 or (_y < 10 and _y >= 2 and abs(_dx) <= (_y - 2) * 0.55):
-            _put(_px, 18, _x, _y, (170, 15, 30))
-_save(f'assets/{NS}/textures/mob_effect/bleed.png', 18, _px)
-_px = _canvas(18)
-for _y in range(18):
-    for _x in range(18):
-        _r = ((_x - 8.5) ** 2 + (_y - 8.5) ** 2) ** 0.5
-        if 5.0 <= _r <= 7.5 or (7 <= _x <= 10 and 4 <= _y <= 13):
-            _put(_px, 18, _x, _y, (150, 90, 210))
-_save(f'assets/{NS}/textures/mob_effect/stunned.png', 18, _px)
 
 # Peeler halo shell (D4-b): own 16 x 16 pale white-blue noise, drawn additively (ONE, ONE) by client/TCRenderTypes.PEELER_HALO.
 # Mean about (15, 12, 5) a layer, so three layers over a (168, 200, 255) sky add up to the original's white-blue rim.

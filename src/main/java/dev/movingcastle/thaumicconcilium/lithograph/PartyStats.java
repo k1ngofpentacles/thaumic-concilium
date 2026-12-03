@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.content.equipment.runic.RunicShieldState;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.movingcastle.thaumicconcilium.integration.botania.BotaniaMana;
+import dev.movingcastle.castlelib.shared.botania.BotaniaMana;
 import dev.movingcastle.thaumicconcilium.integration.neovitae.NeoVitaeBlood;
 import java.util.UUID;
 import javax.annotation.Nullable;

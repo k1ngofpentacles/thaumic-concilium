@@ -37,21 +37,6 @@ public final class TCSounds {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> BULWARK_WINDUP = register("bulwark_windup");
 
-    /** C4c part 4: the Tally Knot's four cue sounds (generated, quiet, about one second each). */
-    public static final DeferredHolder<SoundEvent, SoundEvent> KNOT_ANSWER = register("knot_answer");
-    public static final DeferredHolder<SoundEvent, SoundEvent> KNOT_THIN = register("knot_thin");
-    public static final DeferredHolder<SoundEvent, SoundEvent> KNOT_CULT = register("knot_cult");
-    public static final DeferredHolder<SoundEvent, SoundEvent> KNOT_EMPTY = register("knot_empty");
-
-    /** The sound a Tally Knot cue makes. */
-    public static SoundEvent knotSound(dev.movingcastle.thaumicconcilium.fae.KnotCue cue) {
-        return switch (cue) {
-            case ANSWER -> KNOT_ANSWER.get();
-            case THIN -> KNOT_THIN.get();
-            case CULT -> KNOT_CULT.get();
-            case EMPTY -> KNOT_EMPTY.get();
-        };
-    }
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ThaumicConcilium.id(name)));

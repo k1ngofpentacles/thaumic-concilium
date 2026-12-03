@@ -10,7 +10,7 @@ Current version: **0.38.0**. Minecraft 1.21.1, NeoForge 21.1.265+.
 
 Required:
 - **Thaumaturge** 1.1.1 (1.1.x).
-- **Castle Lib** 0.6.0+ (<https://github.com/k1ngofpentacles/castle-lib>), a small shared library (research tab background, mob casting helpers).
+- **Castle Lib** 0.8.4+ (<https://github.com/k1ngofpentacles/castle-lib>), a small shared library (research tab background, mob casting helpers, combat windows, the shared Botania and Neo Vitae helpers).
 - **Curios** 9.5.1+.
 - **Thaumaturge Tinker** 1.1.3+, the 1.21.1 counterpart of Thaumic Tinkerer, which the original also required.
 - **Forbidden Magic (Thaumaturge)** 2.0.3-thaumaturge.0.2.0+: the sin aspects, shards and the crystalwell.
@@ -65,12 +65,12 @@ What Concilium 1.1.1 had and this port carries:
 - **The Offertory**, a binding minigame in the crimson cult's raid. Its research text is still owed.
 - Thaumaturge 1.1.1 adaptations: foci as spell parts, seals instead of golem cores, MineTweaker replaced by datapacks and KubeJS.
 
-## Experimental (moving to Interstice)
+## Experimental (partly moved to Interstice)
 
-These are still in this jar but will move to **Interstice**, a separate content mod; they are unfinished and may change or
-disappear from this one:
-- Crimson Bulwark and Crimson Bard mobs, drum stance and mob beats.
-- Crimson Dagger with its Bleed and Stunned effects; Crimson Blood, Crimson Plating and Primordial Mote.
+These are unfinished and may change or move to **Interstice**, a separate content mod:
+- Crimson Bulwark and Crimson Bard mobs, drum stance and mob beats stay here (user, 2026-12-03).
+- Crimson Dagger: the item, poses, Offertory and Crimson Blood drop stay; its mechanics (raise, Death Gaze stun, stab Bleed, self-cut, the Bleed and Stunned effects, stab key) moved to Interstice behind `api/DaggerHooks`. Crimson Plating and Primordial Mote stay.
+- The fae companion, Tally Knot and Gibbet Cart caravan moved to Interstice (`api/PortalHooks` is the seam).
 - **Bash** (the dash shield focus, its bracelet and the Sable and tree compat).
 - Earmuffs and the Seeing Eye.
 - The Stockade and Burning Stake.

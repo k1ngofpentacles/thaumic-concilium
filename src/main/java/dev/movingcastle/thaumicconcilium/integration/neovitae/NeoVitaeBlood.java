@@ -3,7 +3,7 @@ package dev.movingcastle.thaumicconcilium.integration.neovitae;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.common.item.BloodOrbItem;
-import dev.visfox.forbiddenreforged.integration.neovitae.NvLp;
+import dev.movingcastle.castlelib.shared.neovitae.NvLp;
 import dev.movingcastle.thaumicconcilium.world.BloodCeiling;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;

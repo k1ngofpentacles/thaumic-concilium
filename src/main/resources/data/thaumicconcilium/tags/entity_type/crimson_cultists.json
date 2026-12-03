@@ -1,8 +1,15 @@
 {
   "replace": false,
   "values": [
-    "#thaumicconcilium:dagger_stun",
-    "#thaumicconcilium:dagger_slow",
+    "thaumaturge:cultist_knight",
+    "thaumaturge:cultist_cleric",
+    "thaumicconcilium:crimson_archer",
+    "thaumicconcilium:crimson_bard",
+    "thaumicconcilium:crimson_paladin",
+    "thaumicconcilium:crimson_bulwark",
+    "thaumaturge:cultist_ranger",
+    "thaumaturge:cultist_ranger_captain",
+    "thaumicconcilium:crimson_ranger",
     "thaumicconcilium:crimson_pontifex",
     "thaumaturge:cultist_leader"
   ]

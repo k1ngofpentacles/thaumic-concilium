@@ -815,3 +815,10 @@ Needs in-game testing: QA check `polished_infusion` (book pages); arcs and burst
 - Scenes: `conc_lq247.json`, `conc_lq247_ride.json`, `conc_lq247_r3.json` (render harness).
 
 Needs in-game testing: by look only (the ride over real terrain, the ward seen by a second player). The user passed the looks from harness shots and clips (2026-12-03); caravans are to be routed along slopes and half steps (lane queue), since a full step lifts the cart through the air for a moment.
+
+## 0.43.0 split (lq-113, lq-121)
+
+- Left Concilium for Interstice: the fae companion, Tally Knot (and Cut Thread) and the Gibbet Cart caravan (part 1; seam `api/PortalHooks`, a wave listener called from `LesserCrimsonPortal.fire`; `OwnWardSwirlMixin` moved with them), and the Crimson Dagger's mechanics (part 1b; seam `api/DaggerHooks.Mechanics`: raise, Death Gaze stun/slow, stab Bleed, self-cut, the Bleed and Stunned effects, the stab key and payload). The dagger item, its poses, the Offertory and the Crimson Blood drop stay.
+- Stays (user, 2026-12-03: finished, or riding on mob casting): shield foci (Aegis, Riposte), Bash, the Bard, the Crimson Bulwark, drum stance and beats, mob casting. Cards S1-S4 kept, S5-S8 held (`docs/design/concilium-split-cards.md`).
+- Castle Lib `[0.8.4,)` (lq-121): `BotaniaMana` and `NvLp` come from `castlelib.shared`; Concilium's own `integration/botania/BotaniaMana` is deleted (the Castle Lib copy has the same take/give/tenths bodies); the constructor requires `COMBAT_WINDOWS`.
+- Forbidden Magic is still imported (`FmConfig`, `BloodRods`); only `NvLp` stopped coming from it.

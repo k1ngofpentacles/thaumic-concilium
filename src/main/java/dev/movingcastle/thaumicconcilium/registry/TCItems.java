@@ -86,12 +86,6 @@ public final class TCItems {
     public static final DeferredItem<Item> NETHER_MEMBRANE = ITEMS.register("nether_membrane",
             () -> new Item(new Item.Properties().fireResistant()));
 
-    // ---------------------------------------------------------------- C4c part 1
-    public static final DeferredItem<dev.movingcastle.thaumicconcilium.fae.TallyKnot> TALLY_KNOT = ITEMS.register("tally_knot",
-            () -> new dev.movingcastle.thaumicconcilium.fae.TallyKnot(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<dev.movingcastle.thaumicconcilium.fae.CutThread> CUT_THREAD = ITEMS.register("cut_thread",
-            () -> new dev.movingcastle.thaumicconcilium.fae.CutThread(new Item.Properties().stacksTo(1)));
-
     // ---------------------------------------------------------------- phase 6a
     /** Original: resource meta 2, shed by a Hex of Predictability while it works a transmutation. */
     public static final DeferredItem<Item> VOID_SLAG = ITEMS.register("void_slag", () -> new Item(new Item.Properties()));
@@ -182,10 +176,6 @@ public final class TCItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_PALADIN_SPAWN_EGG = egg("crimson_paladin", TCEntities.CRIMSON_PALADIN);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_BULWARK_SPAWN_EGG = egg("crimson_bulwark", TCEntities.CRIMSON_BULWARK);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_BARD_SPAWN_EGG = egg("crimson_bard", TCEntities.CRIMSON_BARD);
-    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> FAE_SPAWN_EGG = egg("fae", TCEntities.FAE);
-    /** C4a part 2, PROVISIONAL(c4a-qa-item): creative-only (no recipe) item that places a fae caravan, for tests and QA. */
-    public static final DeferredItem<dev.movingcastle.thaumicconcilium.entity.FaeCage.SpawnerItem> FAE_CARAVAN_SPAWNER = ITEMS.register("fae_caravan_spawner",
-            () -> new dev.movingcastle.thaumicconcilium.entity.FaeCage.SpawnerItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> SAMURAI_SPAWN_EGG = egg("samurai", TCEntities.SAMURAI);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> DISSOLVED_SPAWN_EGG = egg("dissolved", TCEntities.DISSOLVED);
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CRIMSON_ARCHER_SPAWN_EGG = egg("crimson_archer", TCEntities.CRIMSON_ARCHER);

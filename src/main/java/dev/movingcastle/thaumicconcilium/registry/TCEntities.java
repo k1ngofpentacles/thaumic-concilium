@@ -40,16 +40,6 @@ public final class TCEntities {
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard>of(dev.movingcastle.thaumicconcilium.entity.mob.CrimsonBard::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(8).updateInterval(3).build("crimson_bard"));
 
-    /** C4a part 1: the fae, "Small Folk" (no natural spawn). */
-    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Fae>> FAE = ENTITY_TYPES.register("fae",
-            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.Fae>of(dev.movingcastle.thaumicconcilium.entity.mob.Fae::new, MobCategory.CREATURE)
-                    .sized(0.5F, 0.9F).clientTrackingRange(8).build("fae"));
-
-    /** C4a part 2: the fae cage cart (a non-living entity; one caged fae as its passenger). */
-    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.FaeCage>> FAE_CAGE = ENTITY_TYPES.register("fae_cage",
-            () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.FaeCage>of(dev.movingcastle.thaumicconcilium.entity.FaeCage::new, MobCategory.MISC)
-                    .sized(1.0F, 2.8F).passengerAttachments(1.625F).clientTrackingRange(8).updateInterval(3).build("fae_cage"));
-
     /** Original: 1.0 x 1.8, tracked at 64 blocks (tracking range 4 chunks), update interval 3. */
     public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>> SAMURAI = ENTITY_TYPES.register("samurai",
             () -> EntityType.Builder.<dev.movingcastle.thaumicconcilium.entity.mob.Samurai>of(dev.movingcastle.thaumicconcilium.entity.mob.Samurai::new, MobCategory.MONSTER)
